@@ -3120,32 +3120,41 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(24px, 7vh, 88px) var(--gutter) 24px;
-  background: rgba(23, 22, 43, .56);
-  backdrop-filter: blur(4px);
+  padding: 0;
+  background: rgba(23, 22, 43, .45);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .22s ease;
 }
+.site-search.is-open { opacity: 1; }
 .site-search[hidden] { display: none; }
 .site-search__dialog {
   width: 100%;
-  max-width: 720px;
-  max-height: min(82vh, 680px);
+  max-height: min(82vh, 640px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 0 0 var(--radius) var(--radius);
   background: var(--white);
-  box-shadow: 0 24px 64px rgba(23, 22, 43, .28);
+  box-shadow: 0 20px 56px rgba(23, 22, 43, .22);
+  transform: translateY(-28px);
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
 }
+.site-search.is-open .site-search__dialog { transform: translateY(0); }
 .site-search__bar {
+  border-bottom: 1px solid var(--line);
+}
+.site-search__bar-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--line);
+  gap: 14px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px var(--gutter);
 }
 .site-search__icon {
   flex: none;
-  color: var(--muted);
+  color: var(--navy);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
@@ -3158,7 +3167,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: 16px;
+  font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 500;
   color: var(--ink);
   outline: none;
@@ -3168,8 +3177,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -3183,7 +3192,11 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 
 .site-search__body {
   overflow-y: auto;
-  padding: 16px 20px 20px;
+}
+.site-search__body-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 20px var(--gutter) 28px;
 }
 .site-search__hint {
   margin: 0 0 12px;

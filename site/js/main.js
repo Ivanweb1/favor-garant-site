@@ -1265,22 +1265,25 @@
   modal.innerHTML = `
     <div class="site-search__dialog">
       <div class="site-search__bar">
-        <svg class="site-search__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
-        <input class="site-search__input" type="search" placeholder="Поиск по каталогу, услугам, комплектующим и разделам..." aria-label="Поиск по сайту" autocomplete="off">
-        <button class="site-search__close" type="button" aria-label="Закрыть поиск">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
-        </button>
+        <div class="site-search__bar-inner">
+          <svg class="site-search__icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input class="site-search__input" type="search" placeholder="Поиск по каталогу, услугам, комплектующим и разделам..." aria-label="Поиск по сайту" autocomplete="off">
+          <button class="site-search__close" type="button" aria-label="Закрыть поиск">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="site-search__body"></div>
+      <div class="site-search__body"><div class="site-search__body-inner"></div></div>
     </div>
   `;
   document.body.appendChild(modal);
 
   const input = modal.querySelector('.site-search__input');
-  const body = modal.querySelector('.site-search__body');
+  const body = modal.querySelector('.site-search__body-inner');
   const closeBtn = modal.querySelector('.site-search__close');
   let activeIdx = -1;
   let lastTrigger = null;
+  let closeTimer = null;
 
   const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const highlight = (text, q) => {
@@ -1338,17 +1341,22 @@
   }
 
   function openSearch(trigger) {
+    clearTimeout(closeTimer);
     lastTrigger = trigger || document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     render(input.value);
-    requestAnimationFrame(() => input.focus());
+    requestAnimationFrame(() => {
+      modal.classList.add('is-open');
+      input.focus();
+    });
   }
 
   function closeSearch() {
     if (modal.hidden) return;
-    modal.hidden = true;
+    modal.classList.remove('is-open');
     document.body.style.overflow = '';
+    closeTimer = setTimeout(() => { modal.hidden = true; }, 220);
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
   }
 
