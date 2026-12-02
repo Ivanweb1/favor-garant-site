@@ -47,7 +47,9 @@
     .cx-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
     .cx-stage.is-studio .cx-stage__img { object-fit: contain; padding: 16px; mix-blend-mode: multiply; }
     .cx-stage__img.is-fading { opacity: .25; }
-    .cx-stage--park { aspect-ratio: 1376 / 768; background: #e8efe7; border: 1px solid var(--line); }
+    .cx-stage--park { aspect-ratio: 3 / 2; background: #e8efe7; border: 1px solid var(--line); }
+    .cx-stage--park .cx-stage__img { object-fit: contain; }
+    #park-pins { position: absolute; z-index: 2; }
     @media (min-width: 1081px) {
       .hotspots { align-items: stretch; }
       .cx-card { min-height: 550px; }
@@ -539,7 +541,7 @@
 
       <div class="hotspots" id="park-hotspots">
         <div class="cx-stage cx-stage--park" id="park-stage">
-          <img class="cx-stage__img" src="img/complex/park-map.jpg" alt="Интерактивная 3D-карта благоустройства парка" width="1376" height="768" loading="lazy">
+          <img class="cx-stage__img" src="img/complex/park-map.jpg" alt="Интерактивная 3D-карта благоустройства парка" width="1536" height="1024" loading="lazy">
           <div id="park-pins"></div>
           <p class="hotspots__hint">Нажмите на&nbsp;точку на&nbsp;карте парка, чтобы увидеть элемент</p>
         </div>
@@ -953,7 +955,7 @@
       id: 'park-sign',
       short: 'Указатели',
       title: 'Парковые указатели',
-      x: 50.0, y: 67.0,
+      x: 50.0, y: 68.0,
       img: 'img/photos/17-cat-navigation.jpg',
       text: 'Многонаправленные навигационные указатели для парков и скверов: маршруты, достопримечательности, зоны отдыха и расстояния до объектов.',
       specs: [['Высота', 'до 3500 мм'], ['Каркас', 'Стальная труба, порошок'], ['Цвет', 'По RAL (под стиль парка)']],
@@ -964,7 +966,7 @@
       id: 'park-bench',
       short: 'Скамьи',
       title: 'Парковые скамьи (в т.ч. с навесом)',
-      x: 46.2, y: 28.5,
+      x: 47.0, y: 36.0,
       img: 'img/photos/16-cat-maf.jpg',
       text: 'Антивандальные скамьи с эргономичным деревянным брусом и стальным каркасом. Возможны версии с солнце- и дождезащитным навесом.',
       specs: [['Длина', '2000 мм (или модульно)'], ['Материалы', 'Сталь + лиственница / брус'], ['Масса', '35–40 кг']],
@@ -975,7 +977,7 @@
       id: 'park-stand',
       short: 'Афишные стенды',
       title: 'Информационные / афишные стенды',
-      x: 38.8, y: 72.0,
+      x: 39.5, y: 69.5,
       img: 'img/complex/item-poster-stand.jpg',
       text: 'Стенды для правил посещения, карт территории и афиш мероприятий. Антивандальное остекление и герметичная дверца для быстрой смены постеров.',
       specs: [['Формат', 'Напольный / настенный'], ['Остекление', 'Поликарбонат / калёное стекло'], ['Подсветка', 'Опционально LED']],
@@ -986,7 +988,7 @@
       id: 'park-lightposter',
       short: 'Лайтпостеры',
       title: 'Парковые лайтпостеры',
-      x: 64.5, y: 42.0,
+      x: 64.8, y: 47.0,
       img: 'img/photos/12-cat-lightposters.jpg',
       text: 'Световые короба сити-формата для карт парка, туристических маршрутов и культурных анонсов. Работают в тёмное время суток.',
       specs: [['Габариты', '1800 × 1200 × 250 мм'], ['Материал', 'Алюминиевый профиль'], ['Подсветка', 'Светодиодная внутренняя']],
@@ -997,7 +999,7 @@
       id: 'park-tumba',
       short: 'Тумбы',
       title: 'Информационные тумбы',
-      x: 25.5, y: 56.0,
+      x: 26.8, y: 57.5,
       img: 'img/photos/35-work-tumba-street.jpg',
       text: 'Классические круглые и современные плоские тумбы с внутренней подсветкой — знаковый акцент для исторических садов и площадей.',
       specs: [['Высота', 'до 4755 мм'], ['Конструкция', 'Алюминий + поликарбонат'], ['Варианты', 'Круглая / плоская / вогнутая']],
@@ -1008,7 +1010,7 @@
       id: 'park-bin',
       short: 'Мусорные урны',
       title: 'Парковые урны и вазоны',
-      x: 53.8, y: 30.0,
+      x: 54.0, y: 37.0,
       img: 'img/complex/item-bin.jpg',
       text: 'Урны и декоративные клумбы в едином стиле со скамьями. Устойчивы к коррозии и осадкам, рассчитаны на интенсивную эксплуатацию.',
       specs: [['Высота', 'до 500–800 мм'], ['Материал', 'Сталь с полимерным покрытием'], ['Цвет', 'По RAL']],
@@ -1019,7 +1021,7 @@
       id: 'park-bike',
       short: 'Велопарковки',
       title: 'Велопарковки',
-      x: 62.5, y: 75.0,
+      x: 62.8, y: 74.0,
       img: 'img/complex/item-bike-rack.jpg',
       text: 'Спиральные и П-образные велопарковки перед входами в парк и зонами отдыха. Не портят ландшафт и выдерживают круглогодичную эксплуатацию.',
       specs: [['Ширина', '2500 мм (до 10 мест)'], ['Материал', 'Стальная труба, порошок'], ['Масса', 'до 80 кг']],
@@ -1030,7 +1032,7 @@
       id: 'park-trash-pavilion',
       short: 'Павильоны для баков',
       title: 'Павильоны для мусорных баков',
-      x: 72.0, y: 26.0,
+      x: 72.8, y: 34.0,
       img: 'img/complex/item-trash-pavilion.jpg',
       text: 'Закрытые модульные павильоны с панелями из сетки-ПВЛ и роллетами на замках. Скрывают хоззону, защищают от ветра, птиц и животных.',
       specs: [['Габариты', 'Модульные (от 2500 × 2050 мм)'], ['Стены', 'Алюминий + сетка-ПВЛ'], ['Доступ', 'Роллеты / створки с замками']],
@@ -1041,7 +1043,7 @@
       id: 'park-smoking',
       short: 'Павильоны для курения',
       title: 'Павильоны для курения',
-      x: 85.0, y: 57.0,
+      x: 84.0, y: 59.0,
       img: 'img/complex/item-info-pavilion.jpg',
       text: 'Модульный павильон из алюминиевых профилей и ветрозащитного стекла для организованных мест курения на периферии парка или бизнес-центра.',
       specs: [['Каркас', 'Алюминиевый профиль'], ['Стены', 'Закалённое стекло / поликарбонат'], ['Комплектация', 'Урна-пепельница, пиктограмма']],
@@ -1052,7 +1054,7 @@
       id: 'park-art',
       short: 'Арт-объекты',
       title: 'Арт-объекты и малые стелы',
-      x: 50.0, y: 45.0,
+      x: 50.0, y: 47.5,
       img: 'img/projects/skver-3.jpg',
       text: 'Индивидуальные архитектурные инсталляции, памятные знаки и фотозоны из металла, стекла и подсветки — точка притяжения и символ территории.',
       specs: [['Производство', 'По эскизу или с нашим КБ'], ['Материалы', 'Сталь, нержавейка, кортен, LED'], ['Цикл', 'Дизайн → КД → монтаж']],
@@ -1206,7 +1208,25 @@
   const parkPillsBox = document.getElementById('park-pills');
   const parkZones = [...document.querySelectorAll('.park-zone')];
 
+  function syncParkPins() {
+    const stage = document.getElementById('park-stage');
+    const image = stage.querySelector('.cx-stage__img');
+    const ratio = image.naturalWidth && image.naturalHeight
+      ? image.naturalWidth / image.naturalHeight : 3 / 2;
+    const width = Math.min(stage.clientWidth, stage.clientHeight * ratio);
+    const height = width / ratio;
+    parkPinsBox.style.width = `${width}px`;
+    parkPinsBox.style.height = `${height}px`;
+    parkPinsBox.style.left = `${(stage.clientWidth - width) / 2}px`;
+    parkPinsBox.style.top = `${(stage.clientHeight - height) / 2}px`;
+  }
+
+  const parkStage = document.getElementById('park-stage');
+  new ResizeObserver(syncParkPins).observe(parkStage);
+  parkStage.querySelector('.cx-stage__img').addEventListener('load', syncParkPins);
+
   function initPark() {
+    syncParkPins();
     parkPinsBox.innerHTML = PARK_ITEMS.map((item, idx) => `
       <button class="hotspot${idx === 0 ? ' is-active' : ''}" type="button"
         style="--x: ${item.x}%; --y: ${item.y}%"
