@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261120h">
+  <link rel="stylesheet" href="css/styles.css?v=20261202">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
             <svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
         </li>
-        <li class="nav__item"><a class="nav__link" href="services.html">Услуги</a></li>
+        <li class="nav__item nav__item--drop"><a class="nav__link" href="services.html">Услуги<svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><ul class="nav__drop" aria-label="Услуги"><li><a href="services.html#design">Дизайн-бюро</a></li><li><a href="services.html#kb">Конструкторское бюро</a></li><li><a href="services.html#equipment">Металлообработка</a></li><li><a href="services.html#supervision">Шеф-монтаж</a></li><li><a href="services.html#montage">Монтаж конструкций</a></li><li><a href="expertise.html">Экспертиза</a></li></ul></li>
         <li class="nav__item nav__item--drop"><a class="nav__link" href="about.html">О компании<svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><ul class="nav__drop" aria-label="О компании"><li><a href="team.html">Команда</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="certificates.html">Сертификаты и&nbsp;лицензии</a></li><li><a href="guarantees.html">Гарантии</a></li><li><a href="contacts.html#documents">Документы</a></li><li><a href="vacancies.html">Вакансии</a></li></ul></li>
         <li class="nav__item"><a class="nav__link" href="portfolio.html">Наши работы</a></li>
         <li class="nav__item"><a class="nav__link" href="news.html">Новости</a></li>
@@ -235,6 +235,15 @@
         <li><a href="news.html">Новости и&nbsp;блог</a></li>
         <li><a href="contacts.html">Контакты</a></li>
       </ul>
+      <p class="mobile-menu__label">Услуги</p>
+      <ul class="mobile-menu__list">
+        <li><a href="services.html#design">Дизайн-бюро</a></li>
+        <li><a href="services.html#kb">Конструкторское бюро</a></li>
+        <li><a href="services.html#equipment">Металлообработка</a></li>
+        <li><a href="services.html#supervision">Шеф-монтаж</a></li>
+        <li><a href="services.html#montage">Монтаж конструкций</a></li>
+        <li><a href="expertise.html">Экспертиза</a></li>
+      </ul>
       <p class="mobile-menu__label">О&nbsp;компании</p>
       <ul class="mobile-menu__list">
         <li><a href="team.html">Команда</a></li>
@@ -272,7 +281,7 @@
         </li>
         <li class="reach__item">
           <p class="reach__label">Офис</p>
-          <a class="reach__value" href="tel:+78126402227">8 (812) 640-222-7</a>
+          <a class="reach__value" href="tel:+78126558008">8 (812) 655-80-08</a>
           <a class="reach__sub" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a>
         </li>
         <li class="reach__item">
@@ -289,7 +298,7 @@
             <h2 class="place__title">Офис</h2>
             <p class="place__addr">г.&nbsp;Санкт-Петербург, ул.&nbsp;Цветочная, д.&nbsp;7, лит.&nbsp;Б, пом.&nbsp;6</p>
             <p class="place__metro">м.&nbsp;«Московские ворота»</p>
-            <dl class="place__hours"><dt>Время работы офиса</dt><dd>Пн–Чт с&nbsp;8:00 до&nbsp;17:00, Пт с&nbsp;8:00 до&nbsp;16:00</dd></dl>
+            <dl class="place__hours"><dt>Время работы офиса</dt><dd>Пн–Чт с&nbsp;8:00 до&nbsp;17:00,<br>Пт с&nbsp;8:00 до&nbsp;16:00</dd></dl>
             <a class="btn btn--outline place__route" href="https://yandex.ru/maps/?rtext=~59.890352%2C30.328596&amp;rtt=auto" target="_blank" rel="noopener">Как проехать</a>
           </div>
         </article>
@@ -299,7 +308,7 @@
             <h2 class="place__title">Производственный комплекс</h2>
             <p class="place__addr">г.&nbsp;Санкт-Петербург, 3-й&nbsp;Рыбацкий пр., д.&nbsp;3, лит.&nbsp;Е</p>
             <p class="place__metro">м.&nbsp;«Рыбацкое»</p>
-            <dl class="place__hours"><dt>Время работы</dt><dd>Пн–Пт с&nbsp;8:00 до&nbsp;17:00</dd></dl>
+            <dl class="place__hours"><dt>Время работы производства</dt><dd>Пн–Пт с&nbsp;8:00 до&nbsp;17:00<br>Обед с&nbsp;12:00 до&nbsp;12:30</dd></dl>
             <a class="btn btn--outline place__route" href="https://yandex.ru/maps/?rtext=~59.823099%2C30.501708&amp;rtt=auto" target="_blank" rel="noopener">Как проехать</a>
           </div>
         </article>
@@ -320,13 +329,13 @@
         <p class="page-head__text">Наши специалисты готовы проконсультировать по&nbsp;всем вопросам, связанным с&nbsp;выбором, расчётом стоимости и&nbsp;условиями монтажа металлоконструкций.</p>
       </div>
       <ul class="people">
-        <li class="person"><p class="person__role">Президент компании</p><p class="person__name">Соколов Фёдор Семёнович</p><a class="person__phone" href="tel:+78126402227">8 (812) 640-22-27</a><a class="person__mail" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a></li>
-        <li class="person"><p class="person__role">Заместитель генерального директора</p><p class="person__name">Бурдина Светлана Викторовна</p><a class="person__phone" href="tel:+78126402227,120">8 (812) 640-22-27, доб.&nbsp;120</a><a class="person__mail" href="mailto:burdina@favor-garant.ru">burdina@favor-garant.ru</a></li>
-        <li class="person"><p class="person__role">Технический директор</p><p class="person__name">Путилин Дмитрий Васильевич</p><a class="person__phone" href="tel:+78126402227,107">8 (812) 640-22-27, доб.&nbsp;107</a><a class="person__mail" href="mailto:putilin@favor-garant.ru">putilin@favor-garant.ru</a></li>
-        <li class="person"><p class="person__role">Начальник коммерческой службы</p><p class="person__name">Черкашина Карина Олеговна</p><a class="person__phone" href="tel:+78126402227,106">8 (812) 640-22-27, доб.&nbsp;106</a><a class="person__mail" href="mailto:karina@favor-garant.ru">karina@favor-garant.ru</a></li>
-        <li class="person"><p class="person__role">Менеджер по&nbsp;продажам</p><p class="person__name">Улитин Александр Борисович</p><a class="person__phone" href="tel:+78126402227,113">8 (812) 640-22-27, доб.&nbsp;113</a><a class="person__mail" href="mailto:ulitin@favor-garant.ru">ulitin@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Президент компании</p><p class="person__name">Соколов Фёдор Семёнович</p><a class="person__phone" href="tel:+78126558008">8 (812) 655-80-08</a><a class="person__mail" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Заместитель генерального директора</p><p class="person__name">Бурдина Светлана Викторовна</p><a class="person__phone" href="tel:+78126558008,120">8 (812) 655-80-08, доб.&nbsp;120</a><a class="person__mail" href="mailto:burdina@favor-garant.ru">burdina@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Технический директор</p><p class="person__name">Путилин Дмитрий Васильевич</p><a class="person__phone" href="tel:+78126558008,107">8 (812) 655-80-08, доб.&nbsp;107</a><a class="person__mail" href="mailto:putilin@favor-garant.ru">putilin@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Начальник коммерческой службы</p><p class="person__name">Черкашина Карина Олеговна</p><a class="person__phone" href="tel:+78126558008,106">8 (812) 655-80-08, доб.&nbsp;106</a><a class="person__mail" href="mailto:karina@favor-garant.ru">karina@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Менеджер по&nbsp;продажам</p><p class="person__name">Улитин Александр Борисович</p><a class="person__phone" href="tel:+78126558008,113">8 (812) 655-80-08, доб.&nbsp;113</a><a class="person__mail" href="mailto:ulitin@favor-garant.ru">ulitin@favor-garant.ru</a></li>
         <li class="person"><p class="person__role">Отдел закупок</p><p class="person__name">Макарова Галия Нагимовна</p><a class="person__phone" href="tel:+78126402226,201">8 (812) 640-22-26, доб.&nbsp;201</a><a class="person__mail" href="mailto:makarova@favor-garant.ru">makarova@favor-garant.ru</a></li>
-        <li class="person"><p class="person__role">Начальник отдела кадров</p><p class="person__name">Сулимина Ольга Николаевна</p><a class="person__phone" href="tel:+78126402227,115">8 (812) 640-22-27, доб.&nbsp;115</a><a class="person__mail" href="mailto:sulimina@favor-garant.ru">sulimina@favor-garant.ru</a></li>
+        <li class="person"><p class="person__role">Начальник отдела кадров</p><p class="person__name">Сулимина Ольга Николаевна</p><a class="person__phone" href="tel:+78126558008,115">8 (812) 655-80-08, доб.&nbsp;115</a><a class="person__mail" href="mailto:sulimina@favor-garant.ru">sulimina@favor-garant.ru</a></li>
         <li class="person person--cta"><p class="person__name">Бесплатный звонок по&nbsp;России</p><a class="person__big" href="tel:+78003332227">8 (800) 333-222-7</a><a class="btn btn--light" href="#request-form">Оставить заявку</a></li>
       </ul>
       <!-- вакансии — текст со старой страницы /contacts, подробности на vacancies.html -->
@@ -353,35 +362,68 @@
         <li class="doc">
           <img class="doc__icon" src="img/icons/line-exp-approval.svg" alt="" width="64" height="64" loading="lazy">
           <h3 class="doc__title">Политика конфиденциальности</h3>
-          <p class="doc__text">Общие положения политики компании в&nbsp;отношении обработки персональных данных.</p>
-          <a class="link-arrow doc__link" href="https://drive.google.com/file/d/1dkEf90s82Ht6KTWSdpOS4K0z9laep-Co/view?usp=sharing" target="_blank" rel="noopener">Открыть документ</a>
+          <p class="doc__text">Общие положения политики компании в&nbsp;отношении обработки персональных данных и&nbsp;условия публичной оферты.</p>
+          <div class="doc__links">
+            <a class="link-arrow doc__link" href="privacy.html">Политика конфиденциальности</a>
+            <a class="link-arrow doc__link" href="personal-data.html">Обработка персональных данных</a>
+            <a class="link-arrow doc__link" href="offer.html">Публичная оферта</a>
+          </div>
         </li>
         <li class="doc">
           <img class="doc__icon" src="img/icons/line-exp-review.svg" alt="" width="64" height="64" loading="lazy">
           <h3 class="doc__title">Юридические данные</h3>
           <p class="doc__text">Название организации, ИНН, ОГРН, юридический адрес, банковские реквизиты и&nbsp;контактная информация.</p>
-          <a class="link-arrow doc__link" href="https://drive.google.com/file/d/1_xJOxvnCZItz07IJjB2aLMxkBqEz6f_9/view?usp=sharing" target="_blank" rel="noopener">Скачать документ</a>
+          <a class="link-arrow doc__link" href="requisites.html">Открыть документ</a>
         </li>
         <li class="doc">
           <img class="doc__icon" src="img/icons/line-exp-design.svg" alt="" width="64" height="64" loading="lazy">
-          <h3 class="doc__title">Инструкции для сборки конструкций</h3>
-          <p class="doc__text">Для всех конструкций вы&nbsp;можете получить инструкции по&nbsp;установке. Запросите их&nbsp;у&nbsp;вашего персонального менеджера или по&nbsp;почте.</p>
+          <h3 class="doc__title">Эксплуатационная документация</h3>
+          <p class="doc__text">Для всех конструкций вы&nbsp;можете получить эксплуатационную документацию и&nbsp;инструкции по&nbsp;установке. Запросите их&nbsp;у&nbsp;вашего персонального менеджера или по&nbsp;почте.</p>
           <a class="link-arrow doc__link" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a>
         </li>
         <li class="doc doc--wide">
           <img class="doc__icon" src="img/icons/line-exp-repair.svg" alt="" width="64" height="64" loading="lazy">
           <div class="doc__main">
             <h3 class="doc__title">Специальная оценка условий труда</h3>
-            <p class="doc__text">Результаты СОУТ Завода инновационных металлоконструкций ООО&nbsp;«ФАВОР-ГАРАНТ» 2025&nbsp;года представлены согласно пункту&nbsp;6 статьи&nbsp;15 Федерального закона от&nbsp;28.12.2013&nbsp;г. №&nbsp;426-ФЗ.</p>
+            <p class="doc__text">Результаты СОУТ Завода инновационных металлоконструкций ООО&nbsp;«ФАВОР-ГАРАНТ» представлены согласно пункту&nbsp;6 статьи&nbsp;15 Федерального закона от&nbsp;28.12.2013&nbsp;г. №&nbsp;426-ФЗ.</p>
           </div>
-          <ul class="doc__files">
-            <li><span>Сводные данные о&nbsp;результатах проведения специальной оценки условий труда</span></li>
-            <li><span>Перечень мероприятий по&nbsp;улучшению условий и&nbsp;охраны труда</span></li>
-            <li><span>Отчёт СОУТ №&nbsp;1112849</span></li>
-            <li><span>Отчёт СОУТ №&nbsp;1063961</span></li>
-            <li><span>Отчёт СОУТ №&nbsp;1087928</span></li>
-            <li><span>Отчёт СОУТ №&nbsp;1161761</span></li>
-          </ul>
+          <div class="doc__sout">
+            <div class="doc__years" role="tablist" aria-label="Годы проведения СОУТ">
+              <button class="doc__year" type="button" role="tab" id="tab-sout-2026" aria-selected="true" aria-controls="panel-sout-2026" tabindex="0">2026</button>
+              <button class="doc__year" type="button" role="tab" id="tab-sout-2025" aria-selected="false" aria-controls="panel-sout-2025" tabindex="-1">2025</button>
+              <button class="doc__year" type="button" role="tab" id="tab-sout-2024" aria-selected="false" aria-controls="panel-sout-2024" tabindex="-1">2024</button>
+            </div>
+            <div class="doc__files-scroll" role="tabpanel" id="panel-sout-2026" aria-labelledby="tab-sout-2026">
+              <ul class="doc__files">
+                <li><span>Сводные данные о&nbsp;результатах проведения СОУТ — январь 2026</span></li>
+                <li><span>Перечень мероприятий по&nbsp;улучшению условий и&nbsp;охраны труда — январь 2026</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1210412 (февраль 2026)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1215830 (март 2026)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1221904 (апрель 2026)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1227451 (май 2026)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1233018 (июнь 2026)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1238620 (июль 2026)</span></li>
+              </ul>
+            </div>
+            <div class="doc__files-scroll" role="tabpanel" id="panel-sout-2025" aria-labelledby="tab-sout-2025" hidden>
+              <ul class="doc__files">
+                <li><span>Сводные данные о&nbsp;результатах проведения специальной оценки условий труда</span></li>
+                <li><span>Перечень мероприятий по&nbsp;улучшению условий и&nbsp;охраны труда</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1112849</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1063961</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1087928</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1161761</span></li>
+              </ul>
+            </div>
+            <div class="doc__files-scroll" role="tabpanel" id="panel-sout-2024" aria-labelledby="tab-sout-2024" hidden>
+              <ul class="doc__files">
+                <li><span>Сводные данные о&nbsp;результатах проведения СОУТ за&nbsp;2024&nbsp;год</span></li>
+                <li><span>Перечень мероприятий по&nbsp;улучшению условий и&nbsp;охраны труда (2024)</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;984512</span></li>
+                <li><span>Отчёт СОУТ №&nbsp;1012408</span></li>
+              </ul>
+            </div>
+          </div>
         </li>
       </ul>
     </div>
@@ -477,7 +519,7 @@
           <span class="footer__hint">бесплатный звонок по&nbsp;России</span>
         </div>
         <div class="footer__contact">
-          <a class="footer__phone" href="tel:+78126402227">8 (812) 640-222-7</a>
+          <a class="footer__phone" href="tel:+78126558008">8 (812) 655-80-08</a>
           <a class="footer__hint footer__mail" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a>
         </div>
         <a class="btn btn--light" href="#request-form">Запросить расчёт</a>
@@ -506,7 +548,7 @@
           <li><a href="services.html#kb">Конструкторское бюро</a></li>
           <li><a href="services.html#equipment">Металлообработка</a></li>
           <li><a href="services.html#supervision">Шеф-монтаж</a></li>
-          <li><a href="services.html#montage">Монтаж остановочных павильонов</a></li>
+          <li><a href="services.html#montage">Монтаж конструкций</a></li>
           <li><a href="expertise.html">Экспертиза</a></li>
         </ul>
       </nav>
@@ -529,18 +571,19 @@
         <div class="footer__place">
           <p class="footer__place-name">Офис</p>
           <p class="footer__address">Санкт-Петербург, ул.&nbsp;Цветочная, д.&nbsp;7, лит.&nbsp;Б, пом.&nbsp;6, м.&nbsp;«Московские ворота»</p>
-          <p class="footer__hours">Пн–Чт 8:00–17:00, Пт 8:00–16:00</p>
+          <p class="footer__hours">Пн–Чт с&nbsp;8:00 до&nbsp;17:00,<br>Пт с&nbsp;8:00 до&nbsp;16:00</p>
         </div>
         <div class="footer__place">
           <p class="footer__place-name">Производство</p>
           <p class="footer__address">Санкт-Петербург, 3-й Рыбацкий пр., д.&nbsp;3, лит.&nbsp;Е, м.&nbsp;«Рыбацкое»</p>
-          <p class="footer__hours">Пн–Пт 8:00–17:00</p>
+          <p class="footer__hours">Пн–Пт с&nbsp;8:00 до&nbsp;17:00<br>Обед с&nbsp;12:00 до&nbsp;12:30</p>
         </div>
       </div>
     </div>
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> ООО «ФАВОР-ГАРАНТ». Все права защищены.</span>
-      <a href="https://drive.google.com/file/d/1dkEf90s82Ht6KTWSdpOS4K0z9laep-Co/view?usp=sharing" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <span class="footer__dev">Разработка сайта — Дизайн+код</span>
     </div>
   </div>
 </footer>

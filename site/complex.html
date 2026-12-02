@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Комплексное благоустройство — ФАВОР-ГАРАНТ</title>
+  <meta name="description" content="Комплексное благоустройство дорожной инфраструктуры и городских пространств от производителя ФАВОР-ГАРАНТ: остановочные павильоны, навигация, скамьи, урны, велопарковки, павильоны и арт-объекты в едином стиле.">
+  <link rel="icon" href="img/brand/logo-circle.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261202">
+
+  <style>
+    /* ===== Страница «Комплексное благоустройство» (локальные стили) ===== */
+    .cx-hero { padding-bottom: 44px; }
+    .cx-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
+    .cx-hero__title { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; font-weight: 700; margin-top: 10px; }
+    .cx-hero__text { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 600px; }
+    .cx-hero__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .cx-hero__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .cx-metric { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-metric__val { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .cx-metric__lbl { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+    /* Панель переключения комплектаций / режимов */
+    .cx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .cx-tiers { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cx-tier-note { font-size: 14px; color: var(--muted); max-width: 520px; }
+    .cx-tier-note strong { color: var(--navy); font-weight: 600; }
+
+    /* Интерактивная сцена (переопределяем немного для плавной смены и SVG-карты) */
+    .cx-stage { position: relative; align-self: start; aspect-ratio: 1400 / 819; overflow: hidden; border-radius: var(--radius); background: var(--navy-deep); }
+    .cx-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
+    .cx-stage__img.is-fading { opacity: .25; }
+    .cx-stage--park { background: #e8efe7; border: 1px solid var(--line); }
+    .cx-stage__svg { width: 100%; height: 100%; display: block; }
+    .cx-stage__badge {
+      position: absolute; right: 16px; top: 16px; z-index: 3;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(42, 37, 96, .88); backdrop-filter: blur(6px);
+      font-size: 12px; font-weight: 600; color: var(--white); letter-spacing: .02em;
+    }
+    .cx-stage__badge--park { background: rgba(255, 255, 255, .92); color: var(--navy); border: 1px solid rgba(42, 37, 96, .12); }
+
+    /* Подсветка зоны на SVG-карте парка */
+    .park-zone { transition: opacity .25s ease, filter .25s ease; cursor: pointer; }
+    .park-zone.is-active { filter: drop-shadow(0 0 10px rgba(42, 37, 96, .45)); }
+    .park-zone.is-dimmed { opacity: .68; }
+
+    /* Хотспоты в карточке */
+    .cx-card { display: flex; flex-direction: column; padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-card__specs { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+    .cx-card__spec { display: flex; justify-content: space-between; gap: 12px; }
+    .cx-card__spec span:first-child { color: var(--muted); }
+    .cx-card__spec span:last-child { font-weight: 600; color: var(--navy); text-align: right; }
+    .cx-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; }
+    .cx-card__add {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--navy); background: transparent; color: var(--navy);
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .cx-card__add:hover { background: var(--tint); }
+    .cx-card__add.is-added { background: var(--navy); color: var(--white); }
+    .cx-card__link { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Список элементов под сценой (быстрый выбор + мобильный UX) */
+    .cx-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .cx-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--white);
+      font: inherit; font-size: 13px; font-weight: 500; color: var(--ink);
+      cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .cx-pill:hover { border-color: var(--navy); background: var(--tint); }
+    .cx-pill.is-active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .cx-pill__num {
+      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--light); color: var(--navy); font-size: 11px; font-weight: 700;
+    }
+    .cx-pill.is-active .cx-pill__num { background: rgba(255, 255, 255, .2); color: var(--white); }
+    .cx-pill.is-excluded { opacity: .42; border-style: dashed; cursor: not-allowed; }
+    .cx-pill.is-picked::after { content: "✓"; font-size: 12px; font-weight: 700; color: var(--red); }
+    .cx-pill.is-active.is-picked::after { color: #ffd1d1; }
+
+    /* Блок «Собрать комплектацию» */
+    .cx-builder {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 24px;
+      padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+    }
+    .cx-builder__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .cx-builder__group-title { font-size: 14px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 12px; }
+    .cx-builder__list { display: grid; gap: 8px; }
+    .cx-check {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm);
+      font-size: 14px; color: var(--ink); cursor: pointer; transition: background-color .15s ease;
+    }
+    .cx-check:hover { background: var(--light); }
+    .cx-check input { width: 17px; height: 17px; accent-color: var(--navy); cursor: pointer; }
+    .cx-builder__summary {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      padding: 22px; border-radius: var(--radius-sm); background: var(--light);
+    }
+    .cx-builder__count { font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .cx-builder__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .cx-builder__tag { padding: 4px 10px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 12px; color: var(--navy); font-weight: 500; }
+
+    /* Карточка реализованного кейса */
+    .cx-case { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-case__media { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-sm); }
+    .cx-case__media img { width: 100%; height: 100%; object-fit: cover; }
+    .cx-case__body { display: grid; gap: 14px; justify-items: start; }
+
+    @media (max-width: 960px) {
+      .cx-hero__grid, .cx-builder, .cx-case { grid-template-columns: 1fr; }
+      .cx-builder__groups { grid-template-columns: 1fr; }
+      .cx-hero__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .cx-hero__metrics { grid-template-columns: 1fr; }
+      .cx-stage__badge { font-size: 11px; padding: 5px 10px; right: 10px; top: 10px; }
+    }
+  </style>
+
+</head>
+<body>
+
+<!-- Шапка -->
+<header class="header" id="top">
+  <div class="container header__row">
+    <a class="header__logo" href="index.html" aria-label="ФАВОР-ГАРАНТ — на главную">
+      <img src="img/brand/logo-ru.svg" alt="ФАВОР ГАРАНТ" width="160" height="53">
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--mega">
+          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega">
+            Продукция
+            <svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </li>
+        <li class="nav__item nav__item--drop"><a class="nav__link" href="services.html">Услуги<svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><ul class="nav__drop" aria-label="Услуги"><li><a href="services.html#design">Дизайн-бюро</a></li><li><a href="services.html#kb">Конструкторское бюро</a></li><li><a href="services.html#equipment">Металлообработка</a></li><li><a href="services.html#supervision">Шеф-монтаж</a></li><li><a href="services.html#montage">Монтаж конструкций</a></li><li><a href="expertise.html">Экспертиза</a></li></ul></li>
+        <li class="nav__item nav__item--drop"><a class="nav__link" href="about.html">О компании<svg class="nav__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><ul class="nav__drop" aria-label="О компании"><li><a href="team.html">Команда</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="certificates.html">Сертификаты и&nbsp;лицензии</a></li><li><a href="guarantees.html">Гарантии</a></li><li><a href="contacts.html#documents">Документы</a></li><li><a href="vacancies.html">Вакансии</a></li></ul></li>
+        <li class="nav__item"><a class="nav__link" href="portfolio.html">Наши работы</a></li>
+        <li class="nav__item"><a class="nav__link" href="news.html">Новости</a></li>
+        <li class="nav__item"><a class="nav__link" href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__contacts">
+      <a class="header__phone" href="tel:+78003332227">8 (800) 333-222-7</a>
+      <span class="header__address">СПб, ул. Цветочная, д. 7, лит. Б, пом. 6</span>
+    </div>
+    <!-- Вход в ЛК — login.html (после входа клиент возвращается туда, откуда пришёл); корзина — cart.html -->
+    <div class="header__actions">
+      <a class="btn btn--primary header__login" href="login.html" aria-label="Войти в личный кабинет">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <span>Войти</span>
+      </a>
+      <a class="header__cart" href="cart.html" aria-label="Корзина, товаров: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+        <span class="header__cart-count">0</span>
+      </a>
+    </div>
+
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Выпадающее меню «Продукция»: слева разделы, справа подразделы выбранного.
+       Число столбцов подразделов задаётся у каждого раздела: data-cols="1" | "2" | "3" -->
+  <div class="mega" id="mega" hidden>
+    <div class="container mega__grid">
+      <ul class="mega__cats">
+        <li><a class="mega__cat is-active" href="bus-shelters.html" data-cat="pav"><img src="img/icons/line-pavilion.svg" alt="" width="40" height="22"><span>Остановочные павильоны</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="tumb"><img src="img/icons/line-tumba.svg" alt="" width="40" height="22"><span>Рекламные тумбы</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="light"><img src="img/icons/line-lightbox.svg" alt="" width="40" height="22"><span>Лайтпостеры</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="bill"><img src="img/icons/line-billboard.svg" alt="" width="40" height="22"><span>Рекламные щиты</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="shoot"><img src="img/icons/line-shooting.svg" alt="" width="40" height="22"><span>Оборудование для стрельбищ</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="custom"><img src="img/icons/line-custom.svg" alt="" width="40" height="22"><span>Нестандартные конструкции</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="maf"><img src="img/icons/line-maf.svg" alt="" width="40" height="22"><span>Малые архитектурные формы</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="nav"><img src="img/icons/line-navigation.svg" alt="" width="40" height="22"><span>Навигация</span></a></li>
+        <li><a class="mega__cat" href="index.html#catalog" data-cat="complex"><img src="img/icons/line-complex.svg" alt="" width="40" height="22"><span>Комплексное решение для&nbsp;благоустройства</span></a></li>
+        <li><a class="mega__cat" href="parts.html" data-cat="parts"><img src="img/icons/line-parts.svg" alt="" width="40" height="22"><span>Комплектующие</span></a></li>
+      </ul>
+      <div class="mega__panel" data-panel="pav">
+        <div class="mega__info">
+          <p class="mega__title">Остановочные павильоны</p>
+          <p class="mega__text">Умные павильоны с современным дизайном для ожидания общественного транспорта.</p>
+          <ul class="mega__subs" data-cols="3">
+            <li><a href="bus-shelters.html">Элегант</a></li>
+            <li><a href="bus-shelters.html">Элегант П</a></li>
+            <li><a href="bus-shelters.html">Стандарт</a></li>
+            <li><a href="bus-shelters.html">Галант</a></li>
+            <li><a href="bus-shelter-atlant.html">Атлант</a></li>
+            <li><a href="bus-shelters.html">Атлант SMART</a></li>
+            <li><a href="bus-shelters.html">Компакт</a></li>
+            <li><a href="bus-shelters.html">Городской</a></li>
+            <li><a href="bus-shelters.html">Городской SMART</a></li>
+            <li><a href="bus-shelters.html">Чайка</a></li>
+            <li><a href="bus-shelters.html">Альбатрос</a></li>
+            <li><a href="bus-shelters.html">Регион</a></li>
+            <li><a href="bus-shelters.html">Закрытый</a></li>
+            <li><a href="bus-shelters.html">Закрытый Регион</a></li>
+            <li><a href="bus-shelters.html">Закрытый для МГН</a></li>
+          </ul>
+          <a class="btn btn--outline" href="bus-shelters.html">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/10-cat-pavilions.jpg" alt="" loading="lazy" width="1400" height="1050">
+      </div>
+      <div class="mega__panel" data-panel="tumb" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Рекламные тумбы</p>
+          <p class="mega__text">Тумбы с внутренней светодиодной подсветкой.</p>
+          <ul class="mega__subs" data-cols="1">
+            <li><a href="index.html#catalog">Круглая рекламная тумба</a></li>
+            <li><a href="index.html#catalog">Плоская рекламная тумба</a></li>
+            <li><a href="index.html#catalog">Вогнутая рекламная тумба</a></li>
+          </ul>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 100% 50%" src="img/photos/11-cat-tumby.jpg" alt="" loading="lazy" width="1400" height="1050">
+      </div>
+      <div class="mega__panel" data-panel="light" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Лайтпостеры</p>
+          <p class="mega__text">Конструкции сити-формата с двумя информационными поверхностями и подсветкой.</p>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/12-cat-lightposters.jpg" alt="" loading="lazy" width="1400" height="1050">
+      </div>
+      <div class="mega__panel" data-panel="bill" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Рекламные щиты</p>
+          <p class="mega__text">Несущие конструкции для рекламы и городской информации.</p>
+          <ul class="mega__subs" data-cols="2">
+            <li><a href="index.html#catalog">Рекламный щит</a></li>
+            <li><a href="index.html#catalog">Триборд</a></li>
+            <li><a href="index.html#catalog">Тривижн®</a></li>
+            <li><a href="index.html#catalog">Скроллер</a></li>
+          </ul>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 0% 50%" src="img/photos/13-cat-billboards.jpg" alt="" loading="lazy" width="1400" height="1050">
+      </div>
+      <div class="mega__panel" data-panel="shoot" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Оборудование для стрельбищ</p>
+          <p class="mega__text">Конструкции для стендовой стрельбы по требованиям международной федерации.</p>
+          <ul class="mega__subs" data-cols="2">
+            <li><a href="index.html#catalog">Пирамиды для ружей</a></li>
+            <li><a href="index.html#catalog">Ракушки для метательных машинок</a></li>
+          </ul>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/14-menu-shooting.jpg" alt="" loading="lazy" width="1120" height="1400">
+      </div>
+      <div class="mega__panel" data-panel="custom" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Нестандартные конструкции</p>
+          <p class="mega__text">Металлоконструкции по эскизам и чертежам заказчика — от деталей до сборки готовых изделий.</p>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/15-menu-custom.jpg" alt="" loading="lazy" width="1120" height="1400">
+      </div>
+      <div class="mega__panel" data-panel="maf" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Малые архитектурные формы</p>
+          <p class="mega__text">Элементы городской среды.</p>
+          <ul class="mega__subs" data-cols="2">
+            <li><a href="index.html#catalog">Кабинка для таксофона</a></li>
+            <li><a href="index.html#catalog">Кабинка для банкомата</a></li>
+            <li><a href="index.html#catalog">Павильон для курения</a></li>
+            <li><a href="index.html#catalog">Павильон для мусорных баков</a></li>
+            <li><a href="index.html#catalog">Торговый павильон</a></li>
+            <li><a href="index.html#catalog">Книжный шкаф</a></li>
+            <li><a href="index.html#catalog">Скамья</a></li>
+          </ul>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/16-menu-maf.jpg" alt="" loading="lazy" width="1120" height="1400">
+      </div>
+      <div class="mega__panel" data-panel="nav" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Навигация</p>
+          <p class="mega__text">Информационные указатели и стелы для городской среды.</p>
+          <ul class="mega__subs" data-cols="2">
+            <li><a href="index.html#catalog">Пилон</a></li>
+            <li><a href="index.html#catalog">Указатель</a></li>
+            <li><a href="index.html#catalog">Афишный стенд</a></li>
+            <li><a href="index.html#catalog">Бренд-стела</a></li>
+            <li><a href="index.html#catalog">Въездная стела</a></li>
+          </ul>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/photos/17-cat-navigation.jpg" alt="" loading="lazy" width="1400" height="1050">
+      </div>
+      <div class="mega__panel" data-panel="complex" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Комплексное решение для&nbsp;благоустройства</p>
+          <p class="mega__text">Благоустройство территории под ключ: проект, производство и&nbsp;монтаж остановок, навигации, МАФ и&nbsp;освещения в&nbsp;едином стиле.</p>
+          <a class="btn btn--outline" href="index.html#catalog">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/projects/skver-cover.jpg" alt="" loading="lazy" width="1310" height="1015">
+      </div>
+      <div class="mega__panel" data-panel="parts" hidden>
+        <div class="mega__info">
+          <p class="mega__title">Комплектующие</p>
+          <p class="mega__text">Запасные части и&nbsp;комплектующие для конструкций&nbsp;— можно заказать онлайн и&nbsp;положить в&nbsp;корзину.</p>
+          <ul class="mega__subs" data-cols="1">
+            <li><a href="parts.html#pav">Остановки</a></li>
+            <li><a href="parts.html#tri">Тривижны</a></li>
+            <li><a href="parts.html#anchor">Анкеры</a></li>
+          </ul>
+          <a class="btn btn--outline" href="parts.html">Смотреть раздел</a>
+        </div>
+        <img class="mega__photo" style="--pos: 50% 50%" src="img/parts/menu-collage.jpg" alt="" loading="lazy" width="1200" height="1400">
+      </div>
+    </div>
+  </div>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <p class="mobile-menu__label">Продукция</p>
+      <ul class="mobile-menu__list">
+        <li><a href="catalog.html">Весь каталог</a></li>
+        <li><a href="bus-shelters.html">Остановочные павильоны</a></li>
+        <li><a href="index.html#catalog">Рекламные тумбы</a></li>
+        <li><a href="index.html#catalog">Лайтпостеры</a></li>
+        <li><a href="index.html#catalog">Рекламные щиты</a></li>
+        <li><a href="index.html#catalog">Оборудование для стрельбищ</a></li>
+        <li><a href="index.html#catalog">Нестандартные конструкции</a></li>
+        <li><a href="index.html#catalog">Малые архитектурные формы</a></li>
+        <li><a href="index.html#catalog">Навигация</a></li>
+        <li><a href="index.html#catalog">Комплексное решение для&nbsp;благоустройства</a></li>
+        <li><a href="parts.html">Комплектующие</a></li>
+      </ul>
+      <ul class="mobile-menu__list mobile-menu__list--main">
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="about.html">О компании</a></li>
+        <li><a href="portfolio.html">Наши работы</a></li>
+        <li><a href="news.html">Новости и&nbsp;блог</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+      <p class="mobile-menu__label">Услуги</p>
+      <ul class="mobile-menu__list">
+        <li><a href="services.html#design">Дизайн-бюро</a></li>
+        <li><a href="services.html#kb">Конструкторское бюро</a></li>
+        <li><a href="services.html#equipment">Металлообработка</a></li>
+        <li><a href="services.html#supervision">Шеф-монтаж</a></li>
+        <li><a href="services.html#montage">Монтаж конструкций</a></li>
+        <li><a href="expertise.html">Экспертиза</a></li>
+      </ul>
+      <p class="mobile-menu__label">О&nbsp;компании</p>
+      <ul class="mobile-menu__list">
+        <li><a href="team.html">Команда</a></li>
+        <li><a href="reviews.html">Отзывы</a></li>
+        <li><a href="certificates.html">Сертификаты и&nbsp;лицензии</a></li>
+        <li><a href="guarantees.html">Гарантии</a></li>
+        <li><a href="contacts.html#documents">Документы</a></li>
+        <li><a href="vacancies.html">Вакансии</a></li>
+      </ul>
+      <a class="mobile-menu__phone" href="tel:+78003332227">8 (800) 333-222-7</a>
+      <a class="btn btn--primary btn--block" href="login.html">Войти в личный кабинет</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Вводный экран раздела -->
+  <section class="section section--light page-top cx-hero">
+    <div class="container">
+      <ol class="crumbs" aria-label="Навигация по сайту">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Продукция</a></li>
+        <li><span aria-current="page">Комплексное благоустройство</span></li>
+      </ol>
+
+      <div class="cx-hero__grid">
+        <div>
+          <p class="eyebrow">Единый дизайн-код городской среды</p>
+          <h1 class="cx-hero__title duo">
+            <span>Комплексное</span>
+            <span class="duo__second">благоустройство</span>
+          </h1>
+          <p class="cx-hero__text" style="margin-top: 16px;">
+            Проектируем, производим и&nbsp;монтируем полный набор элементов для остановочных площадок, парков и&nbsp;скверов в&nbsp;единой стилистике, цвете и&nbsp;материалах. Один подрядчик — от&nbsp;базовой остановки в&nbsp;области до&nbsp;исторического центра Петербурга.
+          </p>
+          <div class="cx-hero__nav">
+            <a class="btn btn--primary" href="#road">Дорожная инфраструктура</a>
+            <a class="btn btn--outline" href="#parks">Городские пространства</a>
+            <a class="btn btn--outline" href="#builder">Собрать комплектацию</a>
+          </div>
+        </div>
+
+        <div class="cx-hero__metrics">
+          <div class="cx-metric">
+            <p class="cx-metric__val">2</p>
+            <p class="cx-metric__lbl">направления: остановки и&nbsp;парковые зоны</p>
+          </div>
+          <div class="cx-metric">
+            <p class="cx-metric__val">16</p>
+            <p class="cx-metric__lbl">типов изделий в&nbsp;едином дизайн-коде</p>
+          </div>
+          <div class="cx-metric">
+            <p class="cx-metric__val">RAL</p>
+            <p class="cx-metric__lbl">подбор цвета и&nbsp;материалов под архитектуру</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Подраздел 1: Дорожная инфраструктура (остановочные площадки) -->
+  <section class="section" id="road">
+    <div class="container">
+      <div class="page-head page-head--hotspots">
+        <div>
+          <p class="eyebrow">Раздел 01</p>
+          <h2 class="h2 duo">
+            <span>Дорожная инфраструктура</span>
+            <span class="duo__second">остановочные площадки</span>
+          </h2>
+        </div>
+        <div class="page-head__aside">
+          <p class="page-head__text">Масштабируемая комплектация под задачу и&nbsp;бюджет территории: от&nbsp;лаконичного базового павильона для области до&nbsp;умного комплекса с&nbsp;электронным табло и&nbsp;Wi-Fi в&nbsp;центре города.</p>
+        </div>
+      </div>
+
+      <!-- Переключатель уровня оснащения (идея: село / город / центр СПб) -->
+      <div class="cx-bar">
+        <div class="cx-tiers filters filters--configs" role="group" aria-label="Уровень комплектации остановки" id="road-tiers">
+          <button class="chip" type="button" data-tier="village" aria-pressed="false">Село / область <span class="chip__num">3</span></button>
+          <button class="chip" type="button" data-tier="city" aria-pressed="false">Городской стандарт <span class="chip__num">6</span></button>
+          <button class="chip" type="button" data-tier="center" aria-pressed="true">Исторический центр / SMART <span class="chip__num">6+</span></button>
+        </div>
+        <p class="cx-tier-note" id="road-tier-note">
+          <strong>Центр Петербурга / SMART:</strong> флагманский павильон с&nbsp;электронным табло, Wi-Fi, подсветкой, навигационным пилоном и&nbsp;полным набором элементов.
+        </p>
+      </div>
+
+      <!-- Интерактивная сцена остановки -->
+      <div class="hotspots" id="road-hotspots">
+        <div class="cx-stage" id="road-stage">
+          <img class="cx-stage__img" id="road-stage-img" src="img/catalog/smart-stage-photo.jpg" alt="Остановочная площадка — комплектация Исторический центр SMART" width="1400" height="819">
+          <span class="cx-stage__badge" id="road-stage-badge">Исторический центр · SMART</span>
+          <div id="road-pins"></div>
+          <p class="hotspots__hint">Нажмите на&nbsp;точку, чтобы увидеть элемент площадки</p>
+        </div>
+
+        <div class="cx-card" id="road-card">
+          <div class="hotspots__media">
+            <img id="road-card-img" src="img/catalog/shelter-atlant-smart-photo.jpg" alt="" width="960" height="720">
+          </div>
+          <p class="hotspots__count" id="road-card-count">01 / 06</p>
+          <h3 class="hotspots__title" id="road-card-title">Остановочные павильоны</h3>
+          <p class="hotspots__text" id="road-card-text"></p>
+          <div class="cx-card__specs" id="road-card-specs"></div>
+          <div class="cx-card__footer">
+            <button class="cx-card__add" type="button" id="road-card-add">+ В&nbsp;расчёт проекта</button>
+            <a class="cx-card__link" id="road-card-link" href="bus-shelter-atlant.html">Смотреть модели →</a>
+          </div>
+          <div class="hotspots__nav">
+            <button class="slider-nav__btn" id="road-prev" type="button" aria-label="Предыдущий элемент">
+              <svg class="arr arr--prev" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <button class="slider-nav__btn" id="road-next" type="button" aria-label="Следующий элемент">
+              <svg class="arr arr--next" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрый список всех 6 элементов дорожной инфраструктуры -->
+      <div class="cx-pills" id="road-pills" aria-label="Элементы дорожной инфраструктуры"></div>
+    </div>
+  </section>
+
+  <!-- 3. Подраздел 2: Городские пространства (парки, зоны отдыха) -->
+  <section class="section section--light" id="parks">
+    <div class="container">
+      <div class="page-head page-head--hotspots">
+        <div>
+          <p class="eyebrow">Раздел 02</p>
+          <h2 class="h2 duo">
+            <span>Городские пространства</span>
+            <span class="duo__second">парки и&nbsp;зоны отдыха</span>
+          </h2>
+        </div>
+        <div class="page-head__aside">
+          <p class="page-head__text">Схема комплексного оснащения парковой территории: все 10 типов малых архитектурных форм, навигации и&nbsp;сервисных павильонов расставлены по&nbsp;функциональным зонам в&nbsp;едином стиле.</p>
+        </div>
+      </div>
+
+      <div class="hotspots" id="park-hotspots">
+        <div class="cx-stage cx-stage--park" id="park-stage">
+          <span class="cx-stage__badge cx-stage__badge--park">Схема парка · 10 элементов</span>
+
+          <svg class="cx-stage__svg" viewBox="0 0 1400 819" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерактивная схема-диорама благоустройства парка">
+            <defs>
+              <linearGradient id="bgGrass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dfeadc"/>
+                <stop offset="100%" stop-color="#cfe0cb"/>
+              </linearGradient>
+              <linearGradient id="pondGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a8d1e8"/>
+                <stop offset="55%" stop-color="#8bbcd9"/>
+                <stop offset="100%" stop-color="#76accb"/>
+              </linearGradient>
+              <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5f1e8"/>
+                <stop offset="100%" stop-color="#e9e2d4"/>
+              </linearGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1e2a3a" flood-opacity="0.16"/>
+              </filter>
+              <filter id="treeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#233b2a" flood-opacity="0.15"/>
+              </filter>
+            </defs>
+
+            <!-- Фон / квартал вокруг парка -->
+            <rect width="1400" height="819" fill="#eceae4"/>
+            <!-- Стилизованные контуры городской застройки по периметру (дух Юсуповского сада) -->
+            <g fill="#dfdCD4" stroke="#d1cdc2" stroke-width="1.5">
+              <rect x="0" y="0" width="1400" height="62"/>
+              <rect x="0" y="62" width="74" height="660"/>
+              <rect x="1326" y="62" width="74" height="660"/>
+              <!-- Дворец / классический фасад сверху -->
+              <path d="M410,0 L990,0 L990,82 L880,82 C830,112 570,112 520,82 L410,82 Z" fill="#e5e1d7"/>
+              <!-- Проезжая часть снизу -->
+              <rect x="0" y="756" width="1400" height="63" fill="#d9d8d4"/>
+              <line x1="0" y1="787" x2="1400" y2="787" stroke="#f5f4f0" stroke-width="2" stroke-dasharray="18 14"/>
+            </g>
+
+            <!-- Основная территория парка -->
+            <rect x="74" y="88" width="1252" height="644" rx="22" fill="url(#bgGrass)" stroke="#b6ccb2" stroke-width="2"/>
+
+            <!-- Ограда парка снизу с воротами -->
+            <g stroke="#3d3a5c" stroke-width="3">
+              <line x1="74" y1="732" x2="625" y2="732"/>
+              <line x1="775" y1="732" x2="1326" y2="732"/>
+            </g>
+            <!-- Колонны входа -->
+            <rect x="615" y="718" width="16" height="22" rx="2" fill="#2A2560"/>
+            <rect x="769" y="718" width="16" height="22" rx="2" fill="#2A2560"/>
+
+            <!-- Сеть прогулочных аллей и площадок -->
+            <g fill="url(#pathGrad)" stroke="#d8cfc0" stroke-width="2">
+              <!-- Главная входная аллея -->
+              <path d="M645,745 L645,620 C645,565 620,520 530,490 L260,400 L260,360 L545,455 C625,480 655,450 655,375 L655,165 L745,165 L745,375 C745,450 775,480 855,455 L1140,360 L1140,400 L870,490 C780,520 755,565 755,620 L755,745 Z"/>
+              <!-- Кольцевая дорожка по периметру -->
+              <path d="M165,170 L1235,170 L1235,210 L165,210 Z"/>
+              <path d="M165,170 L205,170 L205,675 L165,675 Z"/>
+              <path d="M1195,170 L1235,170 L1235,675 L1195,675 Z"/>
+              <path d="M165,635 L1235,635 L1235,675 L165,675 Z"/>
+              <!-- Центральная круглая площадь (для арт-объекта) -->
+              <circle cx="700" cy="485" r="82"/>
+              <circle cx="700" cy="485" r="64" fill="none" stroke="#d5cab7" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <!-- Левая круглая площадка (тумба) -->
+              <circle cx="385" cy="435" r="52"/>
+              <!-- Входная площадка -->
+              <rect x="570" y="625" width="260" height="92" rx="14"/>
+              <!-- Хозяйственная площадка (верхний правый край) -->
+              <rect x="1060" y="122" width="225" height="96" rx="12" fill="#e6e3dc"/>
+            </g>
+
+            <!-- Парковый пруд с островком и мостиком (в верхней левой / центральной зоне) -->
+            <g filter="url(#softShadow)">
+              <path d="M265,260 C310,210 470,215 535,255 C590,290 570,360 495,380 C410,402 285,395 250,340 C235,315 240,285 265,260 Z" fill="url(#pondGrad)" stroke="#7aaac7" stroke-width="2"/>
+              <!-- Островок -->
+              <ellipse cx="425" cy="308" rx="68" ry="34" fill="#c9dec4" stroke="#9fc198" stroke-width="1.5"/>
+              <!-- Декоративный мостик -->
+              <path d="M485,318 L552,326 L549,344 L482,336 Z" fill="#8b6b4d" stroke="#5e4630" stroke-width="1.5"/>
+            </g>
+
+            <!-- Пруд 2 / зелёный амфитеатр справа -->
+            <ellipse cx="1015" cy="305" rx="115" ry="62" fill="#c7ddc2" stroke="#b3cca9" stroke-width="1.5"/>
+            <ellipse cx="1015" cy="305" rx="76" ry="38" fill="#d4e6cf"/>
+
+            <!-- Декоративные деревья (архитектурная крона сверху 3/4) -->
+            <g filter="url(#treeShadow)">
+              <circle cx="132" cy="145" r="34" fill="#6f9c6d"/><circle cx="126" cy="139" r="24" fill="#81ae7f"/>
+              <circle cx="245" cy="135" r="28" fill="#78a475"/><circle cx="241" cy="131" r="19" fill="#8bb688"/>
+              <circle cx="135" cy="325" r="30" fill="#6d996b"/><circle cx="130" cy="320" r="21" fill="#82af80"/>
+              <circle cx="135" cy="545" r="36" fill="#6a9568"/><circle cx="129" cy="538" r="25" fill="#7ea97c"/>
+              <circle cx="285" cy="565" r="28" fill="#77a374"/><circle cx="281" cy="560" r="19" fill="#8bb788"/>
+              <circle cx="425" cy="306" r="22" fill="#6e9b6c"/><circle cx="421" cy="302" r="15" fill="#84b282"/>
+              <circle cx="885" cy="135" r="30" fill="#6f9c6d"/><circle cx="880" cy="130" r="21" fill="#83b081"/>
+              <circle cx="1268" cy="315" r="34" fill="#6d996b"/><circle cx="1262" cy="309" r="23" fill="#82af80"/>
+              <circle cx="1266" cy="535" r="32" fill="#74a071"/><circle cx="1260" cy="530" r="22" fill="#89b586"/>
+              <circle cx="1030" cy="560" r="29" fill="#6f9c6d"/><circle cx="1025" cy="555" r="20" fill="#83b081"/>
+              <circle cx="510" cy="692" r="24" fill="#78a475"/>
+              <circle cx="890" cy="692" r="24" fill="#78a475"/>
+            </g>
+
+            <!-- ==================== 10 ЭЛЕМЕНТОВ БЛАГОУСТРОЙСТВА НА КАРТЕ ==================== -->
+
+            <!-- 1. Указатели (перекрёсток на главной входной аллее) -->
+            <g class="park-zone" data-park-i="0" transform="translate(698, 608)" filter="url(#softShadow)">
+              <circle r="22" fill="rgba(42,37,96,0.08)"/>
+              <rect x="-3" y="-22" width="6" height="32" rx="2" fill="#2A2560"/>
+              <polygon points="-24,-18 4,-18 10,-12 4,-6 -24,-6" fill="#2A2560"/>
+              <polygon points="-4,-10 24,-10 30,-4 24,2 -4,2" fill="#CB0404"/>
+              <ellipse cx="0" cy="11" rx="8" ry="3.5" fill="#3a3560"/>
+            </g>
+
+            <!-- 2. Скамьи (вдоль центральной аллеи) -->
+            <g class="park-zone" data-park-i="1" transform="translate(606, 338)" filter="url(#softShadow)">
+              <rect x="-26" y="-14" width="52" height="28" rx="6" fill="rgba(42,37,96,0.07)"/>
+              <rect x="-22" y="-8" width="44" height="7" rx="2" fill="#b97b45" stroke="#5b3e24" stroke-width="1"/>
+              <rect x="-22" y="1" width="44" height="6" rx="2" fill="#c98c55" stroke="#5b3e24" stroke-width="1"/>
+              <rect x="-18" y="-10" width="4" height="20" fill="#2A2560"/>
+              <rect x="14" y="-10" width="4" height="20" fill="#2A2560"/>
+            </g>
+
+            <!-- 3. Информационные / афишные стенды (у входа слева) -->
+            <g class="park-zone" data-park-i="2" transform="translate(555, 658)" filter="url(#softShadow)">
+              <rect x="-24" y="-16" width="48" height="32" rx="4" fill="#2A2560"/>
+              <rect x="-19" y="-11" width="38" height="22" rx="2" fill="#ffffff"/>
+              <rect x="-15" y="-7" width="14" height="14" rx="1" fill="#8bbcd9"/>
+              <line x1="3" y1="-4" x2="15" y2="-4" stroke="#2A2560" stroke-width="2"/>
+              <line x1="3" y1="1" x2="13" y2="1" stroke="#8a92a6" stroke-width="2"/>
+              <line x1="3" y1="6" x2="15" y2="6" stroke="#CB0404" stroke-width="2"/>
+            </g>
+
+            <!-- 4. Лайтпостеры (на аллее справа от центральной площади) -->
+            <g class="park-zone" data-park-i="3" transform="translate(888, 466)" filter="url(#softShadow)">
+              <rect x="-16" y="-24" width="32" height="46" rx="4" fill="#2A2560"/>
+              <rect x="-11" y="-19" width="22" height="32" rx="2" fill="#fff7e1"/>
+              <rect x="-8" y="-15" width="16" height="10" rx="1" fill="#CB0404" opacity="0.85"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#2A2560" stroke-width="2"/>
+              <line x1="-8" y1="6" x2="5" y2="6" stroke="#2A2560" stroke-width="2"/>
+              <rect x="-4" y="22" width="8" height="6" fill="#1e1a4a"/>
+            </g>
+
+            <!-- 5. Информационные круглые тумбы (на левой круглой площадке) -->
+            <g class="park-zone" data-park-i="4" transform="translate(385, 435)" filter="url(#softShadow)">
+              <circle r="24" fill="#2A2560"/>
+              <circle r="18" fill="#f7f4ec" stroke="#c9b89e" stroke-width="1.5"/>
+              <path d="M-12,-4 A13,13 0 0,1 12,-4" fill="none" stroke="#CB0404" stroke-width="3"/>
+              <circle r="6" fill="#2A2560"/>
+            </g>
+
+            <!-- 6. Мусорные урны (на аллее рядом со скамьями) -->
+            <g class="park-zone" data-park-i="5" transform="translate(765, 340)" filter="url(#softShadow)">
+              <circle r="18" fill="rgba(42,37,96,0.08)"/>
+              <rect x="-10" y="-11" width="20" height="22" rx="4" fill="#3a3f54" stroke="#2A2560" stroke-width="1.5"/>
+              <ellipse cx="0" cy="-9" rx="9" ry="3.5" fill="#1e2230"/>
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#b97b45" stroke-width="2.5"/>
+              <line x1="-8" y1="5" x2="8" y2="5" stroke="#b97b45" stroke-width="2.5"/>
+            </g>
+
+            <!-- 7. Велопарковки (у входа справа) -->
+            <g class="park-zone" data-park-i="6" transform="translate(838, 668)" filter="url(#softShadow)">
+              <rect x="-34" y="-13" width="68" height="26" rx="6" fill="rgba(42,37,96,0.08)"/>
+              <g fill="none" stroke="#2A2560" stroke-width="3" stroke-linecap="round">
+                <path d="M-26,6 C-26,-10 -14,-10 -14,6"/>
+                <path d="M-12,6 C-12,-10 0,-10 0,6"/>
+                <path d="M2,6 C2,-10 14,-10 14,6"/>
+                <path d="M16,6 C16,-10 28,-10 28,6"/>
+              </g>
+            </g>
+
+            <!-- 8. Павильоны для мусорных баков (аккуратно в хоззоне справа вверху) -->
+            <g class="park-zone" data-park-i="7" transform="translate(1172, 168)" filter="url(#softShadow)">
+              <rect x="-42" y="-22" width="84" height="44" rx="5" fill="#4b475d" stroke="#2A2560" stroke-width="2"/>
+              <rect x="-36" y="-16" width="22" height="32" rx="2" fill="#6b677f" stroke="#2A2560" stroke-width="1"/>
+              <rect x="-11" y="-16" width="22" height="32" rx="2" fill="#6b677f" stroke="#2A2560" stroke-width="1"/>
+              <rect x="14" y="-16" width="22" height="32" rx="2" fill="#6b677f" stroke="#2A2560" stroke-width="1"/>
+              <line x1="-32" y1="-8" x2="-18" y2="-8" stroke="#d9d6e4" stroke-width="1.5"/>
+              <line x1="-7" y1="-8" x2="7" y2="-8" stroke="#d9d6e4" stroke-width="1.5"/>
+              <line x1="18" y1="-8" x2="32" y2="-8" stroke="#d9d6e4" stroke-width="1.5"/>
+            </g>
+
+            <!-- 9. Павильоны для курения (отдельная зона сбоку справа) -->
+            <g class="park-zone" data-park-i="8" transform="translate(1156, 485)" filter="url(#softShadow)">
+              <rect x="-32" y="-22" width="64" height="44" rx="6" fill="rgba(168,209,232,0.55)" stroke="#2A2560" stroke-width="2.5"/>
+              <line x1="-32" y1="0" x2="32" y2="0" stroke="rgba(42,37,96,0.25)" stroke-width="1.5"/>
+              <circle cx="0" cy="0" r="10" fill="#2A2560"/>
+              <rect x="-5" y="1" width="10" height="3" rx="1" fill="#ffffff"/>
+              <path d="M3,-2 C5,-4 5,-6 3,-7" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- 10. Арт-объекты (центр круглой площади — архитектурная инсталляция) -->
+            <g class="park-zone" data-park-i="9" transform="translate(700, 485)" filter="url(#softShadow)">
+              <circle r="34" fill="rgba(203,4,4,0.09)"/>
+              <polygon points="0,-28 24,14 -24,14" fill="none" stroke="#2A2560" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="0,-16 14,10 -14,10" fill="#CB0404" opacity="0.88"/>
+              <circle cx="0" cy="-2" r="5" fill="#ffffff"/>
+            </g>
+
+            <!-- Аккуратные подписи зон (тонкая типографика) -->
+            <g font-family="Montserrat, sans-serif" font-size="11" font-weight="600" fill="#4f5d52" letter-spacing="1.2">
+              <text x="640" y="714">ВХОДНАЯ ГРУППА</text>
+              <text x="366" y="252" fill="#3a6b8a">ПРУД</text>
+              <text x="1082" y="114" fill="#5e5b6e">ХОЗЗОНА</text>
+              <text x="642" y="556">ЦЕНТРАЛЬНАЯ ПЛОЩАДЬ</text>
+            </g>
+          </svg>
+
+          <div id="park-pins"></div>
+          <p class="hotspots__hint">Нажмите на&nbsp;точку или объект на&nbsp;карте парка</p>
+        </div>
+
+        <div class="cx-card" id="park-card">
+          <div class="hotspots__media">
+            <img id="park-card-img" src="img/photos/17-cat-navigation.jpg" alt="" width="960" height="720">
+          </div>
+          <p class="hotspots__count" id="park-card-count">01 / 10</p>
+          <h3 class="hotspots__title" id="park-card-title">Указатели</h3>
+          <p class="hotspots__text" id="park-card-text"></p>
+          <div class="cx-card__specs" id="park-card-specs"></div>
+          <div class="cx-card__footer">
+            <button class="cx-card__add" type="button" id="park-card-add">+ В&nbsp;расчёт проекта</button>
+            <a class="cx-card__link" id="park-card-link" href="#request">Запросить КП →</a>
+          </div>
+          <div class="hotspots__nav">
+            <button class="slider-nav__btn" id="park-prev" type="button" aria-label="Предыдущий элемент">
+              <svg class="arr arr--prev" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <button class="slider-nav__btn" id="park-next" type="button" aria-label="Следующий элемент">
+              <svg class="arr arr--next" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрый список всех 10 элементов парка -->
+      <div class="cx-pills" id="park-pills" aria-label="Элементы городских пространств"></div>
+    </div>
+  </section>
+
+  <!-- 4. Интерактивный конструктор комплектации объекта -->
+  <section class="section" id="builder">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Подбор под ваш объект</p>
+          <h2 class="h2 duo duo--inline">
+            <span>Соберите состав</span>
+            <span class="duo__second">проекта</span>
+          </h2>
+        </div>
+        <div class="page-head__aside">
+          <p class="page-head__text">Отметьте нужные элементы — они автоматически подставятся в&nbsp;заявку на&nbsp;расчёт. Можем изготовить как готовые серии, так и&nbsp;индивидуальный дизайн по&nbsp;вашему ТЗ.</p>
+        </div>
+      </div>
+
+      <div class="cx-builder">
+        <div class="cx-builder__groups">
+          <div>
+            <p class="cx-builder__group-title">Дорожная инфраструктура</p>
+            <div class="cx-builder__list" id="builder-road-list"></div>
+          </div>
+          <div>
+            <p class="cx-builder__group-title">Городские пространства</p>
+            <div class="cx-builder__list" id="builder-park-list"></div>
+          </div>
+        </div>
+
+        <div class="cx-builder__summary">
+          <div>
+            <p class="eyebrow">Выбрано элементов</p>
+            <p class="cx-builder__count" id="builder-count">0</p>
+            <div class="cx-builder__tags" id="builder-tags">
+              <span class="cx-builder__tag" style="color: var(--muted);">Отметьте позиции слева или в&nbsp;карточках выше</span>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="builder-submit">Рассчитать проект</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Живой пример реализованного благоустройства -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="cx-case">
+        <div class="cx-case__media">
+          <img src="img/projects/skver-cover.jpg" alt="Сквер финансистов — комплексное благоустройство в Санкт-Петербурге" loading="lazy" width="1310" height="1015">
+        </div>
+        <div class="cx-case__body">
+          <p class="eyebrow">Реализованный проект</p>
+          <h2 class="h2 duo">
+            <span>Сквер финансистов</span>
+            <span class="duo__second">в&nbsp;Санкт-Петербурге</span>
+          </h2>
+          <p class="page-head__text">Индивидуальные информационные пилоны, навигация и&nbsp;малые архитектурные формы в&nbsp;единой стилистике для исторического сквера. Полный цикл: проектирование, согласование, производство и&nbsp;монтаж.</p>
+          <div class="cx-hero__nav" style="margin-top: 4px;">
+            <a class="btn btn--primary" href="project-skver-finansistov.html">Смотреть проект</a>
+            <a class="btn btn--outline" href="expertise.html">Согласование и&nbsp;КД</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- 8. Заявка -->
+  <section class="section" id="request">
+    <div class="container request">
+      <div class="request__info">
+        <p class="eyebrow">Заявка</p>
+        <h2 class="h2 duo">
+          <span>Запросить расчёт</span>
+          <span class="duo__second">стоимости</span>
+        </h2>
+        <p class="request__lead">Опишите задачу или приложите техническое задание. Специалист свяжется с&nbsp;вами, уточнит детали и&nbsp;подготовит расчёт.</p>
+        <dl class="request__contacts">
+          <div>
+            <dt>Бесплатный звонок по&nbsp;России</dt>
+            <dd><a href="tel:+78003332227">8 (800) 333-222-7</a></dd>
+          </div>
+          <div>
+            <dt>Заявки на&nbsp;продукцию</dt>
+            <dd><a href="mailto:op@favor-garant.ru">op@favor-garant.ru</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="form" id="request-form" novalidate>
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Имя <span class="field__req" aria-hidden="true">*</span></span>
+            <input class="field__input" type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон <span class="field__req" aria-hidden="true">*</span></span>
+            <input class="field__input" type="tel" name="phone" autocomplete="tel" required>
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Email <span class="field__req" aria-hidden="true">*</span></span>
+            <input class="field__input" type="email" name="email" autocomplete="email" required>
+          </label>
+          <div class="field">
+            <span class="field__label" id="product-label">Что нужно изготовить</span>
+            <select class="field__input" name="product" aria-labelledby="product-label">
+              <option value="">Выберите вариант</option>
+              <option>Остановочный павильон</option>
+              <option>Рекламная тумба</option>
+              <option>Лайтпостер</option>
+              <option>Рекламный щит</option>
+              <option>Оборудование для стрельбищ</option>
+              <option>Нестандартная конструкция</option>
+              <option>Малая архитектурная форма</option>
+              <option>Навигация</option>
+              <option>Услуги: проектирование, металлообработка, монтаж</option>
+              <option>Другое</option>
+            </select>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field__label">Комментарий</span>
+          <textarea class="field__input field__input--area" name="comment" rows="4"></textarea>
+        </label>
+        <label class="file">
+          <input type="file" name="file" class="file__input">
+          <span class="file__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></span>
+          <span class="file__btn">Прикрепить ТЗ или эскиз</span>
+          <span class="file__name">Файл не выбран</span>
+        </label>
+        <div class="form__bottom">
+          <button class="btn btn--primary" type="submit">Отправить заявку</button>
+          <label class="check form__consent"><input class="check__input" type="checkbox" name="consent" required><span class="check__box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="check__text">Даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+        </div>
+        <p class="form__status" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="container">
+    <!-- верх: логотип со слоганом и все способы связи в одну строку -->
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="img/brand/logo-ru-white.svg" alt="ФАВОР ГАРАНТ" width="180" height="59">
+        <p class="footer__slogan">Создаём стиль Вашего города!</p>
+      </div>
+      <div class="footer__reach">
+        <div class="footer__contact">
+          <a class="footer__phone" href="tel:+78003332227">8 (800) 333-222-7</a>
+          <span class="footer__hint">бесплатный звонок по&nbsp;России</span>
+        </div>
+        <div class="footer__contact">
+          <a class="footer__phone" href="tel:+78126558008">8 (812) 655-80-08</a>
+          <a class="footer__hint footer__mail" href="mailto:info@favor-garant.ru">info@favor-garant.ru</a>
+        </div>
+        <a class="btn btn--light" href="#request-form">Запросить расчёт</a>
+      </div>
+    </div>
+    <!-- низ: три колонки меню и колонка адресов — близкой высоты -->
+    <div class="footer__grid">
+      <nav class="footer__col" aria-label="Продукция">
+        <p class="footer__title">Продукция</p>
+        <ul>
+          <li><a href="index.html#catalog">Остановочные павильоны</a></li>
+          <li><a href="index.html#catalog">Рекламные тумбы</a></li>
+          <li><a href="index.html#catalog">Лайтпостеры</a></li>
+          <li><a href="index.html#catalog">Рекламные щиты</a></li>
+          <li><a href="index.html#catalog">Оборудование для стрельбищ</a></li>
+          <li><a href="index.html#catalog">Нестандартные конструкции</a></li>
+          <li><a href="index.html#catalog">Малые архитектурные формы</a></li>
+          <li><a href="index.html#catalog">Навигация</a></li>
+          <li><a href="parts.html">Комплектующие</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Услуги">
+        <p class="footer__title">Услуги</p>
+        <ul>
+          <li><a href="services.html#design">Дизайн-бюро</a></li>
+          <li><a href="services.html#kb">Конструкторское бюро</a></li>
+          <li><a href="services.html#equipment">Металлообработка</a></li>
+          <li><a href="services.html#supervision">Шеф-монтаж</a></li>
+          <li><a href="services.html#montage">Монтаж конструкций</a></li>
+          <li><a href="expertise.html">Экспертиза</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Компания">
+        <p class="footer__title">Компания</p>
+        <ul>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="portfolio.html">Наши работы</a></li>
+          <li><a href="news.html">Новости и&nbsp;блог</a></li>
+          <li><a href="team.html">Команда</a></li>
+          <li><a href="reviews.html">Отзывы</a></li>
+          <li><a href="certificates.html">Сертификаты и&nbsp;лицензии</a></li>
+          <li><a href="guarantees.html">Гарантии</a></li>
+          <li><a href="contacts.html#documents">Документы</a></li>
+          <li><a href="vacancies.html">Вакансии</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <p class="footer__title">Адреса</p>
+        <div class="footer__place">
+          <p class="footer__place-name">Офис</p>
+          <p class="footer__address">Санкт-Петербург, ул.&nbsp;Цветочная, д.&nbsp;7, лит.&nbsp;Б, пом.&nbsp;6, м.&nbsp;«Московские ворота»</p>
+          <p class="footer__hours">Пн–Чт с&nbsp;8:00 до&nbsp;17:00,<br>Пт с&nbsp;8:00 до&nbsp;16:00</p>
+        </div>
+        <div class="footer__place">
+          <p class="footer__place-name">Производство</p>
+          <p class="footer__address">Санкт-Петербург, 3-й Рыбацкий пр., д.&nbsp;3, лит.&nbsp;Е, м.&nbsp;«Рыбацкое»</p>
+          <p class="footer__hours">Пн–Пт с&nbsp;8:00 до&nbsp;17:00<br>Обед с&nbsp;12:00 до&nbsp;12:30</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> ООО «ФАВОР-ГАРАНТ». Все права защищены.</span>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <span class="footer__dev">Разработка сайта — Дизайн+код</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js?v=20261120f"></script>
+<script>
+(() => {
+  /* =========================================================
+     ДАННЫЕ РАЗДЕЛА 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (6 элементов)
+     ========================================================= */
+  const ROAD_TIERS = {
+    village: {
+      label: 'Село / область',
+      badge: 'Базовый уровень · Область',
+      img: 'img/catalog/shelter-region.jpg',
+      note: '<strong>Село и область:</strong> надёжный антивандальный павильон «Регион», дорожный указатель маршрутов и урна — оптимально под региональные программы и бюджет.',
+      activeIds: ['road-pavilion', 'road-sign', 'road-bin'],
+      pins: {
+        'road-pavilion': { x: 49, y: 48 },
+        'road-sign':     { x: 24, y: 36 },
+        'road-bin':      { x: 76, y: 66 }
+      },
+      overrides: {
+        'road-pavilion': {
+          img: 'img/catalog/shelter-region.jpg',
+          title: 'Остановочный павильон «Регион»',
+          text: 'Компактная и износостойкая конструкция из стального профиля с поликарбонатом и деревянной скамьёй. Быстрый монтаж, расчёт на ветровые и снеговые нагрузки.',
+          specs: [['Серия', 'Регион / Компакт'], ['Каркас', 'Сталь с порошковой окраской'], ['Крыша', 'Сотовый / монолитный поликарбонат']]
+        }
+      }
+    },
+    city: {
+      label: 'Городской стандарт',
+      badge: 'Городской стандарт · 6 элементов',
+      img: 'img/catalog/shelter-atlant-photo.jpg',
+      note: '<strong>Городской стандарт:</strong> модульный павильон «Атлант» с лайтпостером, навигационный пилон, указатель, велопарковка и урна в едином стиле.',
+      activeIds: ['road-pavilion', 'road-pylon', 'road-lightposter', 'road-sign', 'road-bike', 'road-bin'],
+      pins: {
+        'road-pavilion':    { x: 52, y: 42 },
+        'road-pylon':       { x: 18, y: 44 },
+        'road-lightposter': { x: 31, y: 54 },
+        'road-sign':        { x: 43, y: 26 },
+        'road-bike':        { x: 85, y: 70 },
+        'road-bin':         { x: 73, y: 67 }
+      },
+      overrides: {
+        'road-pavilion': {
+          img: 'img/catalog/shelter-atlant-photo.jpg',
+          title: 'Остановочный павильон «Атлант»',
+          text: 'Модульный городской павильон из алюминиевого/стального профиля с закалённым стеклом, подсветкой и местом под сити-формат.',
+          specs: [['Серия', 'Атлант / Элегант / Городской'], ['Панели', 'Триплекс / калёное стекло 8 мм'], ['Длина', '4–10 м (модульная)']]
+        }
+      }
+    },
+    center: {
+      label: 'Исторический центр / SMART',
+      badge: 'Исторический центр · SMART',
+      img: 'img/catalog/smart-stage-photo.jpg',
+      note: '<strong>Центр Петербурга / SMART:</strong> умный павильон с электронным табло прибытия, Wi-Fi, USB, видеонаблюдением и полным комплектом городской инфраструктуры.',
+      activeIds: ['road-pavilion', 'road-pylon', 'road-lightposter', 'road-sign', 'road-bike', 'road-bin'],
+      pins: {
+        'road-pavilion':    { x: 54, y: 36 },
+        'road-pylon':       { x: 16, y: 52 },
+        'road-lightposter': { x: 27, y: 58 },
+        'road-sign':        { x: 44, y: 28 },
+        'road-bike':        { x: 86, y: 69 },
+        'road-bin':         { x: 75, y: 65 }
+      },
+      overrides: {
+        'road-pavilion': {
+          img: 'img/catalog/shelter-atlant-smart-photo.jpg',
+          title: 'Умный павильон «Атлант SMART»',
+          text: 'Флагманская остановка для центра города: электронное табло прибытия, Wi-Fi, USB-зарядки, архитектурная подсветка, камеры и кнопка 112.',
+          specs: [['Серия', 'Атлант SMART / Городской SMART'], ['Опции', 'Табло, Wi-Fi, USB, 112, звук'], ['Согласование', 'Под КГА и КГИОП']]
+        }
+      }
+    }
+  };
+
+  const ROAD_ITEMS = [
+    {
+      id: 'road-pavilion',
+      short: 'Остановочные павильоны',
+      title: 'Остановочные павильоны',
+      img: 'img/catalog/shelter-atlant-smart-photo.jpg',
+      text: 'Серийные и индивидуальные павильоны для любых климатических зон и категорий дорог — от базовых «Регион» до умных SMART-комплексов.',
+      specs: [['Линейка', '15 моделей в каталоге'], ['Материал', 'Алюминий / сталь, триплекс'], ['Цвет', 'Любой по каталогу RAL']],
+      link: 'bus-shelters.html',
+      linkText: 'Все павильоны →'
+    },
+    {
+      id: 'road-pylon',
+      short: 'Навигационные пилоны',
+      title: 'Навигационные пилоны',
+      img: 'img/photos/33-work-pylon-smart.jpg',
+      text: 'Двусторонние уличные пилоны с картой района, схемами пересадок и опциональной LED-подсветкой или сенсорным экраном.',
+      specs: [['Формат', 'Двусторонний, с подсветкой'], ['Каркас', 'Алюминиевый профиль / сталь'], ['Опции', 'Сенсорный экран, QR']],
+      link: 'index.html#catalog',
+      linkText: 'Раздел «Навигация» →'
+    },
+    {
+      id: 'road-lightposter',
+      short: 'Лайтпостеры',
+      title: 'Лайтпостеры сити-формата',
+      img: 'img/catalog/smart-poster-photo.jpg',
+      text: 'Световые короба 1,2 × 1,8 м для городских афиш, схем транспорта и рекламы. Встраиваются в павильон или ставятся отдельно.',
+      specs: [['Размер поля', '1200 × 1800 мм'], ['Подсветка', 'Внутренняя LED'], ['Защита', 'Влагозащита IP54, замок']],
+      link: 'index.html#catalog',
+      linkText: 'Все лайтпостеры →'
+    },
+    {
+      id: 'road-sign',
+      short: 'Указатели',
+      title: 'Дорожные и пешеходные указатели',
+      img: 'img/photos/17-cat-navigation.jpg',
+      text: 'Конструкции системы городского ориентирования с названиями улиц, номерами маршрутов и направлениями к ключевым объектам.',
+      specs: [['Несущая опора', 'Стальная труба с покрытием'], ['Поле', 'Композит / ПВХ / эмаль'], ['Подсветка', 'Опционально']],
+      link: 'index.html#catalog',
+      linkText: 'Раздел «Навигация» →'
+    },
+    {
+      id: 'road-bike',
+      short: 'Велопарковки',
+      title: 'Велопарковки',
+      img: 'img/complex/item-bike-rack.jpg',
+      text: 'Антивандальные велопарковки для пересадочных узлов и остановочных площадок. Позволяют безопасно фиксировать велосипеды и самокаты.',
+      specs: [['Габариты', '2500 × 450 мм (модульно)'], ['Материал', 'Стальная труба, порошок'], ['Крепление', 'Анкерное / бетонирование']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'road-bin',
+      short: 'Мусорные урны',
+      title: 'Мусорные урны',
+      img: 'img/complex/item-bin.jpg',
+      text: 'Уличные антивандальные урны в едином цвете с павильоном. Продуманная конструкция упрощает обслуживание и замену пакетов.',
+      specs: [['Габариты', 'Ø 500–700 × 500–850 мм'], ['Материал', 'Сталь с антикоррозийкой'], ['Обслуживание', 'Съёмный внутренний бак']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    }
+  ];
+
+  /* =========================================================
+     ДАННЫЕ РАЗДЕЛА 2: ГОРОДСКИЕ ПРОСТРАНСТВА (10 элементов)
+     ========================================================= */
+  const PARK_ITEMS = [
+    {
+      id: 'park-sign',
+      short: 'Указатели',
+      title: 'Парковые указатели',
+      x: 49.8, y: 74.2,
+      img: 'img/photos/17-cat-navigation.jpg',
+      text: 'Многонаправленные навигационные указатели для парков и скверов: маршруты, достопримечательности, зоны отдыха и расстояния до объектов.',
+      specs: [['Высота', 'до 3500 мм'], ['Каркас', 'Стальная труба, порошок'], ['Цвет', 'По RAL (под стиль парка)']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-bench',
+      short: 'Скамьи',
+      title: 'Парковые скамьи (в т.ч. с навесом)',
+      x: 43.3, y: 41.2,
+      img: 'img/photos/16-cat-maf.jpg',
+      text: 'Антивандальные скамьи с эргономичным деревянным брусом и стальным каркасом. Возможны версии с солнце- и дождезащитным навесом.',
+      specs: [['Длина', '2000 мм (или модульно)'], ['Материалы', 'Сталь + лиственница / брус'], ['Масса', '35–40 кг']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-stand',
+      short: 'Афишные стенды',
+      title: 'Информационные / афишные стенды',
+      x: 39.6, y: 80.3,
+      img: 'img/complex/item-poster-stand.jpg',
+      text: 'Стенды для правил посещения, карт территории и афиш мероприятий. Антивандальное остекление и герметичная дверца для быстрой смены постеров.',
+      specs: [['Формат', 'Напольный / настенный'], ['Остекление', 'Поликарбонат / калёное стекло'], ['Подсветка', 'Опционально LED']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-lightposter',
+      short: 'Лайтпостеры',
+      title: 'Парковые лайтпостеры',
+      x: 63.4, y: 56.9,
+      img: 'img/photos/12-cat-lightposters.jpg',
+      text: 'Световые короба сити-формата для карт парка, туристических маршрутов и культурных анонсов. Работают в тёмное время суток.',
+      specs: [['Габариты', '1800 × 1200 × 250 мм'], ['Материал', 'Алюминиевый профиль'], ['Подсветка', 'Светодиодная внутренняя']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-tumba',
+      short: 'Тумбы',
+      title: 'Информационные тумбы',
+      x: 27.5, y: 53.1,
+      img: 'img/photos/35-work-tumba-street.jpg',
+      text: 'Классические круглые и современные плоские тумбы с внутренней подсветкой — знаковый акцент для исторических садов и площадей.',
+      specs: [['Высота', 'до 4755 мм'], ['Конструкция', 'Алюминий + поликарбонат'], ['Варианты', 'Круглая / плоская / вогнутая']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-bin',
+      short: 'Мусорные урны',
+      title: 'Парковые урны и вазоны',
+      x: 54.6, y: 41.5,
+      img: 'img/complex/item-bin.jpg',
+      text: 'Урны и декоративные клумбы в едином стиле со скамьями. Устойчивы к коррозии и осадкам, рассчитаны на интенсивную эксплуатацию.',
+      specs: [['Высота', 'до 500–800 мм'], ['Материал', 'Сталь с полимерным покрытием'], ['Цвет', 'По RAL']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-bike',
+      short: 'Велопарковки',
+      title: 'Велопарковки',
+      x: 59.8, y: 81.5,
+      img: 'img/complex/item-bike-rack.jpg',
+      text: 'Спиральные и П-образные велопарковки перед входами в парк и зонами отдыха. Не портят ландшафт и выдерживают круглогодичную эксплуатацию.',
+      specs: [['Ширина', '2500 мм (до 10 мест)'], ['Материал', 'Стальная труба, порошок'], ['Масса', 'до 80 кг']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-trash-pavilion',
+      short: 'Павильоны для баков',
+      title: 'Павильоны для мусорных баков',
+      x: 83.7, y: 20.5,
+      img: 'img/complex/item-trash-pavilion.jpg',
+      text: 'Закрытые модульные павильоны с панелями из сетки-ПВЛ и роллетами на замках. Скрывают хоззону, защищают от ветра, птиц и животных.',
+      specs: [['Габариты', 'Модульные (от 2500 × 2050 мм)'], ['Стены', 'Алюминий + сетка-ПВЛ'], ['Доступ', 'Роллеты / створки с замками']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-smoking',
+      short: 'Павильоны для курения',
+      title: 'Павильоны для курения',
+      x: 82.6, y: 59.2,
+      img: 'img/complex/item-info-pavilion.jpg',
+      text: 'Модульный павильон из алюминиевых профилей и ветрозащитного стекла для организованных мест курения на периферии парка или бизнес-центра.',
+      specs: [['Каркас', 'Алюминиевый профиль'], ['Стены', 'Закалённое стекло / поликарбонат'], ['Комплектация', 'Урна-пепельница, пиктограмма']],
+      link: '#request',
+      linkText: 'Запросить КП →'
+    },
+    {
+      id: 'park-art',
+      short: 'Арт-объекты',
+      title: 'Арт-объекты и малые стелы',
+      x: 50.0, y: 59.2,
+      img: 'img/projects/skver-3.jpg',
+      text: 'Индивидуальные архитектурные инсталляции, памятные знаки и фотозоны из металла, стекла и подсветки — точка притяжения и символ территории.',
+      specs: [['Производство', 'По эскизу или с нашим КБ'], ['Материалы', 'Сталь, нержавейка, кортен, LED'], ['Цикл', 'Дизайн → КД → монтаж']],
+      link: 'project-skver-finansistov.html',
+      linkText: 'Пример: Сквер финансистов →'
+    }
+  ];
+
+  /* =========================================================
+     ОБЩЕЕ СОСТОЯНИЕ ВЫБРАННЫХ ЭЛЕМЕНТОВ («В расчёт проекта»)
+     ========================================================= */
+  const picked = new Set();
+  const ALL_ITEMS = [...ROAD_ITEMS, ...PARK_ITEMS];
+
+  function togglePick(id) {
+    if (picked.has(id)) picked.delete(id);
+    else picked.add(id);
+    syncAllPickUI();
+  }
+
+  /* =========================================================
+     ВИДЖЕТ 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (с переключением 3 уровней)
+     ========================================================= */
+  let currentTier = 'center';
+  let currentRoadIdx = 0;
+
+  const roadStageImg = document.getElementById('road-stage-img');
+  const roadStageBadge = document.getElementById('road-stage-badge');
+  const roadTierNote = document.getElementById('road-tier-note');
+  const roadPinsBox = document.getElementById('road-pins');
+  const roadPillsBox = document.getElementById('road-pills');
+
+  function getActiveRoadItems() {
+    const tier = ROAD_TIERS[currentTier];
+    return tier.activeIds.map(id => {
+      const base = ROAD_ITEMS.find(x => x.id === id);
+      const ov = (tier.overrides && tier.overrides[id]) || {};
+      return { ...base, ...ov, pos: tier.pins[id] };
+    });
+  }
+
+  function renderRoadStage() {
+    const tier = ROAD_TIERS[currentTier];
+    roadStageImg.classList.add('is-fading');
+    setTimeout(() => {
+      roadStageImg.src = tier.img;
+      roadStageImg.alt = 'Остановочная площадка — ' + tier.label;
+      roadStageImg.classList.remove('is-fading');
+    }, 140);
+    roadStageBadge.textContent = tier.badge;
+    roadTierNote.innerHTML = tier.note;
+
+    const active = getActiveRoadItems();
+    if (currentRoadIdx >= active.length) currentRoadIdx = 0;
+
+    roadPinsBox.innerHTML = active.map((item, idx) => `
+      <button class="hotspot${idx === currentRoadIdx ? ' is-active' : ''}" type="button"
+        style="--x: ${item.pos.x}%; --y: ${item.pos.y}%"
+        data-road-pin="${idx}" aria-label="${item.title}">${idx + 1}</button>
+    `).join('');
+
+    roadPinsBox.querySelectorAll('[data-road-pin]').forEach(btn => {
+      const idx = Number(btn.dataset.roadPin);
+      btn.addEventListener('click', () => selectRoad(idx));
+      btn.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) selectRoad(idx);
+      });
+    });
+
+    renderRoadPills();
+    renderRoadCard();
+  }
+
+  function renderRoadPills() {
+    const tier = ROAD_TIERS[currentTier];
+    const active = getActiveRoadItems();
+    roadPillsBox.innerHTML = ROAD_ITEMS.map((item) => {
+      const activeIdx = active.findIndex(a => a.id === item.id);
+      const included = activeIdx !== -1;
+      const isCurrent = included && activeIdx === currentRoadIdx;
+      const isPicked = picked.has(item.id);
+      return `
+        <button class="cx-pill${isCurrent ? ' is-active' : ''}${!included ? ' is-excluded' : ''}${isPicked ? ' is-picked' : ''}"
+          type="button" data-road-pill="${item.id}" ${!included ? 'title="Доступно в комплектациях «Город» и «Центр»"' : ''}>
+          <span class="cx-pill__num">${included ? activeIdx + 1 : '–'}</span>
+          <span>${item.short}</span>
+        </button>
+      `;
+    }).join('');
+
+    roadPillsBox.querySelectorAll('[data-road-pill]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.roadPill;
+        const active = getActiveRoadItems();
+        const idx = active.findIndex(a => a.id === id);
+        if (idx !== -1) selectRoad(idx);
+      });
+    });
+  }
+
+  function renderRoadCard() {
+    const active = getActiveRoadItems();
+    const item = active[currentRoadIdx];
+    const num = String(currentRoadIdx + 1).padStart(2, '0');
+    const tot = String(active.length).padStart(2, '0');
+    document.getElementById('road-card-img').src = item.img;
+    document.getElementById('road-card-img').alt = item.title;
+    document.getElementById('road-card-count').textContent = `${num} / ${tot}`;
+    document.getElementById('road-card-title').textContent = item.title;
+    document.getElementById('road-card-text').textContent = item.text;
+    document.getElementById('road-card-specs').innerHTML = item.specs.map(([k, v]) => `
+      <div class="cx-card__spec"><span>${k}</span><span>${v}</span></div>
+    `).join('');
+    const addBtn = document.getElementById('road-card-add');
+    const isAdded = picked.has(item.id);
+    addBtn.classList.toggle('is-added', isAdded);
+    addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
+    addBtn.onclick = () => togglePick(item.id);
+
+    const link = document.getElementById('road-card-link');
+    link.href = item.link;
+    link.textContent = item.linkText;
+  }
+
+  function selectRoad(idx) {
+    const active = getActiveRoadItems();
+    currentRoadIdx = (idx + active.length) % active.length;
+    roadPinsBox.querySelectorAll('.hotspot').forEach((p, n) => p.classList.toggle('is-active', n === currentRoadIdx));
+    renderRoadPills();
+    renderRoadCard();
+  }
+
+  document.querySelectorAll('#road-tiers .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      currentTier = chip.dataset.tier;
+      document.querySelectorAll('#road-tiers .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      currentRoadIdx = 0;
+      renderRoadStage();
+    });
+  });
+  document.getElementById('road-prev').addEventListener('click', () => selectRoad(currentRoadIdx - 1));
+  document.getElementById('road-next').addEventListener('click', () => selectRoad(currentRoadIdx + 1));
+
+  /* =========================================================
+     ВИДЖЕТ 2: ГОРОДСКИЕ ПРОСТРАНСТВА (10 элементов на карте парка)
+     ========================================================= */
+  let currentParkIdx = 0;
+  const parkPinsBox = document.getElementById('park-pins');
+  const parkPillsBox = document.getElementById('park-pills');
+  const parkZones = [...document.querySelectorAll('.park-zone')];
+
+  function initPark() {
+    parkPinsBox.innerHTML = PARK_ITEMS.map((item, idx) => `
+      <button class="hotspot${idx === 0 ? ' is-active' : ''}" type="button"
+        style="--x: ${item.x}%; --y: ${item.y}%"
+        data-park-pin="${idx}" aria-label="${item.title}">${idx + 1}</button>
+    `).join('');
+
+    parkPinsBox.querySelectorAll('[data-park-pin]').forEach(btn => {
+      const idx = Number(btn.dataset.parkPin);
+      btn.addEventListener('click', () => selectPark(idx));
+      btn.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) selectPark(idx);
+      });
+    });
+
+    parkZones.forEach(z => {
+      const idx = Number(z.dataset.parkI);
+      z.addEventListener('click', () => selectPark(idx));
+      z.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) selectPark(idx);
+      });
+    });
+
+    selectPark(0);
+  }
+
+  function renderParkPills() {
+    parkPillsBox.innerHTML = PARK_ITEMS.map((item, idx) => `
+      <button class="cx-pill${idx === currentParkIdx ? ' is-active' : ''}${picked.has(item.id) ? ' is-picked' : ''}"
+        type="button" data-park-pill="${idx}">
+        <span class="cx-pill__num">${idx + 1}</span>
+        <span>${item.short}</span>
+      </button>
+    `).join('');
+
+    parkPillsBox.querySelectorAll('[data-park-pill]').forEach(btn => {
+      btn.addEventListener('click', () => selectPark(Number(btn.dataset.parkPill)));
+    });
+  }
+
+  function renderParkCard() {
+    const item = PARK_ITEMS[currentParkIdx];
+    const num = String(currentParkIdx + 1).padStart(2, '0');
+    const tot = String(PARK_ITEMS.length).padStart(2, '0');
+    document.getElementById('park-card-img').src = item.img;
+    document.getElementById('park-card-img').alt = item.title;
+    document.getElementById('park-card-count').textContent = `${num} / ${tot}`;
+    document.getElementById('park-card-title').textContent = item.title;
+    document.getElementById('park-card-text').textContent = item.text;
+    document.getElementById('park-card-specs').innerHTML = item.specs.map(([k, v]) => `
+      <div class="cx-card__spec"><span>${k}</span><span>${v}</span></div>
+    `).join('');
+    const addBtn = document.getElementById('park-card-add');
+    const isAdded = picked.has(item.id);
+    addBtn.classList.toggle('is-added', isAdded);
+    addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
+    addBtn.onclick = () => togglePick(item.id);
+
+    const link = document.getElementById('park-card-link');
+    link.href = item.link;
+    link.textContent = item.linkText;
+  }
+
+  function selectPark(idx) {
+    currentParkIdx = (idx + PARK_ITEMS.length) % PARK_ITEMS.length;
+    parkPinsBox.querySelectorAll('.hotspot').forEach((p, n) => p.classList.toggle('is-active', n === currentParkIdx));
+    parkZones.forEach(z => {
+      const zi = Number(z.dataset.parkI);
+      z.classList.toggle('is-active', zi === currentParkIdx);
+      z.classList.toggle('is-dimmed', zi !== currentParkIdx);
+    });
+    renderParkPills();
+    renderParkCard();
+  }
+
+  document.getElementById('park-prev').addEventListener('click', () => selectPark(currentParkIdx - 1));
+  document.getElementById('park-next').addEventListener('click', () => selectPark(currentParkIdx + 1));
+
+  /* =========================================================
+     КОНСТРУКТОР КОМПЛЕКТАЦИИ + ПЕРЕДАЧА В ФОРМУ #request-form
+     ========================================================= */
+  function renderBuilder() {
+    const mkList = (items) => items.map(item => `
+      <label class="cx-check">
+        <input type="checkbox" data-builder-id="${item.id}" ${picked.has(item.id) ? 'checked' : ''}>
+        <span>${item.title}</span>
+      </label>
+    `).join('');
+
+    document.getElementById('builder-road-list').innerHTML = mkList(ROAD_ITEMS);
+    document.getElementById('builder-park-list').innerHTML = mkList(PARK_ITEMS);
+
+    document.querySelectorAll('[data-builder-id]').forEach(cb => {
+      cb.addEventListener('change', () => togglePick(cb.dataset.builderId));
+    });
+
+    document.getElementById('builder-count').textContent = String(picked.size);
+    const tagsBox = document.getElementById('builder-tags');
+    if (picked.size === 0) {
+      tagsBox.innerHTML = '<span class="cx-builder__tag" style="color: var(--muted);">Отметьте позиции слева или в карточках выше</span>';
+    } else {
+      tagsBox.innerHTML = [...picked].map(id => {
+        const it = ALL_ITEMS.find(x => x.id === id);
+        return `<span class="cx-builder__tag">${it ? it.short : id}</span>`;
+      }).join('');
+    }
+  }
+
+  function syncAllPickUI() {
+    renderRoadCard();
+    renderRoadPills();
+    renderParkCard();
+    renderParkPills();
+    renderBuilder();
+  }
+
+  document.getElementById('builder-submit').addEventListener('click', () => {
+    const form = document.getElementById('request-form');
+    if (form) {
+      const comment = form.querySelector('textarea[name="comment"]');
+      const tierLabel = ROAD_TIERS[currentTier].label;
+      const names = [...picked].map(id => {
+        const it = ALL_ITEMS.find(x => x.id === id);
+        return it ? '• ' + it.title : '';
+      }).filter(Boolean);
+      if (comment) {
+        comment.value = names.length
+          ? `Комплексное благоустройство (уровень остановок: ${tierLabel}):\n` + names.join('\n')
+          : `Интересует комплексное благоустройство (уровень остановок: ${tierLabel}).`;
+      }
+      const select = form.querySelector('select[name="product"]');
+      if (select) select.value = 'Другое';
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        const nameInput = form.querySelector('input[name="name"]');
+        if (nameInput) nameInput.focus();
+      }, 450);
+    }
+  });
+
+  // Старт
+  renderRoadStage();
+  initPark();
+  renderBuilder();
+})();
+</script>
+</body>
+</html>
