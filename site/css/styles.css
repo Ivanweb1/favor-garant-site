@@ -2904,10 +2904,10 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   .pfilter__ranges { grid-template-columns: 1fr; }
   .pfilter__result { width: 100%; justify-content: space-between; }
 }
-.catalog-bar .chip { padding-inline: 13px; }
-.catalog-bar .filters { gap: 8px; }
-.catalog-bar .pfilter__toggle { padding-inline: 16px; }
-.catalog-bar .chip__num { margin-left: 5px; }
+.catalog-bar .chip { padding-inline: 11px; font-size: 13.5px; }
+.catalog-bar .filters { gap: 6px; }
+.catalog-bar .pfilter__toggle { padding-inline: 14px; font-size: 13.5px; }
+.catalog-bar .chip__num { margin-left: 4px; }
 
 /* блок цен на странице услуги: слева заголовок, пояснение и кнопка, справа таблица */
 .price-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
@@ -3271,28 +3271,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   color: var(--muted);
   font-size: 14px;
 }
-.site-search__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 20px;
-  border-top: 1px solid var(--line);
-  background: var(--field);
-  font-size: 12px;
-  color: var(--muted);
-}
-.site-search__foot kbd {
-  padding: 2px 6px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--white);
-  font-family: inherit;
-  font-size: 11px;
-  color: var(--navy);
-}
 @media (max-width: 600px) {
   .contacts-socials { padding: 18px 20px; }
   .site-search__item a { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .site-search__foot { display: none; }
 }

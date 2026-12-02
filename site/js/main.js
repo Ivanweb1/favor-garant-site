@@ -1272,10 +1272,6 @@
         </button>
       </div>
       <div class="site-search__body"></div>
-      <div class="site-search__foot">
-        <span><kbd>↑</kbd> <kbd>↓</kbd> выбор · <kbd>Enter</kbd> перейти · <kbd>Esc</kbd> закрыть</span>
-        <span>Найдено: <b data-search-count>0</b></span>
-      </div>
     </div>
   `;
   document.body.appendChild(modal);
@@ -1283,7 +1279,6 @@
   const input = modal.querySelector('.site-search__input');
   const body = modal.querySelector('.site-search__body');
   const closeBtn = modal.querySelector('.site-search__close');
-  const countEl = modal.querySelector('[data-search-count]');
   let activeIdx = -1;
   let lastTrigger = null;
 
@@ -1299,7 +1294,6 @@
     const q = query.trim().toLowerCase();
     activeIdx = -1;
     if (!q) {
-      countEl.textContent = INDEX.length;
       body.innerHTML = `
         <p class="site-search__hint">Популярные запросы</p>
         <div class="site-search__chips">${POPULAR.map((p) => `<button class="site-search__chip" type="button">${p}</button>`).join('')}</div>
@@ -1320,14 +1314,13 @@
       return terms.every((t) => hay.includes(t));
     }).slice(0, 12);
 
-    countEl.textContent = hits.length;
     if (!hits.length) {
       body.innerHTML = `<p class="site-search__empty">По запросу «${escHtml(query.trim())}» ничего не найдено. Попробуйте изменить формулировку или позвоните <a class="lk-link" href="tel:+78003332227">8 (800) 333-222-7</a>.</p>`;
       return;
     }
 
     body.innerHTML = `
-      <p class="site-search__hint">Результаты поиска</p>
+      <p class="site-search__hint">Найдено: ${hits.length}</p>
       <ul class="site-search__list">
         ${hits.map((item) => `
           <li class="site-search__item">
