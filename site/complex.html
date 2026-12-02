@@ -55,8 +55,8 @@
     .cx-pkg__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; }
     .cx-pkg__btn { width: 100%; justify-content: center; }
     .cx-pkg__btn.is-added { border-color: var(--navy); background: var(--navy); color: var(--white); }
-    .cx-pkg__more { margin: 4px auto 0; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-    .cx-pkg__more:hover { color: var(--navy); }
+    .cx-pkg__more { margin: 6px auto 0; font-size: 13px; color: var(--navy); text-decoration: none; }
+    .cx-pkg__more:hover { color: var(--red); }
     @media (max-width: 1020px) { .cx-packages { grid-template-columns: 1fr; } }
 
     /* Интерактивная сцена: на десктопе тянется ровно по высоте карточки справа, чтобы карточка не прыгала */
@@ -86,22 +86,24 @@
     .park-zone.is-active { filter: drop-shadow(0 0 10px rgba(42, 37, 96, .45)); }
     .park-zone.is-dimmed { opacity: .68; }
 
-    /* Хотспоты в карточке */
-    .cx-card { display: flex; flex-direction: column; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .cx-card .hotspots__media { background: var(--field); border-radius: var(--radius-sm); overflow: hidden; }
-    .cx-card .hotspots__media img { aspect-ratio: 16 / 10; object-fit: cover; }
+    /* Хотспоты в карточке: фиксируем 16:10 контейнер фото и высоту, чтобы ничего не прыгало ни на десктопе, ни на мобилке */
+    .cx-card { display: flex; flex-direction: column; min-width: 0; max-width: 100%; min-height: 490px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+    .cx-card .hotspots__media { position: relative; width: 100%; aspect-ratio: 16 / 10; flex: none; background: var(--field); border-radius: var(--radius-sm); overflow: hidden; }
+    .cx-card .hotspots__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .cx-card .hotspots__media.is-studio img { object-fit: contain; padding: 8px; mix-blend-mode: multiply; }
     .cx-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
     .cx-card__meta .hotspots__count { margin: 0; }
     .cx-card__meta .hotspots__nav { margin: 0; gap: 6px; }
     .cx-card__meta .slider-nav__btn { width: 34px; height: 34px; }
+    .cx-card__meta .slider-nav__btn:focus:not(:focus-visible) { outline: none; }
     .cx-card .hotspots__title { margin-top: 8px; }
-    .cx-card .hotspots__text { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+    .cx-card .hotspots__text { margin-top: 6px; min-height: 4.5em; font-size: 14px; line-height: 1.5; }
     .cx-card__specs { display: grid; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
     .cx-card__spec { display: flex; justify-content: space-between; gap: 12px; }
     .cx-card__spec span:first-child { color: var(--muted); }
     .cx-card__spec span:last-child { font-weight: 600; color: var(--navy); text-align: right; }
     .cx-card__footer { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
+    @media (max-width: 560px) { .cx-card__footer { flex-wrap: wrap; gap: 10px 12px; } }
     .cx-card__add {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 12px; border-radius: 999px;
@@ -111,15 +113,27 @@
     }
     .cx-card__add:hover { background: var(--tint); }
     .cx-card__add.is-added { background: var(--navy); color: var(--white); }
-    .cx-card__link { font-size: 12.5px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .cx-card__link { font-size: 12.5px; color: var(--navy); text-decoration: none; white-space: nowrap; }
     .cx-card__link:hover { color: var(--red); }
 
     /* Список элементов под сценой (быстрый выбор + мобильный UX) */
     .cx-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     #park-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     #park-pills .cx-pill { justify-content: flex-start; width: 100%; padding: 9px 12px; }
-    @media (max-width: 1080px) { #park-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { #park-pills { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) {
+      #park-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cx-stage--park .cx-stage__img { object-fit: cover; }
+    }
+    @media (max-width: 720px) {
+      /* на мобильном — одна компактная прокручиваемая строка чипов вместо простыни из 10 строк */
+      #park-pills {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+        margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 4px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      #park-pills::-webkit-scrollbar { display: none; }
+      #park-pills .cx-pill { flex: none; width: auto; padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
+    }
     .cx-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 14px; border-radius: 999px;
@@ -189,7 +203,13 @@
       cursor: pointer; text-align: left; transition: background-color .15s ease, border-color .15s ease;
     }
     .cx-builder__preset:hover { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .14); }
-    .cx-builder__preset span:last-child { font-size: 12px; color: var(--on-dark-muted); white-space: nowrap; }
+    .cx-builder__preset span:last-child { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--on-dark-muted); white-space: nowrap; }
+    .cx-builder__preset span:last-child::after {
+      content: ""; width: 8px; height: 9px; flex: none;
+      background: currentColor; transform: rotate(-45deg);
+      -webkit-mask: var(--arrow) center / contain no-repeat;
+              mask: var(--arrow) center / contain no-repeat;
+    }
     .cx-builder__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .cx-builder__tag {
       display: inline-flex; align-items: center; gap: 6px;
@@ -549,7 +569,7 @@
             </ul>
             <div class="cx-pkg__foot">
               <button class="btn btn--outline cx-pkg__btn" type="button" data-pick-tier="village">Выбрать комплектацию</button>
-              <a class="cx-pkg__more" href="bus-shelters.html#suburb">Смотреть павильоны →</a>
+              <a class="link-arrow cx-pkg__more" href="bus-shelters.html#suburb">Смотреть павильоны</a>
             </div>
           </div>
         </article>
@@ -570,7 +590,7 @@
             </ul>
             <div class="cx-pkg__foot">
               <button class="btn btn--outline cx-pkg__btn" type="button" data-pick-tier="city">Выбрать комплектацию</button>
-              <a class="cx-pkg__more" href="bus-shelters.html#city">Смотреть павильоны →</a>
+              <a class="link-arrow cx-pkg__more" href="bus-shelters.html#city">Смотреть павильоны</a>
             </div>
           </div>
         </article>
@@ -591,7 +611,7 @@
             </ul>
             <div class="cx-pkg__foot">
               <button class="btn btn--primary cx-pkg__btn" type="button" data-pick-tier="center">Выбрать комплектацию</button>
-              <a class="cx-pkg__more" href="bus-shelter-atlant.html">Подробнее об&nbsp;Атлант SMART →</a>
+              <a class="link-arrow cx-pkg__more" href="bus-shelter-atlant.html">Подробнее об&nbsp;Атлант SMART</a>
             </div>
           </div>
         </article>
@@ -642,7 +662,7 @@
           <div class="cx-card__specs" id="park-card-specs"></div>
           <div class="cx-card__footer">
             <button class="cx-card__add" type="button" id="park-card-add">+ В&nbsp;расчёт проекта</button>
-            <a class="cx-card__link" id="park-card-link" href="#request">Запросить КП →</a>
+            <a class="link-arrow cx-card__link" id="park-card-link" href="#request">Запросить КП</a>
           </div>
         </div>
       </div>
@@ -976,7 +996,7 @@
       text: 'Серийные и индивидуальные павильоны для любых климатических зон и категорий дорог — от базовых «Регион» до умных SMART-комплексов.',
       specs: [['Линейка', '15 моделей в каталоге'], ['Материал', 'Алюминий / сталь, триплекс'], ['Цвет', 'Любой по каталогу RAL']],
       link: 'bus-shelters.html',
-      linkText: 'Все павильоны →'
+      linkText: 'Все павильоны'
     },
     {
       id: 'road-pylon',
@@ -986,7 +1006,7 @@
       text: 'Двусторонние уличные пилоны с картой района, схемами пересадок и опциональной LED-подсветкой или сенсорным экраном.',
       specs: [['Формат', 'Двусторонний, с подсветкой'], ['Каркас', 'Алюминиевый профиль / сталь'], ['Опции', 'Сенсорный экран, QR']],
       link: 'index.html#catalog',
-      linkText: 'Раздел «Навигация» →'
+      linkText: 'Раздел «Навигация»'
     },
     {
       id: 'road-lightposter',
@@ -996,7 +1016,7 @@
       text: 'Световые короба 1,2 × 1,8 м для городских афиш, схем транспорта и рекламы. Встраиваются в павильон или ставятся отдельно.',
       specs: [['Размер поля', '1200 × 1800 мм'], ['Подсветка', 'Внутренняя LED'], ['Защита', 'Влагозащита IP54, замок']],
       link: 'index.html#catalog',
-      linkText: 'Все лайтпостеры →'
+      linkText: 'Все лайтпостеры'
     },
     {
       id: 'road-sign',
@@ -1006,7 +1026,7 @@
       text: 'Конструкции системы городского ориентирования с названиями улиц, номерами маршрутов и направлениями к ключевым объектам.',
       specs: [['Несущая опора', 'Стальная труба с покрытием'], ['Поле', 'Композит / ПВХ / эмаль'], ['Подсветка', 'Опционально']],
       link: 'index.html#catalog',
-      linkText: 'Раздел «Навигация» →'
+      linkText: 'Раздел «Навигация»'
     },
     {
       id: 'road-bike',
@@ -1016,7 +1036,7 @@
       text: 'Антивандальные велопарковки для пересадочных узлов и остановочных площадок. Позволяют безопасно фиксировать велосипеды и самокаты.',
       specs: [['Габариты', '2500 × 450 мм (модульно)'], ['Материал', 'Стальная труба, порошок'], ['Крепление', 'Анкерное / бетонирование']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'road-bin',
@@ -1026,7 +1046,7 @@
       text: 'Уличные антивандальные урны в едином цвете с павильоном. Продуманная конструкция упрощает обслуживание и замену пакетов.',
       specs: [['Габариты', 'Ø 500–700 × 500–850 мм'], ['Материал', 'Сталь с антикоррозийкой'], ['Обслуживание', 'Съёмный внутренний бак']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     }
   ];
 
@@ -1043,7 +1063,7 @@
       text: 'Многонаправленные навигационные указатели для парков и скверов: маршруты, достопримечательности, зоны отдыха и расстояния до объектов.',
       specs: [['Высота', 'до 3500 мм'], ['Каркас', 'Стальная труба, порошок'], ['Цвет', 'По RAL (под стиль парка)']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-bench',
@@ -1054,7 +1074,7 @@
       text: 'Антивандальные скамьи с эргономичным деревянным брусом и стальным каркасом. Возможны версии с солнце- и дождезащитным навесом.',
       specs: [['Длина', '2000 мм (или модульно)'], ['Материалы', 'Сталь + лиственница / брус'], ['Масса', '35–40 кг']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-stand',
@@ -1065,7 +1085,7 @@
       text: 'Стенды для правил посещения, карт территории и афиш мероприятий. Антивандальное остекление и герметичная дверца для быстрой смены постеров.',
       specs: [['Формат', 'Напольный / настенный'], ['Остекление', 'Поликарбонат / калёное стекло'], ['Подсветка', 'Опционально LED']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-lightposter',
@@ -1076,7 +1096,7 @@
       text: 'Световые короба сити-формата для карт парка, туристических маршрутов и культурных анонсов. Работают в тёмное время суток.',
       specs: [['Габариты', '1800 × 1200 × 250 мм'], ['Материал', 'Алюминиевый профиль'], ['Подсветка', 'Светодиодная внутренняя']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-tumba',
@@ -1087,7 +1107,7 @@
       text: 'Классические круглые и современные плоские тумбы с внутренней подсветкой — знаковый акцент для исторических садов и площадей.',
       specs: [['Высота', 'до 4755 мм'], ['Конструкция', 'Алюминий + поликарбонат'], ['Варианты', 'Круглая / плоская / вогнутая']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-bin',
@@ -1098,7 +1118,7 @@
       text: 'Урны и декоративные клумбы в едином стиле со скамьями. Устойчивы к коррозии и осадкам, рассчитаны на интенсивную эксплуатацию.',
       specs: [['Высота', 'до 500–800 мм'], ['Материал', 'Сталь с полимерным покрытием'], ['Цвет', 'По RAL']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-bike',
@@ -1109,7 +1129,7 @@
       text: 'Спиральные и П-образные велопарковки перед входами в парк и зонами отдыха. Не портят ландшафт и выдерживают круглогодичную эксплуатацию.',
       specs: [['Ширина', '2500 мм (до 10 мест)'], ['Материал', 'Стальная труба, порошок'], ['Масса', 'до 80 кг']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-trash-pavilion',
@@ -1120,7 +1140,7 @@
       text: 'Закрытые модульные павильоны с панелями из сетки-ПВЛ и роллетами на замках. Скрывают хоззону, защищают от ветра, птиц и животных.',
       specs: [['Габариты', 'Модульные (от 2500 × 2050 мм)'], ['Стены', 'Алюминий + сетка-ПВЛ'], ['Доступ', 'Роллеты / створки с замками']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-smoking',
@@ -1131,7 +1151,7 @@
       text: 'Модульный павильон из алюминиевых профилей и ветрозащитного стекла для организованных мест курения на периферии парка или бизнес-центра.',
       specs: [['Каркас', 'Алюминиевый профиль'], ['Стены', 'Закалённое стекло / поликарбонат'], ['Комплектация', 'Урна-пепельница, пиктограмма']],
       link: '#request',
-      linkText: 'Запросить КП →'
+      linkText: 'Запросить КП'
     },
     {
       id: 'park-art',
@@ -1142,7 +1162,7 @@
       text: 'Индивидуальные архитектурные инсталляции, памятные знаки и фотозоны из металла, стекла и подсветки — точка притяжения и символ территории.',
       specs: [['Производство', 'По эскизу или с нашим КБ'], ['Материалы', 'Сталь, нержавейка, кортен, LED'], ['Цикл', 'Дизайн → КД → монтаж']],
       link: 'project-skver-finansistov.html',
-      linkText: 'Пример: Сквер финансистов →'
+      linkText: 'Пример: Сквер финансистов'
     }
   ];
 
@@ -1336,8 +1356,8 @@
       tagsBox.innerHTML = `
         <p class="cx-builder__empty-note">Отметьте нужные позиции слева или выберите готовый набор:</p>
         <div class="cx-builder__presets">
-          <button class="cx-builder__preset" type="button" data-preset="road"><span>Остановочная площадка</span><span>6 поз. →</span></button>
-          <button class="cx-builder__preset" type="button" data-preset="park"><span>Парк под ключ</span><span>10 поз. →</span></button>
+          <button class="cx-builder__preset" type="button" data-preset="road"><span>Остановочная площадка</span><span>6 поз.</span></button>
+          <button class="cx-builder__preset" type="button" data-preset="park"><span>Парк под ключ</span><span>10 поз.</span></button>
         </div>
       `;
       tagsBox.querySelectorAll('[data-preset]').forEach(p => {
