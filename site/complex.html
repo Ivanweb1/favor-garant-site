@@ -20,10 +20,16 @@
     .cx-hero__side { display: grid; gap: 20px; padding-top: 22px; }
     .cx-hero__text { font-size: 16px; line-height: 1.65; color: var(--muted); }
     .cx-hero__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .cx-hero__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 3.5vw, 44px); }
-    .cx-metric { display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .cx-metric__val { flex: none; font-size: clamp(28px, 2.4vw, 34px); font-weight: 700; color: var(--navy); line-height: 1; }
-    .cx-metric__lbl { font-size: 14px; line-height: 1.4; color: var(--muted); }
+    .cx-hero__metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: clamp(32px, 4vw, 48px); padding-top: clamp(24px, 3vw, 32px);
+      border-top: 1px solid var(--line);
+    }
+    .cx-metric { display: grid; gap: 8px; align-content: start; padding: 0 clamp(20px, 2.5vw, 36px); border-left: 1px solid var(--line); }
+    .cx-metric:first-child { padding-left: 0; border-left: 0; }
+    .cx-metric:last-child { padding-right: 0; }
+    .cx-metric__val { font-size: clamp(32px, 3vw, 44px); font-weight: 700; color: var(--navy); line-height: 1; letter-spacing: -.02em; }
+    .cx-metric__lbl { max-width: 280px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 
     /* Раздел 01: 3 карточки-пакета комплектации остановочных площадок */
     .cx-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -235,7 +241,10 @@
       .cx-hero__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .cx-hero__metrics { grid-template-columns: 1fr; }
+      .cx-hero__metrics { grid-template-columns: 1fr; padding-top: 20px; }
+      .cx-metric { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .cx-metric:first-child { padding-top: 0; border-top: 0; }
+      .cx-metric:last-child { padding-bottom: 0; }
       .cx-stage__badge { font-size: 11px; padding: 5px 10px; right: 10px; top: 10px; }
     }
   </style>
