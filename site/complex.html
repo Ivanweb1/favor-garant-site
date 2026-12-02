@@ -65,7 +65,7 @@
     .cx-stage.is-studio .cx-stage__img { object-fit: contain; padding: 16px; mix-blend-mode: multiply; }
     .cx-stage__img.is-fading { opacity: .25; }
     .cx-stage--park { aspect-ratio: 3 / 2; background: #e8efe7; border: 1px solid var(--line); }
-    .cx-stage--park .cx-stage__img { object-fit: contain; }
+    .cx-stage--park .cx-stage__img { object-fit: cover; }
     #park-pins { position: absolute; z-index: 2; }
     @media (min-width: 1081px) {
       .hotspots { align-items: stretch; }
@@ -1228,7 +1228,7 @@
     const image = stage.querySelector('.cx-stage__img');
     const ratio = image.naturalWidth && image.naturalHeight
       ? image.naturalWidth / image.naturalHeight : 3 / 2;
-    const width = Math.min(stage.clientWidth, stage.clientHeight * ratio);
+    const width = Math.max(stage.clientWidth, stage.clientHeight * ratio);
     const height = width / ratio;
     parkPinsBox.style.width = `${width}px`;
     parkPinsBox.style.height = `${height}px`;
@@ -1236,9 +1236,28 @@
     parkPinsBox.style.top = `${(stage.clientHeight - height) / 2}px`;
   }
 
+  function lockParkCardHeight() {
+    const card = document.getElementById('park-card');
+    if (!card) return;
+    const savedIdx = currentParkIdx;
+    card.style.minHeight = '';
+    let maxH = 0;
+    for (let i = 0; i < PARK_ITEMS.length; i++) {
+      currentParkIdx = i;
+      renderParkCard();
+      maxH = Math.max(maxH, Math.ceil(card.getBoundingClientRect().height));
+    }
+    currentParkIdx = savedIdx;
+    renderParkCard();
+    if (maxH > 0) card.style.minHeight = maxH + 'px';
+    syncParkPins();
+  }
+
   const parkStage = document.getElementById('park-stage');
   new ResizeObserver(syncParkPins).observe(parkStage);
   parkStage.querySelector('.cx-stage__img').addEventListener('load', syncParkPins);
+  window.addEventListener('resize', lockParkCardHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockParkCardHeight);
 
   function initPark() {
     syncParkPins();
@@ -1265,6 +1284,7 @@
     });
 
     selectPark(0);
+    lockParkCardHeight();
   }
 
   function renderParkPills() {
