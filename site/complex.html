@@ -14,15 +14,25 @@
 
   <style>
     /* ===== Страница «Комплексное благоустройство» (локальные стили) ===== */
-    .cx-hero { padding-bottom: 44px; }
-    .cx-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
-    .cx-hero__title { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; font-weight: 700; margin-top: 10px; }
-    .cx-hero__text { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 600px; }
-    .cx-hero__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .cx-hero__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .cx-metric { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-    .cx-metric__val { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.1; }
-    .cx-metric__lbl { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .cx-hero { padding-bottom: clamp(40px, 4.5vw, 56px); }
+    .cx-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 24px clamp(32px, 5vw, 72px); align-items: start; }
+    .cx-hero__title { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.06; font-weight: 700; margin-top: 8px; }
+    .cx-hero__side { display: grid; gap: 20px; padding-top: 22px; }
+    .cx-hero__text { font-size: 16px; line-height: 1.65; color: var(--muted); }
+    .cx-hero__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cx-hero__anchor {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--white);
+      font-size: 14px; font-weight: 600; color: var(--navy); text-decoration: none; white-space: nowrap;
+      transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .cx-hero__anchor:hover { border-color: var(--red); background: var(--red); color: var(--white); }
+    .cx-hero__anchor span { font-size: 12px; font-weight: 700; opacity: .55; }
+    .cx-hero__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 3.5vw, 44px); }
+    .cx-metric { display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-metric__val { flex: none; font-size: clamp(28px, 2.4vw, 34px); font-weight: 700; color: var(--navy); line-height: 1; }
+    .cx-metric__lbl { font-size: 14px; line-height: 1.4; color: var(--muted); }
 
     /* Панель переключения комплектаций / режимов */
     .cx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
@@ -118,6 +128,7 @@
     @media (max-width: 960px) {
       .cx-hero__grid, .cx-builder, .cx-case { grid-template-columns: 1fr; }
       .cx-builder__groups { grid-template-columns: 1fr; }
+      .cx-hero__side { padding-top: 0; }
       .cx-hero__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
@@ -394,29 +405,31 @@
             <span>Комплексное</span>
             <span class="duo__second">благоустройство</span>
           </h1>
-          <p class="cx-hero__text" style="margin-top: 16px;">
+        </div>
+        <div class="cx-hero__side">
+          <p class="cx-hero__text">
             Проектируем, производим и&nbsp;монтируем полный набор элементов для остановочных площадок, парков и&nbsp;скверов в&nbsp;единой стилистике, цвете и&nbsp;материалах. Один подрядчик — от&nbsp;базовой остановки в&nbsp;области до&nbsp;исторического центра Петербурга.
           </p>
           <div class="cx-hero__nav">
-            <a class="btn btn--primary" href="#road">Дорожная инфраструктура</a>
-            <a class="btn btn--outline" href="#parks">Городские пространства</a>
-            <a class="btn btn--outline" href="#builder">Собрать комплектацию</a>
+            <a class="btn btn--primary" href="#builder">Собрать комплектацию</a>
+            <a class="cx-hero__anchor" href="#road"><span>01</span> Дорожная инфраструктура ↓</a>
+            <a class="cx-hero__anchor" href="#parks"><span>02</span> Городские пространства ↓</a>
           </div>
         </div>
+      </div>
 
-        <div class="cx-hero__metrics">
-          <div class="cx-metric">
-            <p class="cx-metric__val">2</p>
-            <p class="cx-metric__lbl">направления: остановки и&nbsp;парковые зоны</p>
-          </div>
-          <div class="cx-metric">
-            <p class="cx-metric__val">16</p>
-            <p class="cx-metric__lbl">типов изделий в&nbsp;едином дизайн-коде</p>
-          </div>
-          <div class="cx-metric">
-            <p class="cx-metric__val">RAL</p>
-            <p class="cx-metric__lbl">подбор цвета и&nbsp;материалов под архитектуру</p>
-          </div>
+      <div class="cx-hero__metrics">
+        <div class="cx-metric">
+          <p class="cx-metric__val">2</p>
+          <p class="cx-metric__lbl">направления: остановочные площадки и&nbsp;парковые зоны</p>
+        </div>
+        <div class="cx-metric">
+          <p class="cx-metric__val">16</p>
+          <p class="cx-metric__lbl">типов изделий в&nbsp;едином дизайн-коде</p>
+        </div>
+        <div class="cx-metric">
+          <p class="cx-metric__val">RAL</p>
+          <p class="cx-metric__lbl">подбор цвета и&nbsp;материалов под архитектуру</p>
         </div>
       </div>
     </div>
