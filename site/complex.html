@@ -20,15 +20,6 @@
     .cx-hero__side { display: grid; gap: 20px; padding-top: 22px; }
     .cx-hero__text { font-size: 16px; line-height: 1.65; color: var(--muted); }
     .cx-hero__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .cx-hero__anchor {
-      display: inline-flex; align-items: center; gap: 6px;
-      min-height: 44px; padding: 0 16px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--white);
-      font-size: 14px; font-weight: 600; color: var(--navy); text-decoration: none; white-space: nowrap;
-      transition: border-color .2s ease, background-color .2s ease, color .2s ease;
-    }
-    .cx-hero__anchor:hover { border-color: var(--red); background: var(--red); color: var(--white); }
-    .cx-hero__anchor span { font-size: 12px; font-weight: 700; opacity: .55; }
     .cx-hero__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 3.5vw, 44px); }
     .cx-metric { display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
     .cx-metric__val { flex: none; font-size: clamp(28px, 2.4vw, 34px); font-weight: 700; color: var(--navy); line-height: 1; }
@@ -434,8 +425,6 @@
           </p>
           <div class="cx-hero__nav">
             <a class="btn btn--primary" href="#builder">Собрать комплектацию</a>
-            <a class="cx-hero__anchor" href="#road"><span>01</span> Дорожная инфраструктура ↓</a>
-            <a class="cx-hero__anchor" href="#parks"><span>02</span> Городские пространства ↓</a>
           </div>
         </div>
       </div>
