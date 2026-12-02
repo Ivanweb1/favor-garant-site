@@ -36,16 +36,23 @@
       padding: 8px 16px; font-size: 13.5px;
     }
     .cx-tiers .chip:hover { background: rgba(255, 255, 255, .7); border-color: transparent; }
+    .cx-tiers .chip:focus:not(:focus-visible) { outline: none; }
     .cx-tiers .chip[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
     .cx-tiers .chip[aria-pressed="true"] .chip__num { color: rgba(255, 255, 255, .78); }
     .cx-tier-note { font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 440px; }
     .cx-tier-note strong { color: var(--navy); font-weight: 600; }
 
-    /* Интерактивная сцена (переопределяем немного для плавной смены и SVG-карты) */
-    .cx-stage { position: relative; align-self: start; aspect-ratio: 1400 / 819; overflow: hidden; border-radius: var(--radius); background: var(--navy-deep); }
+    /* Интерактивная сцена: на десктопе тянется ровно по высоте карточки справа, чтобы карточка не прыгала */
+    .cx-stage { position: relative; align-self: stretch; aspect-ratio: 1400 / 819; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--field); }
     .cx-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
+    .cx-stage.is-studio .cx-stage__img { object-fit: contain; padding: 16px; mix-blend-mode: multiply; }
     .cx-stage__img.is-fading { opacity: .25; }
-    .cx-stage--park { aspect-ratio: 1672 / 941; background: #e8efe7; border: 1px solid var(--line); }
+    .cx-stage--park { aspect-ratio: 1376 / 768; background: #e8efe7; border: 1px solid var(--line); }
+    @media (min-width: 1081px) {
+      .hotspots { align-items: stretch; }
+      .cx-card { min-height: 550px; }
+      .cx-stage, .cx-stage--park { aspect-ratio: auto; height: 100%; min-height: 550px; }
+    }
     .cx-stage__svg { width: 100%; height: 100%; display: block; }
     .cx-stage__badge {
       position: absolute; right: 16px; top: 16px; z-index: 3;
@@ -62,7 +69,9 @@
 
     /* Хотспоты в карточке */
     .cx-card { display: flex; flex-direction: column; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-card .hotspots__media { background: var(--field); border-radius: var(--radius-sm); overflow: hidden; }
     .cx-card .hotspots__media img { aspect-ratio: 16 / 10; object-fit: cover; }
+    .cx-card .hotspots__media.is-studio img { object-fit: contain; padding: 8px; mix-blend-mode: multiply; }
     .cx-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
     .cx-card__meta .hotspots__count { margin: 0; }
     .cx-card__meta .hotspots__nav { margin: 0; gap: 6px; }
@@ -73,17 +82,17 @@
     .cx-card__spec { display: flex; justify-content: space-between; gap: 12px; }
     .cx-card__spec span:first-child { color: var(--muted); }
     .cx-card__spec span:last-child { font-weight: 600; color: var(--navy); text-align: right; }
-    .cx-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: auto; padding-top: 14px; }
+    .cx-card__footer { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
     .cx-card__add {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 8px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
       border: 1px solid var(--navy); background: transparent; color: var(--navy);
-      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
       transition: background-color .2s ease, color .2s ease;
     }
     .cx-card__add:hover { background: var(--tint); }
     .cx-card__add.is-added { background: var(--navy); color: var(--white); }
-    .cx-card__link { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .cx-card__link { font-size: 12.5px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .cx-card__link:hover { color: var(--red); }
 
     /* Список элементов под сценой (быстрый выбор + мобильный UX) */
@@ -464,7 +473,7 @@
 
       <!-- Переключатель уровня оснащения (идея: село / город / центр СПб) -->
       <div class="cx-bar">
-        <div class="cx-tiers filters filters--configs" role="group" aria-label="Уровень комплектации остановки" id="road-tiers">
+        <div class="cx-tiers" role="group" aria-label="Уровень комплектации остановки" id="road-tiers">
           <button class="chip" type="button" data-tier="village" aria-pressed="false">Село / область <span class="chip__num">3</span></button>
           <button class="chip" type="button" data-tier="city" aria-pressed="false">Городской стандарт <span class="chip__num">6</span></button>
           <button class="chip" type="button" data-tier="center" aria-pressed="true">Исторический центр / SMART <span class="chip__num">6+</span></button>
@@ -1088,6 +1097,7 @@
   function renderRoadStage() {
     const tier = ROAD_TIERS[currentTier];
     roadStageImg.classList.add('is-fading');
+    document.getElementById('road-stage').classList.toggle('is-studio', currentTier === 'village');
     setTimeout(() => {
       roadStageImg.src = tier.img;
       roadStageImg.alt = 'Остановочная площадка — ' + tier.label;
@@ -1151,6 +1161,7 @@
     const tot = String(active.length).padStart(2, '0');
     document.getElementById('road-card-img').src = item.img;
     document.getElementById('road-card-img').alt = item.title;
+    document.getElementById('road-card-img').parentElement.classList.toggle('is-studio', item.img.includes('shelter-region.jpg'));
     document.getElementById('road-card-count').textContent = `${num} / ${tot}`;
     document.getElementById('road-card-title').textContent = item.title;
     document.getElementById('road-card-text').textContent = item.text;
