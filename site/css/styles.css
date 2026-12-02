@@ -3023,19 +3023,19 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .parts__price-now { display: block; color: var(--red); }
 .parts__price-old { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--grey); }
 
-/* 2. Социальные сети: в подвале и на странице «Контакты» */
+/* 2. Социальные сети: в подвале (колонка «Адреса») и на странице «Контакты» */
 .socials { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.socials__icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .24);
-  color: var(--on-dark);
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+.footer__socials .socials { gap: 8px; margin-top: 8px; }
+.socials--dark .socials__link {
+  min-height: 36px;
+  padding: 0 14px 0 11px;
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
 }
-.socials__icon:hover {
+.socials--dark .socials__link:hover {
   border-color: var(--red);
   background: var(--red);
   color: var(--white);
