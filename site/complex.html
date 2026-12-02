@@ -159,12 +159,13 @@
     }
     .cx-builder__groups { display: grid; gap: 24px; align-content: start; }
     .cx-builder__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .cx-builder__group-title { font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; }
+    .cx-builder__group-title { font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; }
     .cx-builder__all {
-      padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600;
-      color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+      flex: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+      font: inherit; font-size: 12px; font-weight: 600; color: var(--navy); white-space: nowrap;
+      cursor: pointer; transition: border-color .15s ease, background-color .15s ease, color .15s ease;
     }
-    .cx-builder__all:hover { color: var(--navy); }
+    .cx-builder__all:hover { border-color: var(--navy); background: var(--tint); }
     .cx-builder__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .cx-pick {
       display: flex; align-items: center; gap: 10px; padding: 10px 12px;
