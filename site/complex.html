@@ -71,6 +71,7 @@
 
     /* Хотспоты в карточке */
     .cx-card { display: flex; flex-direction: column; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .cx-card .hotspots__media img { aspect-ratio: 16 / 10; object-fit: cover; }
     .cx-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
     .cx-card__meta .hotspots__count { margin: 0; }
     .cx-card__meta .hotspots__nav { margin: 0; gap: 6px; }
@@ -96,6 +97,10 @@
 
     /* Список элементов под сценой (быстрый выбор + мобильный UX) */
     .cx-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    #park-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    #park-pills .cx-pill { justify-content: flex-start; width: 100%; padding: 9px 12px; }
+    @media (max-width: 1080px) { #park-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { #park-pills { grid-template-columns: 1fr; } }
     .cx-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 14px; border-radius: 999px;
@@ -536,8 +541,7 @@
 
       <div class="hotspots" id="park-hotspots">
         <div class="cx-stage cx-stage--park" id="park-stage">
-          <img class="cx-stage__img" src="img/complex/park-map.jpg" alt="Интерактивная 3D-карта благоустройства парка" width="1672" height="941" loading="lazy">
-          <span class="cx-stage__badge cx-stage__badge--park">Карта парка · 10 элементов</span>
+          <img class="cx-stage__img" src="img/complex/park-map.jpg" alt="Интерактивная 3D-карта благоустройства парка" width="1376" height="768" loading="lazy">
           <div id="park-pins"></div>
           <p class="hotspots__hint">Нажмите на&nbsp;точку на&nbsp;карте парка, чтобы увидеть элемент</p>
         </div>
@@ -962,7 +966,7 @@
       id: 'park-bench',
       short: 'Скамьи',
       title: 'Парковые скамьи (в т.ч. с навесом)',
-      x: 46.5, y: 31.0,
+      x: 46.2, y: 28.5,
       img: 'img/photos/16-cat-maf.jpg',
       text: 'Антивандальные скамьи с эргономичным деревянным брусом и стальным каркасом. Возможны версии с солнце- и дождезащитным навесом.',
       specs: [['Длина', '2000 мм (или модульно)'], ['Материалы', 'Сталь + лиственница / брус'], ['Масса', '35–40 кг']],
@@ -1006,7 +1010,7 @@
       id: 'park-bin',
       short: 'Мусорные урны',
       title: 'Парковые урны и вазоны',
-      x: 53.8, y: 33.0,
+      x: 53.8, y: 30.0,
       img: 'img/complex/item-bin.jpg',
       text: 'Урны и декоративные клумбы в едином стиле со скамьями. Устойчивы к коррозии и осадкам, рассчитаны на интенсивную эксплуатацию.',
       specs: [['Высота', 'до 500–800 мм'], ['Материал', 'Сталь с полимерным покрытием'], ['Цвет', 'По RAL']],
