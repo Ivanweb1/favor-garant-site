@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202">
+  <link rel="stylesheet" href="css/styles.css?v=20261202b">
 </head>
 <body>
 
@@ -44,6 +44,9 @@
     </div>
     <!-- Версия для авторизованных: вместо «Войти» — вход в кабинет account.html, корзина — cart.html, из неё переход к оформлению order.html -->
     <div class="header__actions">
+      <button class="header__search" type="button" data-search-open aria-label="Поиск по сайту" title="Поиск по сайту">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
       <a class="btn btn--primary header__login" href="account.html" aria-label="Личный кабинет">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
         <span>Кабинет</span>
@@ -271,6 +274,7 @@
           <button class="chip" type="button" data-group="pav" aria-pressed="false">Остановки<span class="chip__num">3</span></button>
           <button class="chip" type="button" data-group="tri" aria-pressed="false">Тривижны<span class="chip__num">0</span></button>
           <button class="chip" type="button" data-group="anchor" aria-pressed="false">Анкеры<span class="chip__num">1</span></button>
+          <button class="chip chip--promo" type="button" data-group="promo" aria-pressed="false">Акции и&nbsp;распродажи<span class="chip__num">2</span></button>
         </div>
         <label class="parts-search">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -303,19 +307,19 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-id="anchor-al-1" data-group="anchor" data-name="Анкерная группа алюминиевая, тип 1" data-price="7500">
+            <tr data-id="anchor-al-1" data-group="anchor" data-promo="promo" data-name="Анкерная группа алюминиевая, тип 1" data-price="7500">
               <td class="parts__photo"><button class="parts__thumb" type="button" data-zoom="img/parts/anchor-al-1.jpg" aria-label="Увеличить фото"><img src="img/parts/anchor-al-1.jpg" alt="Анкерная группа алюминиевая, тип 1" loading="lazy" width="1200" height="900"></button></td>
-              <td class="parts__name"><span class="parts__title">Анкерная группа алюминиевая, тип&nbsp;1</span><span class="parts__group">Анкеры</span><a class="parts__doc" href="#" data-pdf-pending title="Файл инструкции пришлёт клиент"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Инструкция по&nbsp;креплению, PDF</a></td>
+              <td class="parts__name"><span class="parts__title">Анкерная группа алюминиевая, тип&nbsp;1 <span class="parts__badge parts__badge--promo">Акция</span></span><span class="parts__group">Анкеры</span><a class="parts__doc" href="#" data-pdf-pending title="Файл инструкции пришлёт клиент"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Инструкция по&nbsp;креплению, PDF</a></td>
               <td class="parts__unit">шт.</td>
-              <td class="parts__price">7&nbsp;500&nbsp;₽</td>
+              <td class="parts__price"><span class="parts__price-now">7&nbsp;500&nbsp;₽</span><s class="parts__price-old">8&nbsp;900&nbsp;₽</s></td>
               <td class="parts__qty"><div class="qty"><button class="qty__btn" type="button" data-step="-1" aria-label="Меньше">−</button><input class="qty__input" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Количество"><button class="qty__btn" type="button" data-step="1" aria-label="Больше">+</button></div></td>
               <td class="parts__buy"><button class="btn btn--outline tile__cart parts__cart" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span>В&nbsp;корзину</span></button></td>
             </tr>
-            <tr data-id="bench-al-3m" data-group="pav/al" data-name="Брус скамьи, длина 3 м" data-price="2543">
+            <tr data-id="bench-al-3m" data-group="pav/al" data-promo="sale" data-name="Брус скамьи, длина 3 м" data-price="2543">
               <td class="parts__photo"><button class="parts__thumb" type="button" data-zoom="img/parts/bench-al-3m.jpg" aria-label="Увеличить фото"><img src="img/parts/bench-al-3m.jpg" alt="Брус скамьи, длина 3 м" loading="lazy" width="1200" height="900"></button></td>
-              <td class="parts__name"><span class="parts__title">Брус скамьи, длина 3&nbsp;м</span><span class="parts__group">Остановки · алюминиевые</span></td>
+              <td class="parts__name"><span class="parts__title">Брус скамьи, длина 3&nbsp;м <span class="parts__badge parts__badge--sale">Распродажа</span></span><span class="parts__group">Остановки · алюминиевые</span></td>
               <td class="parts__unit">шт.</td>
-              <td class="parts__price">2&nbsp;543&nbsp;₽</td>
+              <td class="parts__price"><span class="parts__price-now">2&nbsp;543&nbsp;₽</span><s class="parts__price-old">3&nbsp;200&nbsp;₽</s></td>
               <td class="parts__qty"><div class="qty"><button class="qty__btn" type="button" data-step="-1" aria-label="Меньше">−</button><input class="qty__input" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Количество"><button class="qty__btn" type="button" data-step="1" aria-label="Больше">+</button></div></td>
               <td class="parts__buy"><button class="btn btn--outline tile__cart parts__cart" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span>В&nbsp;корзину</span></button></td>
             </tr>
@@ -428,12 +432,16 @@
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> ООО «ФАВОР-ГАРАНТ». Все права защищены.</span>
       <a href="privacy.html">Политика конфиденциальности</a>
+      <div class="socials socials--footer" aria-label="Мы в социальных сетях">
+        <a class="socials__icon" href="https://vk.com/favorgarant" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.16 17.5c-5.47 0-8.59-3.75-8.72-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.31z" fill="currentColor"/></svg></a>
+        <a class="socials__icon" href="https://t.me/favorgarant" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.66 4.42L3.54 11.02c-1.17.47-1.16 1.12-.21 1.41l4.4 1.37 10.18-6.42c.48-.29.92-.13.56.19l-8.25 7.45-.31 4.56c.45 0 .65-.21.9-.45l2.17-2.11 4.51 3.33c.83.46 1.43.22 1.64-.77l2.97-14c.3-1.21-.46-1.76-1.44-1.16z" fill="currentColor"/></svg></a>
+      </div>
       <span class="footer__dev">Разработка сайта — Дизайн+код</span>
     </div>
   </div>
 </footer>
 
 
-<script src="js/main.js?v=20261120f"></script>
+<script src="js/main.js?v=20261202"></script>
 </body>
 </html>

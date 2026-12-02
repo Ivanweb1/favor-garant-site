@@ -821,7 +821,7 @@
   const subBars = [...document.querySelectorAll('.parts-tools__subs')];
   const partSearch = document.querySelector('.parts-search__input');
   let partGroup = 'all';
-  const inGroup = (row, g) => g === 'all' || row.dataset.group === g || row.dataset.group.startsWith(g + '/');
+  const inGroup = (row, g) => g === 'all' || (g === 'promo' ? Boolean(row.dataset.promo) : (row.dataset.group === g || row.dataset.group.startsWith(g + '/')));
   // счётчики в чипах считаем по строкам, чтобы не расходились с таблицей
   [...partChips, ...subBars.flatMap((b) => [...b.querySelectorAll('.chip')])].forEach((c) => {
     const num = c.querySelector('.chip__num');
@@ -1194,4 +1194,195 @@
   });
   document.addEventListener('click', () => closeAll());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+})();
+
+// Поиск по сайту: кнопка в шапке (или Ctrl/Cmd+K) открывает модальное окно с живым поиском.
+// В бою на 1С-Битрикс индекс заменяется на компонент bitrix:search.title / bitrix:search.page.
+(() => {
+  const triggers = [...document.querySelectorAll('[data-search-open]')];
+  if (!triggers.length) return;
+
+  const INDEX = [
+    // Остановочные павильоны
+    { title: 'Остановочные павильоны', desc: 'Все 15 серийных моделей: модульные, городские, курортные, закрытые, SMART и доп. оборудование', cat: 'Продукция', url: 'bus-shelters.html', keys: 'остановки павильоны каталог модели' },
+    { title: 'Остановочный павильон Атлант', desc: 'Модульный павильон с увеличенным просветом для информационной панели · Акция', cat: 'Продукция', url: 'bus-shelter-atlant.html', keys: 'атлант модульный акция остановка' },
+    { title: 'Остановочный павильон Атлант SMART', desc: 'Повышенная комфортность, фронтальные панели, оснащение «Умный город»', cat: 'Продукция', url: 'bus-shelters.html#smart', keys: 'атлант смарт умная остановка' },
+    { title: 'Остановочный павильон Элегант', desc: 'Модульный павильон с широкой крышей, алюминиевый каркас · Акция', cat: 'Продукция', url: 'bus-shelters.html#modular', keys: 'элегант модульный акция' },
+    { title: 'Остановочный павильон Элегант П', desc: 'Плоская крыша и увеличенный просвет для информационных панелей', cat: 'Продукция', url: 'bus-shelters.html#modular', keys: 'элегант п плоская крыша' },
+    { title: 'Остановочный павильон Стандарт', desc: 'Зауженная крыша, лаконичный дизайн · Распродажа', cat: 'Продукция', url: 'bus-shelters.html#modular', keys: 'стандарт распродажа модульный' },
+    { title: 'Остановочный павильон Галант', desc: 'Компактный павильон с зауженной крышей для узких тротуаров', cat: 'Продукция', url: 'bus-shelters.html#modular', keys: 'галант узкий тротуар' },
+    { title: 'Остановочный павильон Компакт', desc: 'Модульный павильон с плоской крышей и информационной панелью', cat: 'Продукция', url: 'bus-shelters.html#modular', keys: 'компакт модульный' },
+    { title: 'Остановочный павильон Городской', desc: 'Каркас из оцинкованной стали · Распродажа', cat: 'Продукция', url: 'bus-shelters.html#city', keys: 'городской стальной распродажа' },
+    { title: 'Остановочный павильон Городской SMART', desc: 'Оцинкованный каркас, готовность к оборудованию «Умного города»', cat: 'Продукция', url: 'bus-shelters.html#smart', keys: 'городской смарт умный' },
+    { title: 'Остановочный павильон Чайка', desc: 'Курортная серия с изогнутой крышей и цинкованием для морского климата', cat: 'Продукция', url: 'bus-shelters.html#resort', keys: 'чайка курортный' },
+    { title: 'Остановочный павильон Альбатрос', desc: 'Закрытый курортный павильон для регионов с ветровыми нагрузками', cat: 'Продукция', url: 'bus-shelters.html#resort', keys: 'альбатрос курортный закрытый' },
+    { title: 'Остановочный павильон Регион', desc: 'Пригородная серия для трасс и региональных маршрутов', cat: 'Продукция', url: 'bus-shelters.html#suburb', keys: 'регион пригородный' },
+    { title: 'Закрытые остановочные павильоны (в т.ч. для МГН)', desc: 'Тёплые и ветрозащитные павильоны, доступная среда для маломобильных групп', cat: 'Продукция', url: 'bus-shelters.html#closed', keys: 'закрытый мгн маломобильных тёплый' },
+    { title: 'Акции и распродажи — остановочные павильоны', desc: 'Специальные предложения на модели в наличии и под заказ', cat: 'Акции', url: 'bus-shelters.html#promo', keys: 'акции распродажа скидки спецпредложения' },
+    // Каталог и комплекс
+    { title: 'Весь каталог продукции', desc: 'Павильоны, рекламные тумбы, лайтпостеры, щиты, стрельбища, МАФ, навигация, комплектующие', cat: 'Продукция', url: 'catalog.html', keys: 'каталог тумбы лайтпостеры щиты тривижн скроллер стрельбища маф навигация стела пилон' },
+    { title: 'Комплексное решение для благоустройства', desc: 'Единый архитектурный стиль квартала: павильоны, скамьи, урны, навигация, велопарковки', cat: 'Продукция', url: 'complex.html', keys: 'комплексное благоустройство маф сквер парк двор' },
+    // Комплектующие
+    { title: 'Комплектующие для павильонов', desc: 'Запасные части: анкерные группы, брусья скамей, кронштейны, стёкла триплекс', cat: 'Комплектующие', url: 'parts.html', keys: 'запчасти комплектующие детали тривижны' },
+    { title: 'Анкерная группа алюминиевая, тип 1', desc: 'Комплектующие · Анкеры · Акция', cat: 'Комплектующие', url: 'parts.html', keys: 'анкер крепление фундамент акция' },
+    { title: 'Брус скамьи, длина 3 м', desc: 'Комплектующие · Остановки алюминиевые · Распродажа', cat: 'Комплектующие', url: 'parts.html', keys: 'брус скамья лавочка распродажа' },
+    { title: 'Кронштейн боковой длинный, L = 1015 мм', desc: 'Комплектующие · Остановки стальные', cat: 'Комплектующие', url: 'parts.html', keys: 'кронштейн боковой крепёж' },
+    { title: 'Стекло боковое малое, триплекс 10 мм', desc: 'Комплектующие · 500 × 1865 мм, закалённый триплекс', cat: 'Комплектующие', url: 'parts.html', keys: 'стекло триплекс остекление' },
+    // Услуги и экспертиза
+    { title: 'Услуги производства', desc: 'Дизайн-бюро, конструкторское бюро, металлообработка, шеф-монтаж, монтаж конструкций', cat: 'Услуги', url: 'services.html', keys: 'услуги дизайн кб металлообработка гибка сварка покраска монтаж шеф-монтаж' },
+    { title: 'Лазерная резка латуни и металла', desc: 'ЧПУ-резка листового металла, цены, примеры деталей и расчёт по чертежам', cat: 'Услуги', url: 'service-laser-brass.html', keys: 'лазерная резка латунь металл чпу раскрой' },
+    { title: 'Экспертиза и документация', desc: 'Проектная документация, согласование, подготовка к торгам, расчёт коридора безопасности, ремонт', cat: 'Услуги', url: 'expertise.html', keys: 'экспертиза документация торги согласование ремонт модернизация' },
+    { title: 'Расчёт коридора безопасности', desc: 'Инженерный расчёт для размещения рекламных и дорожных конструкций', cat: 'Услуги', url: 'expertise-corridor.html', keys: 'коридор безопасности расчёт гост' },
+    { title: 'Документация для согласования', desc: 'Подготовка пакета документов для городских ведомств и КГА', cat: 'Услуги', url: 'expertise-approval.html', keys: 'согласование кга документы' },
+    { title: 'Документация для торгов и тендеров', desc: 'Технические задания и спецификации по 44-ФЗ и 223-ФЗ', cat: 'Услуги', url: 'expertise-bidding.html', keys: 'торги тендеры 44-фз 223-фз аукцион' },
+    { title: 'Ремонт и модернизация конструкций', desc: 'Восстановление, замена остекления и дооснащение павильонов', cat: 'Услуги', url: 'expertise-repair.html', keys: 'ремонт модернизация обслуживание' },
+    // Работы и новости
+    { title: 'Наши работы (портфолио)', desc: 'Реализованные проекты в Санкт-Петербурге, регионах России и СНГ', cat: 'Проекты', url: 'portfolio.html', keys: 'портфолио проекты объекты фото' },
+    { title: 'Сквер Финансистов — благоустройство', desc: 'Кейс комплексного оснащения городского пространства', cat: 'Проекты', url: 'project-skver-finansistov.html', keys: 'сквер финансистов кейс проект' },
+    { title: 'Новости и блог компании', desc: 'Проекты, события, отраслевые форумы и статьи о городской среде', cat: 'Новости', url: 'news.html', keys: 'новости блог события статьи' },
+    { title: 'ООО «ФАВОР-ГАРАНТ» внесено в Реестр надёжных партнёров', desc: 'Официальное включение в реестр Торгово-промышленной палаты РФ', cat: 'Новости', url: 'news-rnp.html', keys: 'реестр надёжных партнёров тпп' },
+    // О компании и контакты
+    { title: 'О компании ФАВОР-ГАРАНТ', desc: 'Завод инновационных металлоконструкций в Санкт-Петербурге с 2006 года', cat: 'Компания', url: 'about.html', keys: 'о компании завод производство история' },
+    { title: 'Команда и руководство', desc: 'Соколов Фёдор Семёнович — генеральный директор, руководители подразделений', cat: 'Компания', url: 'team.html', keys: 'команда руководство соколов фёдор генеральный директор сотрудники' },
+    { title: 'Контакты офиса и производства', desc: 'Телефоны 8 (800) 333-222-7, адреса в СПб, карты проезда, реквизиты и документы', cat: 'Компания', url: 'contacts.html', keys: 'контакты телефон адрес цветочная рыбацкий карта схема проезда соцсети' },
+    { title: 'Сертификаты и лицензии', desc: 'Подтверждение качества, ГОСТ, соответствие стандартам', cat: 'Компания', url: 'certificates.html', keys: 'сертификаты лицензии гост качество' },
+    { title: 'Гарантии', desc: 'Гарантийные обязательства на металлоконструкции и монтаж', cat: 'Компания', url: 'guarantees.html', keys: 'гарантия срок службы' },
+    { title: 'Отзывы клиентов', desc: 'Благодарственные письма заказчиков и муниципалитетов', cat: 'Компания', url: 'reviews.html', keys: 'отзывы благодарности клиенты' },
+    { title: 'Вакансии', desc: 'Открытые позиции на производстве и в офисе в Санкт-Петербурге', cat: 'Компания', url: 'vacancies.html', keys: 'вакансии работа карьера' },
+    { title: 'Реквизиты ООО «ФАВОР-ГАРАНТ»', desc: 'ИНН, КПП, ОГРН, юридический адрес и банковские реквизиты', cat: 'Документы', url: 'requisites.html', keys: 'реквизиты инн огрн юридические данные' },
+    { title: 'Личный кабинет — вход и регистрация', desc: 'Цены, оформление заявок, история заказов и подписка на новости компании', cat: 'Личный кабинет', url: 'login.html', keys: 'личный кабинет лк вход регистрация корзина' },
+  ];
+
+  const POPULAR = ['Атлант', 'SMART', 'Акции', 'Комплектующие', 'Лазерная резка', 'Контакты'];
+
+  const modal = document.createElement('div');
+  modal.className = 'site-search';
+  modal.id = 'site-search';
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Поиск по сайту');
+  modal.innerHTML = `
+    <div class="site-search__dialog">
+      <div class="site-search__bar">
+        <svg class="site-search__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input class="site-search__input" type="search" placeholder="Поиск по каталогу, услугам, комплектующим и разделам..." aria-label="Поиск по сайту" autocomplete="off">
+        <button class="site-search__close" type="button" aria-label="Закрыть поиск">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <div class="site-search__body"></div>
+      <div class="site-search__foot">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> выбор · <kbd>Enter</kbd> перейти · <kbd>Esc</kbd> закрыть</span>
+        <span>Найдено: <b data-search-count>0</b></span>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const input = modal.querySelector('.site-search__input');
+  const body = modal.querySelector('.site-search__body');
+  const closeBtn = modal.querySelector('.site-search__close');
+  const countEl = modal.querySelector('[data-search-count]');
+  let activeIdx = -1;
+  let lastTrigger = null;
+
+  const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const highlight = (text, q) => {
+    const safe = escHtml(text);
+    if (!q) return safe;
+    const rx = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return safe.replace(rx, '<mark>$1</mark>');
+  };
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    activeIdx = -1;
+    if (!q) {
+      countEl.textContent = INDEX.length;
+      body.innerHTML = `
+        <p class="site-search__hint">Популярные запросы</p>
+        <div class="site-search__chips">${POPULAR.map((p) => `<button class="site-search__chip" type="button">${p}</button>`).join('')}</div>
+      `;
+      body.querySelectorAll('.site-search__chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          input.value = chip.textContent;
+          render(input.value);
+          input.focus();
+        });
+      });
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = INDEX.filter((item) => {
+      const hay = `${item.title} ${item.desc} ${item.cat} ${item.keys}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    }).slice(0, 12);
+
+    countEl.textContent = hits.length;
+    if (!hits.length) {
+      body.innerHTML = `<p class="site-search__empty">По запросу «${escHtml(query.trim())}» ничего не найдено. Попробуйте изменить формулировку или позвоните <a class="lk-link" href="tel:+78003332227">8 (800) 333-222-7</a>.</p>`;
+      return;
+    }
+
+    body.innerHTML = `
+      <p class="site-search__hint">Результаты поиска</p>
+      <ul class="site-search__list">
+        ${hits.map((item) => `
+          <li class="site-search__item">
+            <a href="${item.url}">
+              <span class="site-search__main">
+                <span class="site-search__title">${highlight(item.title, terms[0])}</span>
+                <span class="site-search__desc">${escHtml(item.desc)}</span>
+              </span>
+              <span class="site-search__cat">${escHtml(item.cat)}</span>
+            </a>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+  }
+
+  function openSearch(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    render(input.value);
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeSearch() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  triggers.forEach((btn) => btn.addEventListener('click', () => openSearch(btn)));
+  closeBtn.addEventListener('click', closeSearch);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+  input.addEventListener('input', () => render(input.value));
+
+  input.addEventListener('keydown', (e) => {
+    const links = [...body.querySelectorAll('.site-search__item a')];
+    if (!links.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = e.key === 'ArrowDown' ? (activeIdx + 1) % links.length : (activeIdx - 1 + links.length) % links.length;
+      links.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
+      links[activeIdx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      links[activeIdx].click();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeSearch();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.hidden) openSearch(); else closeSearch();
+    }
+  });
 })();
