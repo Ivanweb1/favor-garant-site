@@ -25,22 +25,39 @@
     .cx-metric__val { flex: none; font-size: clamp(28px, 2.4vw, 34px); font-weight: 700; color: var(--navy); line-height: 1; }
     .cx-metric__lbl { font-size: 14px; line-height: 1.4; color: var(--muted); }
 
-    /* Панель переключения комплектаций / режимов */
-    .cx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 20px; }
-    .cx-tiers {
-      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-      border: 1px solid var(--line); border-radius: 999px; background: var(--light);
+    /* Раздел 01: 3 карточки-пакета комплектации остановочных площадок */
+    .cx-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .cx-pkg {
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--white);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     }
-    .cx-tiers .chip {
-      border-color: transparent; background: transparent;
-      padding: 8px 16px; font-size: 13.5px;
+    .cx-pkg:hover { border-color: rgba(42, 37, 96, .32); box-shadow: 0 14px 36px rgba(23, 22, 43, .08); }
+    .cx-pkg--flagship { border-color: rgba(42, 37, 96, .28); }
+    .cx-pkg.is-selected { border-color: var(--navy); box-shadow: 0 14px 36px rgba(42, 37, 96, .14); }
+    .cx-pkg__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--field); }
+    .cx-pkg__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cx-pkg__media.is-studio img { object-fit: contain; padding: 14px; mix-blend-mode: multiply; }
+    .cx-pkg__badge {
+      position: absolute; left: 14px; top: 14px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px);
+      font-size: 12px; font-weight: 600; color: var(--navy);
     }
-    .cx-tiers .chip:hover { background: rgba(255, 255, 255, .7); border-color: transparent; }
-    .cx-tiers .chip:focus:not(:focus-visible) { outline: none; }
-    .cx-tiers .chip[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .cx-tiers .chip[aria-pressed="true"] .chip__num { color: rgba(255, 255, 255, .78); }
-    .cx-tier-note { font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 440px; }
-    .cx-tier-note strong { color: var(--navy); font-weight: 600; }
+    .cx-pkg__badge--red { background: var(--red); color: var(--white); }
+    .cx-pkg__body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+    .cx-pkg__title { font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--navy); }
+    .cx-pkg__lead { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .cx-pkg__list { display: grid; gap: 8px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+    .cx-pkg__list li { position: relative; padding-left: 22px; }
+    .cx-pkg__list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--navy); }
+    .cx-pkg--flagship .cx-pkg__list li::before { color: var(--red); }
+    .cx-pkg__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; }
+    .cx-pkg__btn { width: 100%; justify-content: center; }
+    .cx-pkg__btn.is-added { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .cx-pkg__more { margin: 4px auto 0; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .cx-pkg__more:hover { color: var(--navy); }
+    @media (max-width: 1020px) { .cx-packages { grid-template-columns: 1fr; } }
 
     /* Интерактивная сцена: на десктопе тянется ровно по высоте карточки справа, чтобы карточка не прыгала */
     .cx-stage { position: relative; align-self: stretch; aspect-ratio: 1400 / 819; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--field); }
@@ -473,53 +490,71 @@
         </div>
       </div>
 
-      <!-- Переключатель уровня оснащения (идея: село / город / центр СПб) -->
-      <div class="cx-bar">
-        <div class="cx-tiers" role="group" aria-label="Уровень комплектации остановки" id="road-tiers">
-          <button class="chip" type="button" data-tier="village" aria-pressed="false">Село / область <span class="chip__num">3</span></button>
-          <button class="chip" type="button" data-tier="city" aria-pressed="false">Городской стандарт <span class="chip__num">6</span></button>
-          <button class="chip" type="button" data-tier="center" aria-pressed="true">Исторический центр / SMART <span class="chip__num">6+</span></button>
-        </div>
-        <p class="cx-tier-note" id="road-tier-note">
-          <strong>Центр Петербурга / SMART:</strong> флагманский павильон с&nbsp;электронным табло, Wi-Fi, подсветкой, навигационным пилоном и&nbsp;полным набором элементов.
-        </p>
-      </div>
-
-      <!-- Интерактивная сцена остановки -->
-      <div class="hotspots" id="road-hotspots">
-        <div class="cx-stage" id="road-stage">
-          <img class="cx-stage__img" id="road-stage-img" src="img/catalog/smart-stage-photo.jpg" alt="Остановочная площадка — комплектация Исторический центр SMART" width="1400" height="819">
-          <div id="road-pins"></div>
-          <p class="hotspots__hint">Нажмите на&nbsp;точку, чтобы увидеть элемент площадки</p>
-        </div>
-
-        <div class="cx-card" id="road-card">
-          <div class="hotspots__media">
-            <img id="road-card-img" src="img/catalog/shelter-atlant-smart-photo.jpg" alt="" width="960" height="720">
+      <!-- 3 уровня комплектации остановочных площадок в ряд -->
+      <div class="cx-packages" id="road-packages">
+        <article class="cx-pkg" data-pkg="village">
+          <div class="cx-pkg__media is-studio">
+            <img src="img/catalog/shelter-region.jpg" alt="Остановочный павильон Регион — комплектация Село и область" width="960" height="720" loading="lazy">
+            <span class="cx-pkg__badge">Базовый · 3 элемента</span>
           </div>
-          <div class="cx-card__meta">
-            <p class="hotspots__count" id="road-card-count">01 / 06</p>
-            <div class="hotspots__nav">
-              <button class="slider-nav__btn" id="road-prev" type="button" aria-label="Предыдущий элемент">
-                <svg class="arr arr--prev" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              </button>
-              <button class="slider-nav__btn" id="road-next" type="button" aria-label="Следующий элемент">
-                <svg class="arr arr--next" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              </button>
+          <div class="cx-pkg__body">
+            <h3 class="cx-pkg__title">Село / область</h3>
+            <p class="cx-pkg__lead">Надёжный антивандальный комплект под региональные дорожные программы и&nbsp;оптимальный бюджет.</p>
+            <ul class="cx-pkg__list">
+              <li>Остановочный павильон «Регион» или «Компакт»</li>
+              <li>Дорожный указатель маршрутов и&nbsp;остановки</li>
+              <li>Антивандальная урна в&nbsp;цвет каркаса (RAL)</li>
+              <li>Быстрый монтаж, расчёт на&nbsp;ветровые и&nbsp;снеговые нагрузки</li>
+            </ul>
+            <div class="cx-pkg__foot">
+              <button class="btn btn--outline cx-pkg__btn" type="button" data-pick-tier="village">Выбрать комплектацию</button>
+              <a class="cx-pkg__more" href="bus-shelters.html#suburb">Смотреть павильоны →</a>
             </div>
           </div>
-          <h3 class="hotspots__title" id="road-card-title">Остановочные павильоны</h3>
-          <p class="hotspots__text" id="road-card-text"></p>
-          <div class="cx-card__specs" id="road-card-specs"></div>
-          <div class="cx-card__footer">
-            <button class="cx-card__add" type="button" id="road-card-add">+ В&nbsp;расчёт проекта</button>
-            <a class="cx-card__link" id="road-card-link" href="bus-shelter-atlant.html">Смотреть модели →</a>
-          </div>
-        </div>
-      </div>
+        </article>
 
-      <!-- Быстрый список всех 6 элементов дорожной инфраструктуры -->
-      <div class="cx-pills" id="road-pills" aria-label="Элементы дорожной инфраструктуры"></div>
+        <article class="cx-pkg" data-pkg="city">
+          <div class="cx-pkg__media">
+            <img src="img/photos/01-hero-pavilion.jpg" alt="Остановочный павильон Атлант — комплектация Городской стандарт" width="1400" height="875" loading="lazy">
+            <span class="cx-pkg__badge">Оптимальный · 6 элементов</span>
+          </div>
+          <div class="cx-pkg__body">
+            <h3 class="cx-pkg__title">Городской стандарт</h3>
+            <p class="cx-pkg__lead">Сбалансированное оснащение для магистралей и&nbsp;жилых кварталов с&nbsp;навигацией и&nbsp;лайтпостером.</p>
+            <ul class="cx-pkg__list">
+              <li>Остановочный павильон «Атлант» или «Городской»</li>
+              <li>Двусторонний навигационный пилон и&nbsp;указатели</li>
+              <li>Лайтпостер сити-формата 1,2&nbsp;×&nbsp;1,8&nbsp;м с&nbsp;подсветкой</li>
+              <li>Велопарковка и&nbsp;урна в&nbsp;единой стилистике</li>
+            </ul>
+            <div class="cx-pkg__foot">
+              <button class="btn btn--outline cx-pkg__btn" type="button" data-pick-tier="city">Выбрать комплектацию</button>
+              <a class="cx-pkg__more" href="bus-shelters.html#city">Смотреть павильоны →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cx-pkg cx-pkg--flagship" data-pkg="center">
+          <div class="cx-pkg__media">
+            <img src="img/catalog/smart-stage-photo.jpg" alt="Умный остановочный павильон Атлант SMART — Исторический центр" width="1400" height="819" loading="lazy">
+            <span class="cx-pkg__badge cx-pkg__badge--red">Флагман · 6+ элементов</span>
+          </div>
+          <div class="cx-pkg__body">
+            <h3 class="cx-pkg__title">Исторический центр / SMART</h3>
+            <p class="cx-pkg__lead">Умный остановочный комплекс с&nbsp;цифровыми сервисами и&nbsp;согласованием под требования КГА и&nbsp;КГИОП.</p>
+            <ul class="cx-pkg__list">
+              <li>Умный павильон «Атлант SMART» с&nbsp;LED-подсветкой</li>
+              <li>Электронное табло прибытия, Wi-Fi, USB, кнопка&nbsp;112</li>
+              <li>Навигационный пилон и&nbsp;лайтпостер сити-формата</li>
+              <li>Велопарковка, урна и&nbsp;индивидуальный цвет по&nbsp;RAL</li>
+            </ul>
+            <div class="cx-pkg__foot">
+              <button class="btn btn--primary cx-pkg__btn" type="button" data-pick-tier="center">Выбрать комплектацию</button>
+              <a class="cx-pkg__more" href="bus-shelter-atlant.html">Подробнее об&nbsp;Атлант SMART →</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1076,129 +1111,41 @@
   }
 
   /* =========================================================
-     ВИДЖЕТ 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (с переключением 3 уровней)
+     ВИДЖЕТ 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (3 карточки-пакета комплектации)
      ========================================================= */
   let currentTier = 'center';
-  let currentRoadIdx = 0;
+  let selectedPkgTier = null;
 
-  const roadStageImg = document.getElementById('road-stage-img');
-  const roadStageBadge = document.getElementById('road-stage-badge');
-  const roadTierNote = document.getElementById('road-tier-note');
-  const roadPinsBox = document.getElementById('road-pins');
-  const roadPillsBox = document.getElementById('road-pills');
-
-  function getActiveRoadItems() {
-    const tier = ROAD_TIERS[currentTier];
-    return tier.activeIds.map(id => {
-      const base = ROAD_ITEMS.find(x => x.id === id);
-      const ov = (tier.overrides && tier.overrides[id]) || {};
-      return { ...base, ...ov, pos: tier.pins[id] };
+  function renderRoadPackages() {
+    document.querySelectorAll('#road-packages .cx-pkg').forEach(card => {
+      const tierKey = card.dataset.pkg;
+      const isSelected = selectedPkgTier === tierKey;
+      card.classList.toggle('is-selected', isSelected);
+      const btn = card.querySelector('[data-pick-tier]');
+      if (btn) {
+        btn.classList.toggle('is-added', isSelected);
+        const count = ROAD_TIERS[tierKey].activeIds.length;
+        btn.textContent = isSelected ? `✓ В расчёте (${count} поз.)` : 'Выбрать комплектацию';
+      }
     });
   }
 
-  function renderRoadStage() {
-    const tier = ROAD_TIERS[currentTier];
-    roadStageImg.classList.add('is-fading');
-    document.getElementById('road-stage').classList.toggle('is-studio', currentTier === 'village');
-    setTimeout(() => {
-      roadStageImg.src = tier.img;
-      roadStageImg.alt = 'Остановочная площадка — ' + tier.label;
-      roadStageImg.classList.remove('is-fading');
-    }, 140);
-    if (roadStageBadge) roadStageBadge.textContent = tier.badge;
-    roadTierNote.innerHTML = tier.note;
-
-    const active = getActiveRoadItems();
-    if (currentRoadIdx >= active.length) currentRoadIdx = 0;
-
-    roadPinsBox.innerHTML = active.map((item, idx) => `
-      <button class="hotspot${idx === currentRoadIdx ? ' is-active' : ''}" type="button"
-        style="--x: ${item.pos.x}%; --y: ${item.pos.y}%"
-        data-road-pin="${idx}" aria-label="${item.title}">${idx + 1}</button>
-    `).join('');
-
-    roadPinsBox.querySelectorAll('[data-road-pin]').forEach(btn => {
-      const idx = Number(btn.dataset.roadPin);
-      btn.addEventListener('click', () => selectRoad(idx));
-      btn.addEventListener('mouseenter', () => {
-        if (window.matchMedia('(hover: hover)').matches) selectRoad(idx);
-      });
-    });
-
-    renderRoadPills();
-    renderRoadCard();
-  }
-
-  function renderRoadPills() {
-    const tier = ROAD_TIERS[currentTier];
-    const active = getActiveRoadItems();
-    roadPillsBox.innerHTML = ROAD_ITEMS.map((item) => {
-      const activeIdx = active.findIndex(a => a.id === item.id);
-      const included = activeIdx !== -1;
-      const isCurrent = included && activeIdx === currentRoadIdx;
-      const isPicked = picked.has(item.id);
-      return `
-        <button class="cx-pill${isCurrent ? ' is-active' : ''}${!included ? ' is-excluded' : ''}${isPicked ? ' is-picked' : ''}"
-          type="button" data-road-pill="${item.id}" ${!included ? 'title="Доступно в комплектациях «Город» и «Центр»"' : ''}>
-          <span class="cx-pill__num">${included ? activeIdx + 1 : '–'}</span>
-          <span>${item.short}</span>
-        </button>
-      `;
-    }).join('');
-
-    roadPillsBox.querySelectorAll('[data-road-pill]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.roadPill;
-        const active = getActiveRoadItems();
-        const idx = active.findIndex(a => a.id === id);
-        if (idx !== -1) selectRoad(idx);
-      });
-    });
-  }
-
-  function renderRoadCard() {
-    const active = getActiveRoadItems();
-    const item = active[currentRoadIdx];
-    const num = String(currentRoadIdx + 1).padStart(2, '0');
-    const tot = String(active.length).padStart(2, '0');
-    document.getElementById('road-card-img').src = item.img;
-    document.getElementById('road-card-img').alt = item.title;
-    document.getElementById('road-card-img').parentElement.classList.toggle('is-studio', item.img.includes('shelter-region.jpg'));
-    document.getElementById('road-card-count').textContent = `${num} / ${tot}`;
-    document.getElementById('road-card-title').textContent = item.title;
-    document.getElementById('road-card-text').textContent = item.text;
-    document.getElementById('road-card-specs').innerHTML = item.specs.map(([k, v]) => `
-      <div class="cx-card__spec"><span>${k}</span><span>${v}</span></div>
-    `).join('');
-    const addBtn = document.getElementById('road-card-add');
-    const isAdded = picked.has(item.id);
-    addBtn.classList.toggle('is-added', isAdded);
-    addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
-    addBtn.onclick = () => togglePick(item.id);
-
-    const link = document.getElementById('road-card-link');
-    link.href = item.link;
-    link.textContent = item.linkText;
-  }
-
-  function selectRoad(idx) {
-    const active = getActiveRoadItems();
-    currentRoadIdx = (idx + active.length) % active.length;
-    roadPinsBox.querySelectorAll('.hotspot').forEach((p, n) => p.classList.toggle('is-active', n === currentRoadIdx));
-    renderRoadPills();
-    renderRoadCard();
-  }
-
-  document.querySelectorAll('#road-tiers .chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      currentTier = chip.dataset.tier;
-      document.querySelectorAll('#road-tiers .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-      currentRoadIdx = 0;
-      renderRoadStage();
+  document.querySelectorAll('[data-pick-tier]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tierKey = btn.dataset.pickTier;
+      const roadIds = ROAD_ITEMS.map(x => x.id);
+      if (selectedPkgTier === tierKey) {
+        selectedPkgTier = null;
+        roadIds.forEach(id => picked.delete(id));
+      } else {
+        selectedPkgTier = tierKey;
+        currentTier = tierKey;
+        roadIds.forEach(id => picked.delete(id));
+        ROAD_TIERS[tierKey].activeIds.forEach(id => picked.add(id));
+      }
+      syncAllPickUI();
     });
   });
-  document.getElementById('road-prev').addEventListener('click', () => selectRoad(currentRoadIdx - 1));
-  document.getElementById('road-next').addEventListener('click', () => selectRoad(currentRoadIdx + 1));
 
   /* =========================================================
      ВИДЖЕТ 2: ГОРОДСКИЕ ПРОСТРАНСТВА (10 элементов на карте парка)
@@ -1335,8 +1282,7 @@
   }
 
   function syncAllPickUI() {
-    renderRoadCard();
-    renderRoadPills();
+    renderRoadPackages();
     renderParkCard();
     renderParkPills();
     renderBuilder();
@@ -1367,7 +1313,7 @@
   });
 
   // Старт
-  renderRoadStage();
+  renderRoadPackages();
   initPark();
   renderBuilder();
 })();
