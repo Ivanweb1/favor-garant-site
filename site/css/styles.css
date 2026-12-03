@@ -3023,19 +3023,37 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .parts__price-now { display: block; color: var(--red); }
 .parts__price-old { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--grey); }
 
-/* 2. Социальные сети: в подвале (колонка «Адреса») и на странице «Контакты» */
+/* 2. Социальные сети: в подвале (узкая полоса во всю ширину) и на странице «Контакты» */
 .socials { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.footer__socials .socials { gap: 8px; margin-top: 8px; }
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 44px;
+  padding: 20px 28px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .04);
+}
+.footer__socials-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+}
+.footer__socials .socials { gap: 10px; }
+.footer__socials + .footer__bottom { margin-top: 28px; }
 .socials--dark .socials__link {
-  min-height: 36px;
-  padding: 0 14px 0 11px;
+  min-height: 38px;
+  padding: 0 16px 0 12px;
   border-color: rgba(255, 255, 255, .22);
   background: rgba(255, 255, 255, .06);
   font-size: 13px;
   font-weight: 500;
   color: var(--white);
 }
-.socials--dark .socials__link:hover {
+.socials--dark a.socials__link:hover {
   border-color: var(--red);
   background: var(--red);
   color: var(--white);
@@ -3071,32 +3089,12 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   text-decoration: none;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.socials__link:hover {
+a.socials__link:hover {
   border-color: var(--red);
   background: var(--red);
   color: var(--white);
 }
-.socials__link:hover circle { fill: var(--white); }
-.socials__link--soon {
-  cursor: default;
-  border-style: dashed;
-  opacity: .72;
-}
-.socials__link--soon:hover {
-  border-color: var(--line);
-  background: var(--field);
-  color: var(--navy);
-}
-.socials--dark .socials__link--soon:hover {
-  border-color: rgba(255, 255, 255, .22);
-  background: rgba(255, 255, 255, .06);
-  color: var(--white);
-}
-.socials__soon {
-  font-size: 11px;
-  font-weight: 500;
-  opacity: .75;
-}
+a.socials__link:hover circle { fill: var(--white); }
 
 /* 3. Поиск по сайту: кнопка в шапке и модальное окно с живыми результатами */
 .header__search {
@@ -3305,6 +3303,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   font-size: 14px;
 }
 @media (max-width: 600px) {
-  .contacts-socials { padding: 18px 20px; }
+  .contacts-socials,
+  .footer__socials { padding: 18px 20px; }
   .site-search__item a { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
