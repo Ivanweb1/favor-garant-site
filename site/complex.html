@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202e">
+  <link rel="stylesheet" href="css/styles.css?v=20261203a">
 
   <style>
     /* ===== Страница «Комплексное благоустройство» (локальные стили) ===== */
@@ -70,14 +70,45 @@
     .cx-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
     .cx-stage.is-studio .cx-stage__img { object-fit: contain; padding: 16px; mix-blend-mode: multiply; }
     .cx-stage__img.is-fading { opacity: .25; }
-    .cx-stage--park { aspect-ratio: 3 / 2; background: #e8efe7; border: 1px solid var(--line); }
-    .cx-stage--park .cx-stage__img { object-fit: cover; }
-    #park-pins { position: absolute; z-index: 2; }
+    .cx-stage--park,
+    .cx-stage--stop { aspect-ratio: 3 / 2; background: #e8efe7; border: 1px solid var(--line); }
+    .cx-stage--stop { background: #e6ecf2; }
+    .cx-stage--park .cx-stage__img,
+    .cx-stage--stop .cx-stage__img { object-fit: cover; }
+    #park-pins,
+    #stop-pins { position: absolute; z-index: 2; }
     @media (min-width: 1081px) {
       .hotspots { align-items: stretch; }
       .cx-card { min-height: 550px; }
-      .cx-stage, .cx-stage--park { aspect-ratio: auto; height: 100%; min-height: 550px; }
+      .cx-stage, .cx-stage--park, .cx-stage--stop { aspect-ratio: auto; height: 100%; min-height: 550px; }
     }
+
+    /* Переключатель схем компоновки остановочной площадки (1,2+6 / +3 / +4 / +5) */
+    .cx-schemes {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 20px; margin-bottom: 16px;
+    }
+    .cx-schemes__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cx-scheme-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--white);
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--navy);
+      cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .cx-scheme-btn:hover { border-color: var(--navy); background: var(--tint); }
+    .cx-scheme-btn.is-active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .cx-scheme-btn__code {
+      font-size: 11.5px; font-weight: 600; opacity: .72;
+    }
+    .cx-schemes__note { font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .cx-subhead {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 20px; margin: clamp(36px, 4.5vw, 52px) 0 18px;
+      padding-top: clamp(28px, 3.5vw, 40px); border-top: 1px solid var(--line);
+    }
+    .cx-subhead__title { font-size: clamp(20px, 2vw, 24px); font-weight: 700; color: var(--navy); }
+    .cx-subhead__note { font-size: 14px; color: var(--muted); }
     .cx-stage__svg { width: 100%; height: 100%; display: block; }
     .cx-stage__badge {
       position: absolute; right: 16px; top: 16px; z-index: 3;
@@ -125,30 +156,45 @@
     /* Список элементов под сценой (быстрый выбор + мобильный UX) */
     .cx-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     #park-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-    #park-pills .cx-pill { justify-content: flex-start; width: 100%; padding: 9px 12px; }
+    #stop-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    #park-pills .cx-pill,
+    #stop-pills .cx-pill { justify-content: flex-start; width: 100%; padding: 9px 12px; }
     @media (max-width: 1080px) {
-      #park-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cx-stage--park .cx-stage__img { object-fit: cover; }
+      #park-pills,
+      #stop-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cx-stage--park .cx-stage__img,
+      .cx-stage--stop .cx-stage__img { object-fit: cover; }
     }
     @media (max-width: 720px) {
-      /* на мобильном — одна компактная прокручиваемая строка чипов вместо простыни из 10 строк */
-      #park-pills {
+      /* на мобильном — одна компактная прокручиваемая строка чипов вместо простыни */
+      #park-pills,
+      #stop-pills {
         display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
         margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 4px;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
       }
-      #park-pills::-webkit-scrollbar { display: none; }
-      #park-pills .cx-pill { flex: none; width: auto; padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
+      #park-pills::-webkit-scrollbar,
+      #stop-pills::-webkit-scrollbar { display: none; }
+      #park-pills .cx-pill,
+      #stop-pills .cx-pill { flex: none; width: auto; padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
+      .cx-schemes__tabs {
+        flex-wrap: nowrap; overflow-x: auto; max-width: 100%;
+        padding-bottom: 2px; scrollbar-width: none;
+      }
+      .cx-schemes__tabs::-webkit-scrollbar { display: none; }
+      .cx-scheme-btn { flex: none; padding: 8px 13px; font-size: 12.5px; white-space: nowrap; }
     }
     .cx-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--white);
       font: inherit; font-size: 13px; font-weight: 500; color: var(--ink);
-      cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+      cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease, opacity .2s ease;
     }
-    .cx-pill:hover { border-color: var(--navy); background: var(--tint); }
-    .cx-pill.is-active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .cx-pill:hover { border-color: var(--navy); background: var(--tint); opacity: 1; }
+    .cx-pill.is-active { border-color: var(--navy); background: var(--navy); color: var(--white); opacity: 1; }
+    .cx-pill.is-alt { border-style: dashed; opacity: .7; }
+    .cx-pill.is-alt:hover { opacity: 1; }
     .cx-pill__num {
       display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
       background: var(--light); color: var(--navy); font-size: 11px; font-weight: 700;
@@ -536,7 +582,7 @@
           <p class="cx-metric__lbl">направления: остановочные площадки и&nbsp;парковые зоны</p>
         </div>
         <div class="cx-metric">
-          <p class="cx-metric__val">16</p>
+          <p class="cx-metric__val">17</p>
           <p class="cx-metric__lbl">типов изделий в&nbsp;едином дизайн-коде</p>
         </div>
         <div class="cx-metric">
@@ -559,24 +605,87 @@
           </h2>
         </div>
         <div class="page-head__aside">
-          <p class="page-head__text">Масштабируемая комплектация под задачу и&nbsp;бюджет территории: от&nbsp;лаконичного базового павильона для области до&nbsp;умного комплекса с&nbsp;электронным табло и&nbsp;Wi-Fi в&nbsp;центре города.</p>
+          <p class="page-head__text">Интерактивная схема компоновки остановочной площадки: базовая комплектация (павильон, урна, знак остановки) и&nbsp;три взаимоисключающих варианта информационного носителя — пилон, стенд&nbsp;ИС&nbsp;А0 или&nbsp;лайтпостер.</p>
         </div>
       </div>
 
-      <!-- 3 уровня комплектации остановочных площадок в ряд -->
+      <!-- Переключатель 4 допустимых схем компоновки -->
+      <div class="cx-schemes" id="stop-schemes">
+        <div class="cx-schemes__tabs" role="tablist" aria-label="Варианты компоновки остановочной площадки">
+          <button class="cx-scheme-btn" type="button" role="tab" aria-selected="false" data-stop-scheme="base">
+            <span>Базовая</span>
+            <span class="cx-scheme-btn__code">1, 2 (+6)</span>
+          </button>
+          <button class="cx-scheme-btn is-active" type="button" role="tab" aria-selected="true" data-stop-scheme="pylon">
+            <span>С пилоном</span>
+            <span class="cx-scheme-btn__code">1, 2, 3 (+6)</span>
+          </button>
+          <button class="cx-scheme-btn" type="button" role="tab" aria-selected="false" data-stop-scheme="stand">
+            <span>Со стендом ИС А0</span>
+            <span class="cx-scheme-btn__code">1, 2, 4 (+6)</span>
+          </button>
+          <button class="cx-scheme-btn" type="button" role="tab" aria-selected="false" data-stop-scheme="lightposter">
+            <span>С лайтпостером</span>
+            <span class="cx-scheme-btn__code">1, 2, 5 (+6)</span>
+          </button>
+        </div>
+        <p class="cx-schemes__note">Элементы&nbsp;3, 4 и&nbsp;5 устанавливаются только по&nbsp;отдельности — выберите нужный вариант</p>
+      </div>
+
+      <!-- Интерактивная 3D-сцена остановочной площадки -->
+      <div class="hotspots" id="stop-hotspots">
+        <div class="cx-stage cx-stage--stop" id="stop-stage">
+          <img class="cx-stage__img" id="stop-stage-img" src="img/complex/stop-pylon.jpg" alt="Интерактивная схема компоновки остановочной площадки" width="1264" height="848" loading="eager">
+          <div id="stop-pins"></div>
+          <p class="hotspots__hint">Нажмите на&nbsp;точку на&nbsp;схеме остановки, чтобы увидеть элемент</p>
+        </div>
+
+        <div class="cx-card" id="stop-card">
+          <div class="hotspots__media">
+            <img id="stop-card-img" src="img/catalog/shelter-atlant-photo.jpg" alt="" width="960" height="720">
+          </div>
+          <div class="cx-card__meta">
+            <p class="hotspots__count" id="stop-card-count">01 / 07</p>
+            <div class="hotspots__nav">
+              <button class="slider-nav__btn" id="stop-prev" type="button" aria-label="Предыдущий элемент">
+                <svg class="arr arr--prev" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <button class="slider-nav__btn" id="stop-next" type="button" aria-label="Следующий элемент">
+                <svg class="arr arr--next" width="10" height="11" viewBox="0 0 13 14" aria-hidden="true"><path d="M.74.68l11 12M11.74 12.68V1.84M11.74 12.68H1.88" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </div>
+          <h3 class="hotspots__title" id="stop-card-title">Остановочный павильон</h3>
+          <p class="hotspots__text" id="stop-card-text"></p>
+          <div class="cx-card__specs" id="stop-card-specs"></div>
+          <div class="cx-card__footer">
+            <button class="cx-card__add" type="button" id="stop-card-add">+ В&nbsp;расчёт проекта</button>
+            <a class="link-arrow cx-card__link" id="stop-card-link" href="bus-shelters.html">Все павильоны</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрый список всех 7 элементов остановочной площадки -->
+      <div class="cx-pills" id="stop-pills" aria-label="Элементы остановочной площадки"></div>
+
+      <!-- 3 уровня комплектации остановочных площадок по типу территории -->
+      <div class="cx-subhead">
+        <h3 class="cx-subhead__title">Готовые уровни оснащения под задачу территории</h3>
+        <p class="cx-subhead__note">Масштабируем серию павильона и&nbsp;набор опций под бюджет региона или центра города</p>
+      </div>
       <div class="cx-packages" id="road-packages">
         <article class="cx-pkg" data-pkg="village">
           <div class="cx-pkg__media is-studio">
             <img src="img/catalog/shelter-region.jpg" alt="Остановочный павильон Регион — комплектация Село и область" width="960" height="720" loading="lazy">
-            <span class="cx-pkg__badge">Базовый · 3 элемента</span>
+            <span class="cx-pkg__badge">Базовый · 1, 2 (+6)</span>
           </div>
           <div class="cx-pkg__body">
             <h3 class="cx-pkg__title">Село / область</h3>
             <p class="cx-pkg__lead">Надёжный антивандальный комплект под региональные дорожные программы и&nbsp;оптимальный бюджет.</p>
             <ul class="cx-pkg__list">
-              <li>Остановочный павильон «Регион» или «Компакт»</li>
-              <li>Дорожный указатель маршрутов и&nbsp;остановки</li>
-              <li>Антивандальная урна в&nbsp;цвет каркаса (RAL)</li>
+              <li>Остановочный павильон «Регион» или «Компакт» (1)</li>
+              <li>Антивандальная урна для мусора в&nbsp;цвет каркаса (2)</li>
+              <li>Знак остановки на&nbsp;кронштейне павильона (6)</li>
               <li>Быстрый монтаж, расчёт на&nbsp;ветровые и&nbsp;снеговые нагрузки</li>
             </ul>
             <div class="cx-pkg__foot">
@@ -589,16 +698,16 @@
         <article class="cx-pkg" data-pkg="city">
           <div class="cx-pkg__media">
             <img src="img/photos/01-hero-pavilion.jpg" alt="Остановочный павильон Атлант — комплектация Городской стандарт" width="1400" height="875" loading="lazy">
-            <span class="cx-pkg__badge">Оптимальный · 6 элементов</span>
+            <span class="cx-pkg__badge">Оптимальный · 1, 2, 3/4/5 (+6)</span>
           </div>
           <div class="cx-pkg__body">
             <h3 class="cx-pkg__title">Городской стандарт</h3>
-            <p class="cx-pkg__lead">Сбалансированное оснащение для магистралей и&nbsp;жилых кварталов с&nbsp;навигацией и&nbsp;лайтпостером.</p>
+            <p class="cx-pkg__lead">Сбалансированное оснащение для магистралей и&nbsp;жилых кварталов с&nbsp;информационным носителем на&nbsp;выбор.</p>
             <ul class="cx-pkg__list">
-              <li>Остановочный павильон «Атлант» или «Городской»</li>
-              <li>Двусторонний навигационный пилон и&nbsp;указатели</li>
-              <li>Лайтпостер сити-формата 1,2&nbsp;×&nbsp;1,8&nbsp;м с&nbsp;подсветкой</li>
-              <li>Велопарковка и&nbsp;урна в&nbsp;единой стилистике</li>
+              <li>Остановочный павильон «Атлант» или «Городской» (1)</li>
+              <li>Один носитель на&nbsp;выбор: пилон (3), стенд ИС&nbsp;А0 (4) или лайтпостер (5)</li>
+              <li>Урна для мусора (2) и&nbsp;знак остановки (6)</li>
+              <li>Велопарковка в&nbsp;единой стилистике и&nbsp;цвете RAL</li>
             </ul>
             <div class="cx-pkg__foot">
               <button class="btn btn--outline cx-pkg__btn" type="button" data-pick-tier="city">Выбрать комплектацию</button>
@@ -610,16 +719,16 @@
         <article class="cx-pkg cx-pkg--flagship" data-pkg="center">
           <div class="cx-pkg__media">
             <img src="img/catalog/smart-stage-photo.jpg" alt="Умный остановочный павильон Атлант SMART — Исторический центр" width="1400" height="819" loading="lazy">
-            <span class="cx-pkg__badge cx-pkg__badge--red">Флагман · 6+ элементов</span>
+            <span class="cx-pkg__badge cx-pkg__badge--red">Флагман · SMART</span>
           </div>
           <div class="cx-pkg__body">
             <h3 class="cx-pkg__title">Исторический центр / SMART</h3>
             <p class="cx-pkg__lead">Умный остановочный комплекс с&nbsp;цифровыми сервисами и&nbsp;согласованием под требования КГА и&nbsp;КГИОП.</p>
             <ul class="cx-pkg__list">
-              <li>Умный павильон «Атлант SMART» с&nbsp;LED-подсветкой</li>
+              <li>Умный павильон «Атлант SMART» с&nbsp;LED-подсветкой (1)</li>
               <li>Электронное табло прибытия, Wi-Fi, USB, кнопка&nbsp;112</li>
-              <li>Навигационный пилон и&nbsp;лайтпостер сити-формата</li>
-              <li>Велопарковка, урна и&nbsp;индивидуальный цвет по&nbsp;RAL</li>
+              <li>На выбор: информационный лайтпостер (5) или пилон (3)</li>
+              <li>Урна (2), знак остановки (6), велопарковка и&nbsp;цвет по&nbsp;RAL</li>
             </ul>
             <div class="cx-pkg__foot">
               <button class="btn btn--primary cx-pkg__btn" type="button" data-pick-tier="center">Выбрать комплектацию</button>
@@ -908,10 +1017,13 @@
           <p class="footer__hours">Пн–Пт с&nbsp;8:00 до&nbsp;17:00<br>Обед с&nbsp;12:00 до&nbsp;12:30</p>
         </div>
         <div class="footer__place footer__socials">
-          <p class="footer__place-name">Соцсети</p>
-          <div class="socials socials--dark" aria-label="Мы в социальных сетях">
+          <p class="footer__place-name">Мы в&nbsp;Соцсетях</p>
+          <div class="socials socials--dark" aria-label="Мы в Соцсетях">
+            <a class="socials__link" href="https://www.pinterest.com/FavorGarant/" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.02 2C6.49 2 2 6.49 2 12.02c0 4.24 2.64 7.86 6.36 9.32-.09-.79-.17-2.01.04-2.87.18-.78 1.18-4.99 1.18-4.99s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.15-1.88 3.15-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.74 2.28.08.1.09.19.07.29-.07.31-.24 1-.28 1.14-.04.18-.15.22-.34.13-1.26-.59-2.05-2.43-2.05-3.91 0-3.18 2.31-6.1 6.66-6.1 3.5 0 6.22 2.49 6.22 5.82 0 3.47-2.19 6.27-5.23 6.27-1.02 0-1.98-.53-2.31-1.16l-.63 2.4c-.23.88-.84 1.98-1.26 2.65.95.29 1.95.45 2.99.45 5.53 0 10.02-4.49 10.02-10.02S17.55 2 12.02 2z" fill="currentColor"/></svg><span>Pinterest</span></a>
             <a class="socials__link" href="https://vk.com/favorgarant" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.16 17.5c-5.47 0-8.59-3.75-8.72-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.31z" fill="currentColor"/></svg><span>ВКонтакте</span></a>
-            <a class="socials__link" href="https://t.me/favorgarant" target="_blank" rel="noopener" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.66 4.42L3.54 11.02c-1.17.47-1.16 1.12-.21 1.41l4.4 1.37 10.18-6.42c.48-.29.92-.13.56.19l-8.25 7.45-.31 4.56c.45 0 .65-.21.9-.45l2.17-2.11 4.51 3.33c.83.46 1.43.22 1.64-.77l2.97-14c.3-1.21-.46-1.76-1.44-1.16z" fill="currentColor"/></svg><span>Telegram</span></a>
+            <a class="socials__link" href="https://www.youtube.com/channel/UC9x1yZv6wpgqjD97ypKf7FQ" target="_blank" rel="noopener" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15V9l5.2 3L10 15z" fill="currentColor"/></svg><span>YouTube</span></a>
+            <a class="socials__link" href="https://ok.ru/group/54146232549445" target="_blank" rel="noopener" aria-label="Одноклассники"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.4a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm0-6a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm4.95 7.45a1.2 1.2 0 0 0-1.65-.37 6.3 6.3 0 0 1-6.6 0 1.2 1.2 0 1 0-1.28 2.02 8.7 8.7 0 0 0 2.9 1.15l-2.46 2.46a1.2 1.2 0 1 0 1.7 1.7L12 17.37l2.44 2.44a1.2 1.2 0 1 0 1.7-1.7l-2.46-2.46a8.7 8.7 0 0 0 2.9-1.15 1.2 1.2 0 0 0 .37-1.65z" fill="currentColor"/></svg><span>Одноклассники</span></a>
+            <span class="socials__link socials__link--soon" aria-label="Rutube — скоро" title="Скоро"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 13.7h-4.7v-3.5h4.7c1.1 0 1.7.6 1.7 1.75s-.6 1.75-1.7 1.75zm5.1-6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM14.8 7.5H6.5V19h3.2v-2.7h4.3l2.3 2.7h3.7l-2.7-3.2c1.4-.6 2.2-1.9 2.2-3.8 0-2.8-1.8-4.5-4.7-4.5z" fill="currentColor"/></svg><span>Rutube</span><span class="socials__soon">скоро</span></span>
           </div>
         </div>
       </div>
@@ -928,135 +1040,146 @@
 <script>
 (() => {
   /* =========================================================
-     ДАННЫЕ РАЗДЕЛА 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (6 элементов)
+     ДАННЫЕ РАЗДЕЛА 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (7 элементов, 4 схемы)
+     Схемы компоновки по стандарту:
+     1) base: 1, 2 (+6)
+     2) pylon: 1, 2, 3 (+6)
+     3) stand: 1, 2, 4 (+6)
+     4) lightposter: 1, 2, 5 (+6)
+     Элементы 3, 4 и 5 взаимоисключающие — не ставятся вместе.
      ========================================================= */
+  const EXCLUSIVE_INFO_IDS = ['road-pylon', 'road-stand', 'road-lightposter'];
+
+  const STOP_SCHEMES = {
+    base: {
+      label: 'Базовая · 1, 2 (+6)',
+      img: 'img/complex/stop-base.jpg',
+      visibleIds: ['road-pavilion', 'road-bin', 'road-sign', 'road-bike'],
+      focusId: 'road-pavilion'
+    },
+    pylon: {
+      label: 'С пилоном · 1, 2, 3 (+6)',
+      img: 'img/complex/stop-pylon.jpg',
+      visibleIds: ['road-pavilion', 'road-bin', 'road-pylon', 'road-sign', 'road-bike'],
+      focusId: 'road-pylon'
+    },
+    stand: {
+      label: 'Со стендом ИС А0 · 1, 2, 4 (+6)',
+      img: 'img/complex/stop-stand.jpg',
+      visibleIds: ['road-pavilion', 'road-bin', 'road-stand', 'road-sign', 'road-bike'],
+      focusId: 'road-stand'
+    },
+    lightposter: {
+      label: 'С лайтпостером · 1, 2, 5 (+6)',
+      img: 'img/complex/stop-lightposter.jpg',
+      visibleIds: ['road-pavilion', 'road-bin', 'road-lightposter', 'road-sign', 'road-bike'],
+      focusId: 'road-lightposter'
+    }
+  };
+
   const ROAD_TIERS = {
     village: {
       label: 'Село / область',
-      badge: 'Базовый уровень · Область',
-      img: 'img/catalog/shelter-region.jpg',
-      note: '<strong>Село и область:</strong> надёжный антивандальный павильон «Регион», дорожный указатель маршрутов и урна — оптимально под региональные программы и бюджет.',
-      activeIds: ['road-pavilion', 'road-sign', 'road-bin'],
-      pins: {
-        'road-pavilion': { x: 49, y: 48 },
-        'road-sign':     { x: 24, y: 36 },
-        'road-bin':      { x: 76, y: 66 }
-      },
-      overrides: {
-        'road-pavilion': {
-          img: 'img/catalog/shelter-region.jpg',
-          title: 'Остановочный павильон «Регион»',
-          text: 'Компактная и износостойкая конструкция из стального профиля с поликарбонатом и деревянной скамьёй. Быстрый монтаж, расчёт на ветровые и снеговые нагрузки.',
-          specs: [['Серия', 'Регион / Компакт'], ['Каркас', 'Сталь с порошковой окраской'], ['Крыша', 'Сотовый / монолитный поликарбонат']]
-        }
-      }
+      scheme: 'base',
+      activeIds: ['road-pavilion', 'road-bin', 'road-sign']
     },
     city: {
       label: 'Городской стандарт',
-      badge: 'Городской стандарт · 6 элементов',
-      img: 'img/catalog/shelter-atlant-photo.jpg',
-      note: '<strong>Городской стандарт:</strong> модульный павильон «Атлант» с лайтпостером, навигационный пилон, указатель, велопарковка и урна в едином стиле.',
-      activeIds: ['road-pavilion', 'road-pylon', 'road-lightposter', 'road-sign', 'road-bike', 'road-bin'],
-      pins: {
-        'road-pavilion':    { x: 52, y: 42 },
-        'road-pylon':       { x: 18, y: 44 },
-        'road-lightposter': { x: 31, y: 54 },
-        'road-sign':        { x: 43, y: 26 },
-        'road-bike':        { x: 85, y: 70 },
-        'road-bin':         { x: 73, y: 67 }
-      },
-      overrides: {
-        'road-pavilion': {
-          img: 'img/catalog/shelter-atlant-photo.jpg',
-          title: 'Остановочный павильон «Атлант»',
-          text: 'Модульный городской павильон из алюминиевого/стального профиля с закалённым стеклом, подсветкой и местом под сити-формат.',
-          specs: [['Серия', 'Атлант / Элегант / Городской'], ['Панели', 'Триплекс / калёное стекло 8 мм'], ['Длина', '4–10 м (модульная)']]
-        }
-      }
+      scheme: 'pylon',
+      activeIds: ['road-pavilion', 'road-bin', 'road-pylon', 'road-sign', 'road-bike']
     },
     center: {
       label: 'Исторический центр / SMART',
-      badge: 'Исторический центр · SMART',
-      img: 'img/catalog/smart-stage-photo.jpg',
-      note: '<strong>Центр Петербурга / SMART:</strong> умный павильон с электронным табло прибытия, Wi-Fi, USB, видеонаблюдением и полным комплектом городской инфраструктуры.',
-      activeIds: ['road-pavilion', 'road-pylon', 'road-lightposter', 'road-sign', 'road-bike', 'road-bin'],
-      pins: {
-        'road-pavilion':    { x: 54, y: 36 },
-        'road-pylon':       { x: 16, y: 52 },
-        'road-lightposter': { x: 27, y: 58 },
-        'road-sign':        { x: 44, y: 28 },
-        'road-bike':        { x: 86, y: 69 },
-        'road-bin':         { x: 75, y: 65 }
-      },
-      overrides: {
-        'road-pavilion': {
-          img: 'img/catalog/shelter-atlant-smart-photo.jpg',
-          title: 'Умный павильон «Атлант SMART»',
-          text: 'Флагманская остановка для центра города: электронное табло прибытия, Wi-Fi, USB-зарядки, архитектурная подсветка, камеры и кнопка 112.',
-          specs: [['Серия', 'Атлант SMART / Городской SMART'], ['Опции', 'Табло, Wi-Fi, USB, 112, звук'], ['Согласование', 'Под КГА и КГИОП']]
-        }
-      }
+      scheme: 'lightposter',
+      activeIds: ['road-pavilion', 'road-bin', 'road-lightposter', 'road-sign', 'road-bike']
     }
   };
 
   const ROAD_ITEMS = [
     {
       id: 'road-pavilion',
-      short: 'Остановочные павильоны',
-      title: 'Остановочные павильоны',
-      img: 'img/catalog/shelter-atlant-smart-photo.jpg',
-      text: 'Серийные и индивидуальные павильоны для любых климатических зон и категорий дорог — от базовых «Регион» до умных SMART-комплексов.',
+      num: 1,
+      short: 'Остановочный павильон',
+      title: 'Остановочный павильон',
+      x: 50.5, y: 40.5,
+      img: 'img/catalog/shelter-atlant-photo.jpg',
+      text: 'Базовая конструкция площадки — серийные и индивидуальные павильоны для любых климатических зон: от «Регион» до умных комплексов «Атлант SMART».',
       specs: [['Линейка', '15 моделей в каталоге'], ['Материал', 'Алюминий / сталь, триплекс'], ['Цвет', 'Любой по каталогу RAL']],
       link: 'bus-shelters.html',
       linkText: 'Все павильоны'
     },
     {
+      id: 'road-bin',
+      num: 2,
+      short: 'Урна для мусора',
+      title: 'Урна для мусора',
+      x: 77.5, y: 55.5,
+      img: 'img/complex/item-bin.jpg',
+      text: 'Уличная антивандальная урна в едином стиле и цвете с павильоном. Входит в базовую комплектацию, оснащается съёмным внутренним баком.',
+      specs: [['Комплектация', 'Базовая (1, 2 + 6)'], ['Материал', 'Сталь с антикоррозийкой'], ['Обслуживание', 'Съёмный внутренний бак']],
+      link: '#request',
+      linkText: 'Запросить КП'
+    },
+    {
       id: 'road-pylon',
-      short: 'Навигационные пилоны',
-      title: 'Навигационные пилоны',
+      num: 3,
+      short: 'Информационный пилон',
+      title: 'Информационный пилон',
+      x: 89.5, y: 41.0,
+      scheme: 'pylon',
       img: 'img/photos/33-work-pylon-smart.jpg',
-      text: 'Двусторонние уличные пилоны с картой района, схемами пересадок и опциональной LED-подсветкой или сенсорным экраном.',
-      specs: [['Формат', 'Двусторонний, с подсветкой'], ['Каркас', 'Алюминиевый профиль / сталь'], ['Опции', 'Сенсорный экран, QR']],
+      text: 'Отдельно стоящий двусторонний пилон с картой района, схемами маршрутов и опциональной LED-подсветкой. Устанавливается вместо стенда ИС А0 и лайтпостера.',
+      specs: [['Компоновка', 'Вариант 1, 2, 3 (+6)'], ['Каркас', 'Алюминиевый профиль / сталь'], ['Опции', 'LED-подсветка, сенсорный экран']],
+      link: 'index.html#catalog',
+      linkText: 'Раздел «Навигация»'
+    },
+    {
+      id: 'road-stand',
+      num: 4,
+      short: 'Стенд ИС А0',
+      title: 'Информационный стенд ИС А0',
+      x: 38.3, y: 40.0,
+      scheme: 'stand',
+      img: 'img/complex/item-poster-stand.jpg',
+      text: 'Компактный информационный стенд формата А0 на задней стенке павильона для расписания и схем движения. Устанавливается отдельно от пилона и лайтпостера.',
+      specs: [['Компоновка', 'Вариант 1, 2, 4 (+6)'], ['Формат поля', 'А0 (841 × 1189 мм)'], ['Остекление', 'Антивандальное, с замком']],
       link: 'index.html#catalog',
       linkText: 'Раздел «Навигация»'
     },
     {
       id: 'road-lightposter',
-      short: 'Лайтпостеры',
-      title: 'Лайтпостеры сити-формата',
+      num: 5,
+      short: 'Лайтпостер',
+      title: 'Информационный лайтпостер',
+      x: 29.5, y: 42.0,
+      scheme: 'lightposter',
       img: 'img/catalog/smart-poster-photo.jpg',
-      text: 'Световые короба 1,2 × 1,8 м для городских афиш, схем транспорта и рекламы. Встраиваются в павильон или ставятся отдельно.',
-      specs: [['Размер поля', '1200 × 1800 мм'], ['Подсветка', 'Внутренняя LED'], ['Защита', 'Влагозащита IP54, замок']],
+      text: 'Световой короб сити-формата 1,2 × 1,8 м в боковой стенке павильона с внутренней LED-подсветкой. Устанавливается отдельно от пилона и стенда ИС А0.',
+      specs: [['Компоновка', 'Вариант 1, 2, 5 (+6)'], ['Размер поля', '1200 × 1800 мм'], ['Подсветка', 'Внутренняя LED, IP54']],
       link: 'index.html#catalog',
       linkText: 'Все лайтпостеры'
     },
     {
       id: 'road-sign',
-      short: 'Указатели',
-      title: 'Дорожные и пешеходные указатели',
-      img: 'img/photos/17-cat-navigation.jpg',
-      text: 'Конструкции системы городского ориентирования с названиями улиц, номерами маршрутов и направлениями к ключевым объектам.',
-      specs: [['Несущая опора', 'Стальная труба с покрытием'], ['Поле', 'Композит / ПВХ / эмаль'], ['Подсветка', 'Опционально']],
+      num: 6,
+      short: 'Знак остановки',
+      title: 'Знак остановки',
+      x: 66.4, y: 14.5,
+      img: 'img/catalog/smart-sign-photo.jpg',
+      text: 'Дорожный знак и маршрутный указатель остановки общественного транспорта на штатном кронштейне павильона по ГОСТ. Входит во все варианты компоновки.',
+      specs: [['Комплектация', 'Во всех схемах (+6)'], ['Крепление', 'Кронштейн на кровле павильона'], ['Исполнение', 'Световозвращающая плёнка / LED']],
       link: 'index.html#catalog',
       linkText: 'Раздел «Навигация»'
     },
     {
       id: 'road-bike',
-      short: 'Велопарковки',
-      title: 'Велопарковки',
+      num: 7,
+      short: 'Велопарковка',
+      title: 'Велопарковка',
+      x: 18.0, y: 53.0,
       img: 'img/complex/item-bike-rack.jpg',
-      text: 'Антивандальные велопарковки для пересадочных узлов и остановочных площадок. Позволяют безопасно фиксировать велосипеды и самокаты.',
-      specs: [['Габариты', '2500 × 450 мм (модульно)'], ['Материал', 'Стальная труба, порошок'], ['Крепление', 'Анкерное / бетонирование']],
-      link: '#request',
-      linkText: 'Запросить КП'
-    },
-    {
-      id: 'road-bin',
-      short: 'Мусорные урны',
-      title: 'Мусорные урны',
-      img: 'img/complex/item-bin.jpg',
-      text: 'Уличные антивандальные урны в едином цвете с павильоном. Продуманная конструкция упрощает обслуживание и замену пакетов.',
-      specs: [['Габариты', 'Ø 500–700 × 500–850 мм'], ['Материал', 'Сталь с антикоррозийкой'], ['Обслуживание', 'Съёмный внутренний бак']],
+      text: 'Антивандальная велопарковка для пересадочных узлов и остановочных площадок. Позволяет безопасно фиксировать велосипеды и самокаты в зоне остановки.',
+      specs: [['Габариты', 'Модульно (от 4 секций)'], ['Материал', 'Стальная труба, порошок RAL'], ['Крепление', 'Анкерное / бетонирование']],
       link: '#request',
       linkText: 'Запросить КП'
     }
@@ -1185,15 +1308,195 @@
   const ALL_ITEMS = [...ROAD_ITEMS, ...PARK_ITEMS];
 
   function togglePick(id) {
-    if (picked.has(id)) picked.delete(id);
-    else picked.add(id);
+    if (picked.has(id)) {
+      picked.delete(id);
+    } else {
+      // Элементы 3, 4 и 5 взаимоисключающие: при выборе одного снимаем остальные
+      if (EXCLUSIVE_INFO_IDS.includes(id)) {
+        EXCLUSIVE_INFO_IDS.forEach(exId => { if (exId !== id) picked.delete(exId); });
+        const item = ROAD_ITEMS.find(x => x.id === id);
+        if (item && item.scheme && item.scheme !== currentStopScheme) {
+          selectStopScheme(item.scheme, false);
+        }
+      }
+      picked.add(id);
+    }
+    selectedPkgTier = null;
     syncAllPickUI();
   }
 
   /* =========================================================
-     ВИДЖЕТ 1: ДОРОЖНАЯ ИНФРАСТРУКТУРА (3 карточки-пакета комплектации)
+     ВИДЖЕТ 1: ИНТЕРАКТИВНАЯ ОСТАНОВОЧНАЯ ПЛОЩАДКА (4 схемы, 7 элементов)
      ========================================================= */
-  let currentTier = 'center';
+  let currentStopScheme = 'pylon';
+  let currentStopIdx = 0;
+  const stopStage = document.getElementById('stop-stage');
+  const stopStageImg = document.getElementById('stop-stage-img');
+  const stopPinsBox = document.getElementById('stop-pins');
+  const stopPillsBox = document.getElementById('stop-pills');
+
+  // Предзагрузка всех 4 сцен остановки для мгновенного переключения
+  Object.values(STOP_SCHEMES).forEach(s => { const im = new Image(); im.src = s.img; });
+
+  function syncStopPins() {
+    if (!stopStage || !stopStageImg) return;
+    const ratio = stopStageImg.naturalWidth && stopStageImg.naturalHeight
+      ? stopStageImg.naturalWidth / stopStageImg.naturalHeight : 1264 / 848;
+    const width = Math.max(stopStage.clientWidth, stopStage.clientHeight * ratio);
+    const height = width / ratio;
+    stopPinsBox.style.width = `${width}px`;
+    stopPinsBox.style.height = `${height}px`;
+    stopPinsBox.style.left = `${(stopStage.clientWidth - width) / 2}px`;
+    stopPinsBox.style.top = `${(stopStage.clientHeight - height) / 2}px`;
+  }
+
+  function lockStopCardHeight() {
+    const card = document.getElementById('stop-card');
+    if (!card) return;
+    const savedIdx = currentStopIdx;
+    card.style.minHeight = '';
+    let maxH = 0;
+    for (let i = 0; i < ROAD_ITEMS.length; i++) {
+      currentStopIdx = i;
+      renderStopCard();
+      maxH = Math.max(maxH, Math.ceil(card.getBoundingClientRect().height));
+    }
+    currentStopIdx = savedIdx;
+    renderStopCard();
+    if (maxH > 0) card.style.minHeight = maxH + 'px';
+    syncStopPins();
+  }
+
+  function renderStopPins() {
+    const visible = STOP_SCHEMES[currentStopScheme].visibleIds;
+    stopPinsBox.innerHTML = ROAD_ITEMS
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => visible.includes(item.id))
+      .map(({ item, idx }) => `
+        <button class="hotspot${idx === currentStopIdx ? ' is-active' : ''}" type="button"
+          style="--x: ${item.x}%; --y: ${item.y}%"
+          data-stop-pin="${idx}" aria-label="${item.num}. ${item.title}">${item.num}</button>
+      `).join('');
+
+    stopPinsBox.querySelectorAll('[data-stop-pin]').forEach(btn => {
+      const idx = Number(btn.dataset.stopPin);
+      btn.addEventListener('click', () => selectStop(idx));
+      btn.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) selectStop(idx);
+      });
+    });
+  }
+
+  function renderStopPills() {
+    const visible = STOP_SCHEMES[currentStopScheme].visibleIds;
+    stopPillsBox.innerHTML = ROAD_ITEMS.map((item, idx) => {
+      const isAlt = !visible.includes(item.id);
+      return `
+        <button class="cx-pill${idx === currentStopIdx ? ' is-active' : ''}${picked.has(item.id) ? ' is-picked' : ''}${isAlt ? ' is-alt' : ''}"
+          type="button" data-stop-pill="${idx}"${isAlt ? ' title="Нажмите, чтобы переключить схему на этот вариант"' : ''}>
+          <span class="cx-pill__num">${item.num}</span>
+          <span>${item.short}</span>
+        </button>
+      `;
+    }).join('');
+
+    stopPillsBox.querySelectorAll('[data-stop-pill]').forEach(btn => {
+      btn.addEventListener('click', () => selectStop(Number(btn.dataset.stopPill)));
+    });
+  }
+
+  function renderStopCard() {
+    const item = ROAD_ITEMS[currentStopIdx];
+    const num = String(item.num).padStart(2, '0');
+    const tot = String(ROAD_ITEMS.length).padStart(2, '0');
+    document.getElementById('stop-card-img').src = item.img;
+    document.getElementById('stop-card-img').alt = item.title;
+    document.getElementById('stop-card-count').textContent = `${num} / ${tot}`;
+    document.getElementById('stop-card-title').textContent = item.title;
+    document.getElementById('stop-card-text').textContent = item.text;
+    document.getElementById('stop-card-specs').innerHTML = item.specs.map(([k, v]) => `
+      <div class="cx-card__spec"><span>${k}</span><span>${v}</span></div>
+    `).join('');
+    const addBtn = document.getElementById('stop-card-add');
+    const isAdded = picked.has(item.id);
+    addBtn.classList.toggle('is-added', isAdded);
+    addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
+    addBtn.onclick = () => togglePick(item.id);
+
+    const link = document.getElementById('stop-card-link');
+    link.href = item.link;
+    link.textContent = item.linkText;
+  }
+
+  function selectStopScheme(schemeKey, focusSchemeItem = true) {
+    if (!STOP_SCHEMES[schemeKey]) return;
+    currentStopScheme = schemeKey;
+    const scheme = STOP_SCHEMES[schemeKey];
+
+    document.querySelectorAll('[data-stop-scheme]').forEach(btn => {
+      const on = btn.dataset.stopScheme === schemeKey;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+
+    if (stopStageImg && stopStageImg.getAttribute('src') !== scheme.img) {
+      stopStageImg.classList.add('is-fading');
+      stopStageImg.src = scheme.img;
+      requestAnimationFrame(() => stopStageImg.classList.remove('is-fading'));
+    }
+
+    if (focusSchemeItem) {
+      const focusIdx = ROAD_ITEMS.findIndex(x => x.id === scheme.focusId);
+      if (focusIdx >= 0) currentStopIdx = focusIdx;
+    } else if (!scheme.visibleIds.includes(ROAD_ITEMS[currentStopIdx].id)) {
+      currentStopIdx = 0;
+    }
+
+    renderStopPins();
+    renderStopPills();
+    renderStopCard();
+    syncStopPins();
+  }
+
+  function selectStop(idx) {
+    const targetIdx = (idx + ROAD_ITEMS.length) % ROAD_ITEMS.length;
+    const targetItem = ROAD_ITEMS[targetIdx];
+    const visible = STOP_SCHEMES[currentStopScheme].visibleIds;
+    if (!visible.includes(targetItem.id) && targetItem.scheme) {
+      currentStopIdx = targetIdx;
+      selectStopScheme(targetItem.scheme, false);
+      return;
+    }
+    currentStopIdx = targetIdx;
+    stopPinsBox.querySelectorAll('.hotspot').forEach(p => {
+      p.classList.toggle('is-active', Number(p.dataset.stopPin) === currentStopIdx);
+    });
+    renderStopPills();
+    renderStopCard();
+  }
+
+  document.querySelectorAll('[data-stop-scheme]').forEach(btn => {
+    btn.addEventListener('click', () => selectStopScheme(btn.dataset.stopScheme, true));
+  });
+  document.getElementById('stop-prev').addEventListener('click', () => selectStop(currentStopIdx - 1));
+  document.getElementById('stop-next').addEventListener('click', () => selectStop(currentStopIdx + 1));
+  if (stopStage) {
+    new ResizeObserver(syncStopPins).observe(stopStage);
+    stopStageImg.addEventListener('load', syncStopPins);
+  }
+  window.addEventListener('resize', lockStopCardHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockStopCardHeight);
+
+  function initStop() {
+    selectStopScheme('pylon', false);
+    selectStop(0);
+    lockStopCardHeight();
+  }
+
+  /* =========================================================
+     ВИДЖЕТ 1Б: 3 КАРТОЧКИ-ПАКЕТА ПО УРОВНЮ ТЕРРИТОРИИ
+     ========================================================= */
+  let currentTier = 'city';
   let selectedPkgTier = null;
 
   function renderRoadPackages() {
@@ -1222,6 +1525,9 @@
         currentTier = tierKey;
         roadIds.forEach(id => picked.delete(id));
         ROAD_TIERS[tierKey].activeIds.forEach(id => picked.add(id));
+        if (ROAD_TIERS[tierKey].scheme) {
+          selectStopScheme(ROAD_TIERS[tierKey].scheme, false);
+        }
       }
       syncAllPickUI();
     });
@@ -1372,7 +1678,8 @@
       btn.addEventListener('click', () => togglePick(btn.dataset.builderId));
     });
 
-    const roadAll = ROAD_ITEMS.every(x => picked.has(x.id));
+    const activeRoadIds = STOP_SCHEMES[currentStopScheme].visibleIds;
+    const roadAll = activeRoadIds.every(id => picked.has(id));
     const parkAll = PARK_ITEMS.every(x => picked.has(x.id));
     const roadBtn = document.querySelector('[data-toggle-group="road"]');
     const parkBtn = document.querySelector('[data-toggle-group="park"]');
@@ -1385,17 +1692,22 @@
 
     const tagsBox = document.getElementById('builder-tags');
     if (picked.size === 0) {
+      const roadPresetCount = activeRoadIds.length;
       tagsBox.innerHTML = `
         <p class="cx-builder__empty-note">Отметьте нужные позиции слева или выберите готовый набор:</p>
         <div class="cx-builder__presets">
-          <button class="cx-builder__preset" type="button" data-preset="road"><span>Остановочная площадка</span><span>6 поз.</span></button>
+          <button class="cx-builder__preset" type="button" data-preset="road"><span>Остановочная площадка</span><span>${roadPresetCount} поз.</span></button>
           <button class="cx-builder__preset" type="button" data-preset="park"><span>Парк под ключ</span><span>10 поз.</span></button>
         </div>
       `;
       tagsBox.querySelectorAll('[data-preset]').forEach(p => {
         p.addEventListener('click', () => {
-          const list = p.dataset.preset === 'road' ? ROAD_ITEMS : PARK_ITEMS;
-          list.forEach(x => picked.add(x.id));
+          if (p.dataset.preset === 'road') {
+            ROAD_ITEMS.forEach(x => picked.delete(x.id));
+            STOP_SCHEMES[currentStopScheme].visibleIds.forEach(id => picked.add(id));
+          } else {
+            PARK_ITEMS.forEach(x => picked.add(x.id));
+          }
           syncAllPickUI();
         });
       });
@@ -1412,9 +1724,15 @@
 
   document.querySelectorAll('[data-toggle-group]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const items = btn.dataset.toggleGroup === 'road' ? ROAD_ITEMS : PARK_ITEMS;
-      const allOn = items.every(x => picked.has(x.id));
-      items.forEach(x => allOn ? picked.delete(x.id) : picked.add(x.id));
+      if (btn.dataset.toggleGroup === 'road') {
+        const activeIds = STOP_SCHEMES[currentStopScheme].visibleIds;
+        const allOn = activeIds.every(id => picked.has(id));
+        ROAD_ITEMS.forEach(x => picked.delete(x.id));
+        if (!allOn) activeIds.forEach(id => picked.add(id));
+      } else {
+        const allOn = PARK_ITEMS.every(x => picked.has(x.id));
+        PARK_ITEMS.forEach(x => allOn ? picked.delete(x.id) : picked.add(x.id));
+      }
       syncAllPickUI();
     });
   });
@@ -1429,6 +1747,8 @@
   }
 
   function syncAllPickUI() {
+    renderStopCard();
+    renderStopPills();
     renderRoadPackages();
     renderParkCard();
     renderParkPills();
@@ -1439,6 +1759,7 @@
     const form = document.getElementById('request-form');
     if (form) {
       const comment = form.querySelector('textarea[name="comment"]');
+      const schemeLabel = STOP_SCHEMES[currentStopScheme].label;
       const tierLabel = ROAD_TIERS[currentTier].label;
       const names = [...picked].map(id => {
         const it = ALL_ITEMS.find(x => x.id === id);
@@ -1446,8 +1767,8 @@
       }).filter(Boolean);
       if (comment) {
         comment.value = names.length
-          ? `Комплексное благоустройство (уровень остановок: ${tierLabel}):\n` + names.join('\n')
-          : `Интересует комплексное благоустройство (уровень остановок: ${tierLabel}).`;
+          ? `Комплексное благоустройство (схема остановки: ${schemeLabel}; уровень: ${tierLabel}):\n` + names.join('\n')
+          : `Интересует комплексное благоустройство (схема остановки: ${schemeLabel}; уровень: ${tierLabel}).`;
       }
       const select = form.querySelector('select[name="product"]');
       if (select) select.value = 'Другое';
@@ -1460,6 +1781,7 @@
   });
 
   // Старт
+  initStop();
   renderRoadPackages();
   initPark();
   renderBuilder();

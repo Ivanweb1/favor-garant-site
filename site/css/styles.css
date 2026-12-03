@@ -3077,6 +3077,26 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   color: var(--white);
 }
 .socials__link:hover circle { fill: var(--white); }
+.socials__link--soon {
+  cursor: default;
+  border-style: dashed;
+  opacity: .72;
+}
+.socials__link--soon:hover {
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--navy);
+}
+.socials--dark .socials__link--soon:hover {
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  color: var(--white);
+}
+.socials__soon {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: .75;
+}
 
 /* 3. Поиск по сайту: кнопка в шапке и модальное окно с живыми результатами */
 .header__search {
