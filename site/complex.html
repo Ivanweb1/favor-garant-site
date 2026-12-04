@@ -635,7 +635,7 @@
       <!-- Интерактивная 3D-сцена остановочной площадки -->
       <div class="hotspots" id="stop-hotspots">
         <div class="cx-stage cx-stage--stop" id="stop-stage">
-          <img class="cx-stage__img" id="stop-stage-img" src="img/complex/stop-pylon.jpg" alt="Интерактивная схема компоновки остановочной площадки" width="1264" height="848" loading="eager">
+          <img class="cx-stage__img" id="stop-stage-img" src="img/complex/stop-pylon.jpg?v=20261204" alt="Интерактивная схема компоновки остановочной площадки" width="1264" height="848" loading="eager">
           <div id="stop-pins"></div>
           <p class="hotspots__hint">Нажмите на&nbsp;точку на&nbsp;схеме остановки, чтобы увидеть элемент</p>
         </div>
@@ -1053,25 +1053,25 @@
   const STOP_SCHEMES = {
     base: {
       label: 'Базовая · 1, 2 (+6)',
-      img: 'img/complex/stop-base.jpg',
+      img: 'img/complex/stop-base.jpg?v=20261204',
       visibleIds: ['road-pavilion', 'road-bin', 'road-sign', 'road-bike'],
       focusId: 'road-pavilion'
     },
     pylon: {
       label: 'С пилоном · 1, 2, 3 (+6)',
-      img: 'img/complex/stop-pylon.jpg',
+      img: 'img/complex/stop-pylon.jpg?v=20261204',
       visibleIds: ['road-pavilion', 'road-bin', 'road-pylon', 'road-sign', 'road-bike'],
       focusId: 'road-pylon'
     },
     stand: {
       label: 'Со стендом ИС А0 · 1, 2, 4 (+6)',
-      img: 'img/complex/stop-stand.jpg',
+      img: 'img/complex/stop-stand.jpg?v=20261204',
       visibleIds: ['road-pavilion', 'road-bin', 'road-stand', 'road-sign', 'road-bike'],
       focusId: 'road-stand'
     },
     lightposter: {
       label: 'С лайтпостером · 1, 2, 5 (+6)',
-      img: 'img/complex/stop-lightposter.jpg',
+      img: 'img/complex/stop-lightposter.jpg?v=20261204',
       visibleIds: ['road-pavilion', 'road-bin', 'road-lightposter', 'road-sign', 'road-bike'],
       focusId: 'road-lightposter'
     }
@@ -1138,9 +1138,9 @@
       num: 4,
       short: 'Стенд ИС А0',
       title: 'Информационный стенд ИС А0',
-      x: 38.3, y: 40.0,
+      x: 38.1, y: 38.8,
       scheme: 'stand',
-      img: 'img/complex/item-poster-stand.jpg',
+      img: 'img/complex/item-stand-a0.jpg',
       text: 'Компактный информационный стенд формата А0 на задней стенке павильона для расписания и схем движения. Устанавливается отдельно от пилона и лайтпостера.',
       specs: [['Компоновка', 'Вариант 1, 2, 4 (+6)'], ['Формат поля', 'А0 (841 × 1189 мм)'], ['Остекление', 'Антивандальное, с замком']],
       link: 'index.html#catalog',
@@ -1151,7 +1151,7 @@
       num: 5,
       short: 'Лайтпостер',
       title: 'Информационный лайтпостер',
-      x: 29.5, y: 42.0,
+      x: 29.0, y: 42.0,
       scheme: 'lightposter',
       img: 'img/catalog/smart-poster-photo.jpg',
       text: 'Световой короб сити-формата 1,2 × 1,8 м в боковой стенке павильона с внутренней LED-подсветкой. Устанавливается отдельно от пилона и стенда ИС А0.',
