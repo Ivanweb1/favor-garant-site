@@ -56,100 +56,71 @@
 
   <style>
     /* ===== Страница «Глоссарий» (локальные стили) ===== */
-    .gl-hero { padding-bottom: clamp(28px, 3.5vw, 44px); }
-    .gl-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px clamp(32px, 5vw, 72px); align-items: end; }
-    .gl-hero__title { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.06; font-weight: 700; margin-top: 8px; }
-    .gl-hero__lead { font-size: 16px; line-height: 1.65; color: var(--muted); }
-    .gl-hero__stats {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
-      margin-top: clamp(24px, 3vw, 34px); padding-top: 20px; border-top: 1px solid var(--line);
-      font-size: 13.5px; color: var(--muted);
-    }
-    .gl-hero__stat strong { color: var(--navy); font-weight: 700; }
+    .gl-hero { padding-bottom: clamp(20px, 2.6vw, 28px); }
+    .gl-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px clamp(28px, 4.5vw, 64px); align-items: start; }
+    .gl-hero__title { font-size: clamp(32px, 3.8vw, 50px); line-height: 1.06; font-weight: 700; margin-top: 8px; }
+    .gl-hero__lead { padding-top: 22px; font-size: 15.5px; line-height: 1.62; color: var(--muted); }
 
-    /* Панель поиска и фильтрации (прогрессивное улучшение поверх статичного HTML) */
+    /* Единая компактная строка управления: категории слева, поиск справа */
     .gl-controls {
-      display: grid; gap: 14px;
-      margin-top: 24px; padding: 18px 20px;
-      border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+      margin-top: clamp(22px, 2.8vw, 32px); padding-top: 18px;
+      border-top: 1px solid var(--line);
     }
-    .gl-search { position: relative; display: flex; align-items: center; }
-    .gl-search__icon {
-      position: absolute; left: 16px; width: 18px; height: 18px;
-      color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.8;
-    }
-    .gl-search__input {
-      width: 100%; height: 46px; padding: 0 96px 0 44px;
-      border: 1px solid var(--line); border-radius: 999px; background: var(--field);
-      font: inherit; font-size: 14.5px; color: var(--ink);
-      transition: border-color .2s ease, background-color .2s ease;
-    }
-    .gl-search__input:focus { outline: none; border-color: var(--navy); background: var(--white); }
-    .gl-search__clear {
-      position: absolute; right: 10px; padding: 6px 12px;
-      border: 0; border-radius: 999px; background: transparent;
-      font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
-    .gl-search__clear:hover { color: var(--navy); background: var(--light); }
-    .gl-search__clear[hidden] { display: none; }
-
-    .gl-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .gl-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .gl-cat {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+      height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
       background: var(--white); font: inherit; font-size: 13px; font-weight: 500; color: var(--ink);
       cursor: pointer; transition: border-color .18s ease, background-color .18s ease, color .18s ease;
     }
     .gl-cat:hover { border-color: var(--navy); background: var(--tint); }
     .gl-cat.is-active { border-color: var(--navy); background: var(--navy); color: var(--white); }
-    .gl-cat__count { font-size: 11.5px; opacity: .7; }
+    .gl-cat__count { font-size: 11.5px; opacity: .68; }
 
-    /* Липкая алфавитная линейка А–Я + A–Z (масштабируемая под рост глоссария) */
+    .gl-search { position: relative; display: flex; align-items: center; flex: 0 1 320px; width: 320px; max-width: 100%; }
+    .gl-search__icon {
+      position: absolute; left: 14px; width: 16px; height: 16px;
+      color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+    }
+    .gl-search__input {
+      width: 100%; height: 38px; padding: 0 74px 0 38px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+      font: inherit; font-size: 13.5px; color: var(--ink);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .gl-search__input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(42, 37, 96, .08); }
+    .gl-search__clear {
+      position: absolute; right: 6px; padding: 4px 10px;
+      border: 0; border-radius: 999px; background: transparent;
+      font: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .gl-search__clear:hover { color: var(--navy); background: var(--light); }
+    .gl-search__clear[hidden] { display: none; }
+
+    /* Липкая алфавитная линейка А–Я + A–Z во всю ширину контейнера */
     .gl-alpha-bar {
       position: sticky; top: var(--header-h); z-index: 25;
       background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     }
     .gl-alpha {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-      padding: 10px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 2px;
+      padding: 8px 0;
     }
     .gl-alpha__item {
-      display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px;
-      border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
-      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+      display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 5px;
+      border-radius: 7px; font-size: 13px; font-weight: 600; text-decoration: none;
+      transition: background-color .15s ease, color .15s ease;
     }
-    a.gl-alpha__item {
-      color: var(--navy); background: var(--light); border: 1px solid transparent;
-    }
-    a.gl-alpha__item:hover { background: var(--navy); color: var(--white); }
-    a.gl-alpha__item.is-active { background: var(--red); color: var(--white); }
-    span.gl-alpha__item { color: rgba(23, 22, 43, .22); cursor: default; user-select: none; }
-    .gl-alpha__sep { width: 1px; height: 18px; margin: 0 4px; background: var(--line); }
-
-    /* Компактное оглавление терминов по буквам (быстрая навигация + анкорная перелинковка) */
-    .gl-toc-section { padding: clamp(28px, 3vw, 40px) 0 0; }
-    .gl-toc {
-      padding: clamp(20px, 2.5vw, 28px);
-      border: 1px solid var(--line); border-radius: var(--radius); background: var(--field);
-    }
-    .gl-toc__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
-    .gl-toc__title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
-    .gl-toc__hint { font-size: 13px; color: var(--muted); }
-    .gl-toc__grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px;
-    }
-    .gl-toc__col { display: grid; gap: 6px; align-content: start; }
-    .gl-toc__letter { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.1; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-    .gl-toc__list { display: grid; gap: 5px; list-style: none; margin: 2px 0 0; padding: 0; }
-    .gl-toc__list a {
-      font-size: 13.5px; line-height: 1.38; color: var(--ink); text-decoration: none;
-      transition: color .15s ease;
-    }
-    .gl-toc__list a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+    a.gl-alpha__item { color: var(--navy); background: transparent; }
+    a.gl-alpha__item:hover { background: var(--tint); color: var(--navy); }
+    a.gl-alpha__item.is-active { background: var(--navy); color: var(--white); }
+    span.gl-alpha__item { color: rgba(42, 37, 96, .2); font-weight: 500; cursor: default; user-select: none; }
+    .gl-alpha__sep { width: 1px; height: 16px; margin: 0 4px; background: var(--line); flex: none; }
 
     /* Основной список статей по буквам */
-    .gl-body { padding-top: clamp(32px, 4vw, 52px); }
+    .gl-body { padding-top: clamp(28px, 3.5vw, 44px); }
     .gl-groups { display: grid; gap: clamp(36px, 4.5vw, 56px); }
     .gl-group {
       display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 48px);
@@ -238,20 +209,21 @@
     .gl-empty__title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
     .gl-empty__text { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 
+    @media (max-width: 1080px) {
+      .gl-search { flex: 1 1 100%; width: 100%; }
+    }
     @media (max-width: 960px) {
       .gl-hero__grid { grid-template-columns: 1fr; }
-      .gl-toc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gl-hero__lead { padding-top: 0; }
       .gl-group { grid-template-columns: 1fr; gap: 14px; }
       .gl-group__aside { position: static; display: flex; align-items: baseline; gap: 12px; }
       .gl-group__count { margin-top: 0; }
     }
-    @media (max-width: 640px) {
-      .gl-alpha { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 760px) {
+      .gl-alpha { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .gl-alpha::-webkit-scrollbar { display: none; }
       .gl-alpha__item { flex: none; }
-      .gl-toc__grid { grid-template-columns: 1fr; gap: 14px; }
-      .gl-controls { padding: 14px; }
-      .gl-cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .gl-cats { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
       .gl-cats::-webkit-scrollbar { display: none; }
       .gl-cat { flex: none; white-space: nowrap; }
     }
@@ -520,33 +492,27 @@
           <p class="eyebrow">Справочник отрасли</p>
           <h1 class="gl-hero__title duo">
             <span>Глоссарий</span>
-            <span class="duo__second">терминов и&nbsp;конструкций</span>
+            <span class="duo__second">терминов отрасли</span>
           </h1>
         </div>
         <p class="gl-hero__lead">
-          Словарь профессиональных терминов наружной рекламы, уличной навигации, остановочных павильонов и&nbsp;благоустройства городской среды. Каждая статья содержит прямые ссылки на&nbsp;соответствующие разделы продукции и&nbsp;услуг ФАВОР-ГАРАНТ.
+          Словарь конструкций наружной рекламы, уличной навигации, остановочных павильонов и&nbsp;МАФ. Каждая статья связана напрямую с&nbsp;разделами продукции и&nbsp;услуг ФАВОР-ГАРАНТ.
         </p>
       </div>
 
-      <div class="gl-hero__stats">
-        <span class="gl-hero__stat"><strong>19</strong> терминов в&nbsp;справочнике</span>
-        <span class="gl-hero__stat"><strong>11</strong> буквенных разделов (А–Я, A–Z)</span>
-        <span class="gl-hero__stat">Прямая перелинковка с&nbsp;<a href="catalog.html" style="color: var(--navy); font-weight: 600;">каталогом продукции</a></span>
-      </div>
-
-      <!-- Быстрый поиск и тематические фильтры (опциональный JS поверх статичного HTML) -->
+      <!-- Единая компактная строка управления: категории слева, поиск справа -->
       <div class="gl-controls" aria-label="Поиск и фильтрация по глоссарию">
-        <div class="gl-search">
-          <svg class="gl-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
-          <input class="gl-search__input" id="gl-search-input" type="search" placeholder="Найти термин или конструкцию (например: лайтпостер, тривижн, пиллар, МАФ)..." autocomplete="off">
-          <button class="gl-search__clear" id="gl-search-clear" type="button" hidden>Сбросить</button>
-        </div>
         <div class="gl-cats" id="gl-cats" role="group" aria-label="Разделы терминов">
-          <button class="gl-cat is-active" type="button" data-gl-cat="all">Все термины <span class="gl-cat__count">19</span></button>
+          <button class="gl-cat is-active" type="button" data-gl-cat="all">Все <span class="gl-cat__count">19</span></button>
           <button class="gl-cat" type="button" data-gl-cat="outdoor">Рекламные конструкции <span class="gl-cat__count">10</span></button>
           <button class="gl-cat" type="button" data-gl-cat="city">Сити-формат и&nbsp;навигация <span class="gl-cat__count">5</span></button>
           <button class="gl-cat" type="button" data-gl-cat="maf">Благоустройство и&nbsp;МАФ <span class="gl-cat__count">2</span></button>
-          <button class="gl-cat" type="button" data-gl-cat="banners">Баннеры и&nbsp;носители <span class="gl-cat__count">2</span></button>
+          <button class="gl-cat" type="button" data-gl-cat="banners">Баннеры <span class="gl-cat__count">2</span></button>
+        </div>
+        <div class="gl-search">
+          <svg class="gl-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input class="gl-search__input" id="gl-search-input" type="search" placeholder="Поиск термина..." aria-label="Поиск термина" autocomplete="off">
+          <button class="gl-search__clear" id="gl-search-clear" type="button" hidden>Сбросить</button>
         </div>
       </div>
     </div>
@@ -590,95 +556,7 @@
     </div>
   </nav>
 
-  <!-- 3. Быстрое оглавление всех терминов (статический HTML для SEO и навигации) -->
-  <section class="gl-toc-section" id="gl-toc-section" aria-label="Оглавление терминов">
-    <div class="container">
-      <div class="gl-toc">
-        <div class="gl-toc__head">
-          <h2 class="gl-toc__title">Все термины по&nbsp;алфавиту</h2>
-          <span class="gl-toc__hint">Нажмите на&nbsp;термин, чтобы перейти к&nbsp;определению и&nbsp;связанной продукции</span>
-        </div>
-        <div class="gl-toc__grid">
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">Б</span>
-            <ul class="gl-toc__list">
-              <li><a href="#banner">Баннер</a></li>
-              <li><a href="#banner-structures">Баннерные конструкции</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">В</span>
-            <ul class="gl-toc__list">
-              <li><a href="#videopillar">Видеопиллар</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">И</span>
-            <ul class="gl-toc__list">
-              <li><a href="#info-stand">Информационный стенд</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">К</span>
-            <ul class="gl-toc__list">
-              <li><a href="#round-tumba">Круглая тумба (тумба Морриса)</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">М</span>
-            <ul class="gl-toc__list">
-              <li><a href="#maf">Малые архитектурные формы (МАФ)</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">О</span>
-            <ul class="gl-toc__list">
-              <li><a href="#bus-shelter">Остановочный павильон</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">П</span>
-            <ul class="gl-toc__list">
-              <li><a href="#pillar">Пиллар</a></li>
-              <li><a href="#pylon">Пилон</a></li>
-              <li><a href="#prismatron">Призматрон</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">Р</span>
-            <ul class="gl-toc__list">
-              <li><a href="#billboard">Рекламный щит</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">С</span>
-            <ul class="gl-toc__list">
-              <li><a href="#city-format">Сити-формат (лайтпостер, ситилайт)</a></li>
-              <li><a href="#cityboard">Ситиборд</a></li>
-              <li><a href="#scroller">Скроллер</a></li>
-              <li><a href="#static-pillar">Статичный пиллар</a></li>
-              <li><a href="#supersite">Суперсайт (суперборд)</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">Т</span>
-            <ul class="gl-toc__list">
-              <li><a href="#tribord">Триборд</a></li>
-              <li><a href="#trivision">Тривижн</a></li>
-            </ul>
-          </div>
-          <div class="gl-toc__col">
-            <span class="gl-toc__letter">A–Z</span>
-            <ul class="gl-toc__list">
-              <li><a href="#horeca">HoReCa</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Полные статьи глоссария (100% статический HTML в коде страницы) -->
+  <!-- 3. Полные статьи глоссария (100% статический HTML в коде страницы) -->
   <section class="section gl-body">
     <div class="container">
       <div class="gl-groups" id="gl-groups">
@@ -1337,7 +1215,6 @@
   const terms = [...document.querySelectorAll('.gl-term')];
   const emptyBox = document.getElementById('gl-empty');
   const emptyReset = document.getElementById('gl-empty-reset');
-  const tocSection = document.getElementById('gl-toc-section');
   const alphaLinks = [...document.querySelectorAll('a.gl-alpha__item[data-alpha]')];
 
   let activeCat = 'all';
@@ -1359,11 +1236,11 @@
       const anyVisible = [...group.querySelectorAll('.gl-term')].some(c => !c.hidden);
       group.hidden = !anyVisible;
       const alpha = alphaLinks.find(a => a.dataset.alpha === group.dataset.glLetter);
-      if (alpha) alpha.style.opacity = anyVisible ? '' : '0.32';
+      if (alpha) alpha.style.opacity = anyVisible ? '' : '0.28';
     });
 
-    if (tocSection) tocSection.hidden = Boolean(q || activeCat !== 'all');
     if (emptyBox) emptyBox.hidden = visibleCount > 0;
+    updateActiveAlpha();
   }
 
   function resetAll() {
@@ -1389,16 +1266,23 @@
     });
   }
 
-  // Подсветка активной буквы в алфавитной линейке при прокрутке
-  if ('IntersectionObserver' in window && groups.length) {
-    const io = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (!visible.length) return;
-      const letter = visible[0].target.dataset.glLetter;
-      alphaLinks.forEach(a => a.classList.toggle('is-active', a.dataset.alpha === letter));
-    }, { rootMargin: '-150px 0px -65% 0px', threshold: 0 });
-    groups.forEach(g => io.observe(g));
+  // Подсветка активной буквы в алфавитной линейке только при прокрутке по статьям
+  function updateActiveAlpha() {
+    if (window.scrollY < 160) {
+      alphaLinks.forEach(a => a.classList.remove('is-active'));
+      return;
+    }
+    const headerOffset = 160;
+    let currentLetter = '';
+    for (const group of groups) {
+      if (group.hidden) continue;
+      const top = group.getBoundingClientRect().top;
+      if (top <= headerOffset) currentLetter = group.dataset.glLetter;
+    }
+    alphaLinks.forEach(a => a.classList.toggle('is-active', Boolean(currentLetter) && a.dataset.alpha === currentLetter));
   }
+  window.addEventListener('scroll', updateActiveAlpha, { passive: true });
+  updateActiveAlpha();
 })();
 </script>
 </body>
