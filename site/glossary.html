@@ -131,20 +131,19 @@
     .gl-group[hidden] { display: none; }
     .gl-group__aside { position: sticky; top: calc(var(--header-h) + 66px); align-self: start; }
     .gl-group__letter {
-      margin: -4px 0 0; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; line-height: 1;
+      margin: -4px 0 0 -2px; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; line-height: 1;
       color: var(--navy); letter-spacing: -.03em;
     }
-    .gl-group__count { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .gl-group__count { margin: 6px 0 0; font-size: 11.5px; font-weight: 500; letter-spacing: .01em; color: var(--muted); }
     .gl-group__items { display: grid; gap: 0; }
 
-    /* Статья термина: 2 колонки — комфортный текст (до 68ch) слева + ссылки на продукцию справа */
+    /* Статья термина: 2 колонки — текст слева + блок перелинковки справа */
     .gl-term {
       display: grid;
-      grid-template-columns: minmax(0, 68ch) minmax(220px, 260px);
+      grid-template-columns: minmax(0, 1fr) 300px;
       grid-template-rows: auto 1fr;
-      justify-content: space-between;
-      column-gap: clamp(28px, 4vw, 56px);
-      row-gap: 10px;
+      column-gap: clamp(32px, 4.5vw, 64px);
+      row-gap: 12px;
       padding: clamp(24px, 3vw, 32px) 0;
       border-top: 1px solid var(--line);
       scroll-margin-top: calc(var(--header-h) + 68px);
@@ -162,36 +161,41 @@
     .gl-term__title { margin: 0; font-size: clamp(19px, 1.75vw, 22px); font-weight: 700; line-height: 1.25; color: var(--navy); }
     .gl-term__aka { font-size: 14px; font-weight: 500; color: var(--muted); }
 
-    .gl-term__content { grid-column: 1; grid-row: 2; display: grid; gap: 10px; align-content: start; font-size: 15px; line-height: 1.66; color: var(--ink); }
+    .gl-term__content { grid-column: 1; grid-row: 2; display: grid; gap: 12px; align-content: start; font-size: 15px; line-height: 1.7; color: var(--muted); }
     .gl-term__content p { margin: 0; }
+    .gl-term__content > p:first-child { color: var(--ink); }
+    .gl-term__content strong { color: var(--ink); font-weight: 600; }
     .gl-term__content a {
       color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
       text-decoration-color: rgba(42, 37, 96, .32); transition: color .15s ease, text-decoration-color .15s ease;
     }
     .gl-term__content a:hover { color: var(--red); text-decoration-color: var(--red); }
     .gl-term__sub { margin: 4px 0 0; font-weight: 600; color: var(--navy); }
-    .gl-term__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .gl-term__list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
     .gl-term__list li { position: relative; padding-left: 16px; }
     .gl-term__list li::before {
-      content: ""; position: absolute; left: 0; top: .68em;
+      content: ""; position: absolute; left: 0; top: .7em;
       width: 5px; height: 5px; border-radius: 50%; background: var(--red);
     }
 
     /* Правая колонка перелинковки на продукцию ФАВОР-ГАРАНТ */
     .gl-term__links {
       grid-column: 2; grid-row: 1 / span 2; align-self: start;
-      display: grid; gap: 6px;
-      padding: 2px 0 2px 20px; border-left: 1px solid var(--line);
+      display: grid; gap: 0;
+      padding: 16px 18px; border-radius: var(--radius-sm); background: var(--field);
     }
     .gl-term__links-label {
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
-      color: var(--muted); margin-bottom: 4px;
+      color: var(--muted); margin-bottom: 8px;
     }
     .gl-prod-link {
-      display: inline-flex; align-items: baseline; justify-content: space-between; gap: 10px;
-      padding: 4px 0; font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--navy);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-top: 1px solid rgba(42, 37, 96, .08);
+      font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--navy);
       text-decoration: none; transition: color .15s ease;
     }
+    .gl-term__links-label + .gl-prod-link { border-top: 0; padding-top: 2px; }
+    .gl-prod-link:last-child { padding-bottom: 2px; }
     .gl-prod-link:hover { color: var(--red); }
     .gl-prod-link::after {
       content: ""; width: 9px; height: 10px; flex: none;
@@ -212,23 +216,23 @@
 
     @media (max-width: 1080px) {
       .gl-search { flex: 1 1 100%; width: 100%; }
-      .gl-term { grid-template-columns: minmax(0, 1fr) 220px; column-gap: 28px; }
+      .gl-term { grid-template-columns: minmax(0, 1fr) 250px; column-gap: 32px; }
     }
     @media (max-width: 960px) {
       .gl-hero__grid { grid-template-columns: 1fr; }
       .gl-hero__lead { padding-bottom: 0; }
       .gl-group { grid-template-columns: 1fr; gap: 14px; }
       .gl-group__aside { position: static; display: flex; align-items: baseline; gap: 12px; }
-      .gl-group__letter { margin-top: 0; }
+      .gl-group__letter { margin: 0; }
       .gl-group__count { margin-top: 0; }
-      .gl-term { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 10px; }
+      .gl-term { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 12px; }
       .gl-term__head, .gl-term__content, .gl-term__links { grid-column: 1; grid-row: auto; }
       .gl-term__links {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
-        margin-top: 6px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px;
+        margin-top: 4px; padding: 14px 16px;
       }
-      .gl-term__links-label { width: 100%; margin-bottom: 0; }
-      .gl-prod-link { justify-content: flex-start; gap: 8px; padding: 2px 0; }
+      .gl-term__links-label { width: 100%; margin-bottom: 2px; }
+      .gl-prod-link { display: inline-flex; justify-content: flex-start; gap: 8px; padding: 3px 0; border-top: 0; }
     }
     @media (max-width: 760px) {
       .gl-alpha { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
