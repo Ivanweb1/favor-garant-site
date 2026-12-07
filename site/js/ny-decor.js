@@ -249,27 +249,96 @@
 
   const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
 
-  // --- Global mouse & viewport state ---
+  // --- Global pointer (mouse + touch) & viewport state ---
   let W = window.innerWidth;
   let H = window.innerHeight;
   let DPR = Math.min(window.devicePixelRatio || 1, 2);
   const mouse = { x: W * 0.5, y: H * 0.5, px: W * 0.5, py: H * 0.5, vx: 0, vy: 0, speed: 0, active: false };
+  let touchActive = false;
+  let touchStartedInUI = false;
+  let lastTouchAt = 0;
+
+  function isTouchDevice() {
+    return (
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      'ontouchstart' in window ||
+      (navigator.maxTouchPoints || 0) > 0
+    );
+  }
+
+  function isEventInsideUI(e) {
+    return !!(uiHost && e.composedPath && e.composedPath().includes(uiHost));
+  }
 
   window.addEventListener('mousemove', (e) => {
-    mouse.px = mouse.active ? mouse.x : e.clientX;
-    mouse.py = mouse.active ? mouse.y : e.clientY;
+    // Ignore synthetic mousemove fired right after touch events on iOS/iPadOS
+    if (performance.now() - lastTouchAt < 500) return;
+    const px = mouse.active ? mouse.x : e.clientX;
+    const py = mouse.active ? mouse.y : e.clientY;
+    mouse.px = px;
+    mouse.py = py;
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     mouse.vx = mouse.x - mouse.px;
     mouse.vy = mouse.y - mouse.py;
     mouse.speed = Math.hypot(mouse.vx, mouse.vy);
     mouse.active = true;
-    onMouseMoveEffects(e);
+    onMouseMoveEffects(mouse.x, mouse.y, px, py);
   }, { passive: true });
 
   window.addEventListener('mouseleave', () => {
     mouse.active = false;
   });
+
+  window.addEventListener('touchstart', (e) => {
+    lastTouchAt = performance.now();
+    if (isEventInsideUI(e) || !e.touches || !e.touches.length) {
+      touchStartedInUI = true;
+      return;
+    }
+    touchStartedInUI = false;
+    touchActive = true;
+    const t = e.touches[0];
+    mouse.px = t.clientX;
+    mouse.py = t.clientY;
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    mouse.vx = 0;
+    mouse.vy = 0;
+    mouse.speed = 12;
+    mouse.active = true;
+    onMouseMoveEffects(t.clientX, t.clientY, t.clientX, t.clientY);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    lastTouchAt = performance.now();
+    if (touchStartedInUI || !e.touches || !e.touches.length) return;
+    // While frosted glass is visible, let one-finger scrubbing wipe smoothly without scrolling the page
+    if (state.effects.wipe && wipeAlpha > 0.15 && e.touches.length === 1 && e.cancelable) {
+      e.preventDefault();
+    }
+    const t = e.touches[0];
+    const px = mouse.active ? mouse.x : t.clientX;
+    const py = mouse.active ? mouse.y : t.clientY;
+    mouse.px = px;
+    mouse.py = py;
+    mouse.x = t.clientX;
+    mouse.y = t.clientY;
+    mouse.vx = mouse.x - mouse.px;
+    mouse.vy = mouse.y - mouse.py;
+    mouse.speed = Math.hypot(mouse.vx, mouse.vy);
+    mouse.active = true;
+    onMouseMoveEffects(mouse.x, mouse.y, px, py);
+  }, { passive: false });
+
+  function endTouch() {
+    lastTouchAt = performance.now();
+    touchStartedInUI = false;
+    touchActive = false;
+    mouse.active = false;
+  }
+  window.addEventListener('touchend', endTouch, { passive: true });
+  window.addEventListener('touchcancel', endTouch, { passive: true });
 
   window.addEventListener('click', (e) => {
     onClickEffects(e);
@@ -297,6 +366,15 @@
   const wipeCtx = wipeCanvas.getContext('2d');
 
   function resizeCanvases() {
+    // Preserve partially-wiped frost across mobile/iPad toolbar resizes so it never re-freezes mid-wipe
+    let prevWipeSnap = null;
+    if (state.effects.wipe && wipeAlpha > 0.05 && wipeCanvas.width > 0 && wipeCanvas.height > 0) {
+      prevWipeSnap = document.createElement('canvas');
+      prevWipeSnap.width = wipeCanvas.width;
+      prevWipeSnap.height = wipeCanvas.height;
+      prevWipeSnap.getContext('2d').drawImage(wipeCanvas, 0, 0);
+    }
+
     W = window.innerWidth;
     H = window.innerHeight;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -308,7 +386,12 @@
     });
 
     frostNeedsRebuild = true;
-    if (state.effects.wipe && wipeAlpha > 0.05) initWipeFrost();
+    if (prevWipeSnap) {
+      wipeCtx.clearRect(0, 0, W, H);
+      wipeCtx.drawImage(prevWipeSnap, 0, 0, W, H);
+    } else if (state.effects.wipe && wipeAlpha > 0.05) {
+      initWipeFrost();
+    }
     initGarland();
     initSnowDriftBins();
     initConstellations();
@@ -415,10 +498,14 @@
 
     // Subtle hint text in center
     wipeCtx.save();
-    wipeCtx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const hintSize = Math.max(13, Math.min(16, Math.round(W * 0.032)));
+    wipeCtx.font = `500 ${hintSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
     wipeCtx.textAlign = 'center';
     wipeCtx.fillStyle = 'rgba(28, 52, 78, 0.65)';
-    wipeCtx.fillText('❄️ Проведите курсором, чтобы протереть окно', W * 0.5, H * 0.5);
+    const wipeHint = isTouchDevice()
+      ? '❄️ Проведите пальцем, чтобы протереть окно'
+      : '❄️ Проведите курсором, чтобы протереть окно';
+    wipeCtx.fillText(wipeHint, W * 0.5, H * 0.5);
     wipeCtx.restore();
 
     wipeAlpha = 1;
@@ -426,22 +513,30 @@
     wipeStrokes = 0;
   }
 
-  function wipeWindowAt(x, y) {
+  function wipeWindowAt(x, y, px = x, py = y) {
     if (!state.effects.wipe || wipeAlpha <= 0.02) return;
+    const dist = Math.hypot(x - px, y - py);
+    const steps = Math.max(1, Math.min(24, Math.ceil(dist / 18)));
+    const r = (touchActive ? 74 : 64) + Math.min(28, mouse.speed * 0.8);
+
     wipeCtx.save();
     wipeCtx.globalCompositeOperation = 'destination-out';
-    const r = 64 + Math.min(28, mouse.speed * 0.8);
-    const g = wipeCtx.createRadialGradient(x, y, r * 0.2, x, y, r);
-    g.addColorStop(0, 'rgba(0,0,0,0.85)');
-    g.addColorStop(0.65, 'rgba(0,0,0,0.45)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    wipeCtx.fillStyle = g;
-    wipeCtx.beginPath();
-    wipeCtx.arc(x, y, r, 0, Math.PI * 2);
-    wipeCtx.fill();
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const sx = px + (x - px) * t;
+      const sy = py + (y - py) * t;
+      const g = wipeCtx.createRadialGradient(sx, sy, r * 0.22, sx, sy, r);
+      g.addColorStop(0, 'rgba(0,0,0,0.9)');
+      g.addColorStop(0.65, 'rgba(0,0,0,0.5)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      wipeCtx.fillStyle = g;
+      wipeCtx.beginPath();
+      wipeCtx.arc(sx, sy, r, 0, Math.PI * 2);
+      wipeCtx.fill();
+    }
     wipeCtx.restore();
 
-    wipeStrokes++;
+    wipeStrokes += Math.max(1, Math.min(4, Math.round(dist / 24)));
     if (Math.random() < 0.4) {
       spawnSparks(x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 30, 1, '#BAE6FD');
     }
@@ -1565,14 +1660,14 @@
     ctx.restore();
   }
 
-  // --- Mouse & Click dispatchers ---
-  function onMouseMoveEffects(e) {
-    wipeWindowAt(e.clientX, e.clientY);
-    meltFrostAt(e.clientX, e.clientY);
-    blowSnowAt(e.clientX, e.clientY);
+  // --- Mouse/Touch & Click dispatchers ---
+  function onMouseMoveEffects(x, y, px = x, py = y) {
+    wipeWindowAt(x, y, px, py);
+    meltFrostAt(x, y);
+    blowSnowAt(x, y);
     if (state.effects.sparkler && mouse.speed > 5) {
       const n = Math.min(3, Math.floor(mouse.speed / 10));
-      spawnSparks(e.clientX, e.clientY, n);
+      spawnSparks(x, y, n);
     }
   }
 
@@ -2007,7 +2102,7 @@
           <div class="sec-label">🔥 Новые вау-эффекты</div>
           <div class="toggles">
             ${[
-              ['wipe', '🧊 Протри замёрзшее окно', 'Морозная вуаль — протирается курсором'],
+              ['wipe', '🧊 Протри замёрзшее окно', 'Морозная вуаль — протирается курсором или пальцем'],
               ['domPhysics', '🍊 Физика на кнопках', 'Мандарины и снежки прыгают по кнопкам'],
               ['lantern', '🏮 Зимний фонарик', 'Тёплый луч света в зимних сумерках'],
               ['aurora', '🌌 Северное сияние', 'Aurora + созвездия, тянутся к мышке'],
