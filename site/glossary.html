@@ -119,79 +119,80 @@
     span.gl-alpha__item { color: rgba(42, 37, 96, .2); font-weight: 500; cursor: default; user-select: none; }
     .gl-alpha__sep { width: 1px; height: 16px; margin: 0 4px; background: var(--line); flex: none; }
 
-    /* Основной список статей по буквам */
+    /* Основной список статей по буквам — редакционная сетка без рамок */
     .gl-body { padding-top: clamp(28px, 3.5vw, 44px); }
-    .gl-groups { display: grid; gap: clamp(36px, 4.5vw, 56px); }
+    .gl-groups { display: grid; gap: clamp(32px, 4vw, 48px); }
     .gl-group {
-      display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 48px);
-      padding-top: clamp(24px, 3vw, 36px); border-top: 1.5px solid var(--line);
-      scroll-margin-top: calc(var(--header-h) + 68px);
+      display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px clamp(24px, 3.5vw, 44px);
+      padding-top: clamp(28px, 3.5vw, 44px); border-top: 1.5px solid rgba(42, 37, 96, .18);
+      scroll-margin-top: calc(var(--header-h) + 64px);
     }
     .gl-group:first-child { padding-top: 0; border-top: 0; }
     .gl-group[hidden] { display: none; }
-    .gl-group__aside { position: sticky; top: calc(var(--header-h) + 72px); align-self: start; }
+    .gl-group__aside { position: sticky; top: calc(var(--header-h) + 66px); align-self: start; }
     .gl-group__letter {
-      margin: 0; font-size: clamp(40px, 4.5vw, 56px); font-weight: 700; line-height: .95;
+      margin: -4px 0 0; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; line-height: 1;
       color: var(--navy); letter-spacing: -.03em;
     }
-    .gl-group__count { margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
-    .gl-group__items { display: grid; gap: 18px; }
+    .gl-group__count { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .gl-group__items { display: grid; gap: 0; }
 
-    /* Карточка термина */
+    /* Статья термина: 2 колонки — комфортный текст (до 68ch) слева + ссылки на продукцию справа */
     .gl-term {
-      padding: clamp(20px, 2.5vw, 28px);
-      border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
-      scroll-margin-top: calc(var(--header-h) + 72px);
-      transition: border-color .2s ease, box-shadow .2s ease, background-color .25s ease;
+      display: grid;
+      grid-template-columns: minmax(0, 68ch) minmax(220px, 260px);
+      grid-template-rows: auto 1fr;
+      justify-content: space-between;
+      column-gap: clamp(28px, 4vw, 56px);
+      row-gap: 10px;
+      padding: clamp(24px, 3vw, 32px) 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: calc(var(--header-h) + 68px);
+      transition: background-color .25s ease;
     }
-    .gl-term:hover { border-color: rgba(42, 37, 96, .28); }
-    .gl-term:target { border-color: var(--navy); background: #f8f9fc; box-shadow: 0 10px 30px rgba(42, 37, 96, .09); }
+    .gl-term:first-child { padding-top: 0; border-top: 0; }
+    .gl-term:last-child { padding-bottom: 0; }
+    .gl-term:target {
+      margin-inline: -16px; padding: 20px 16px;
+      border-radius: var(--radius-sm); background: #f6f7fb;
+    }
     .gl-term[hidden] { display: none; }
 
-    .gl-term__head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 8px 16px; margin-bottom: 12px;
-    }
-    .gl-term__title { margin: 0; font-size: clamp(19px, 1.8vw, 23px); font-weight: 700; line-height: 1.25; color: var(--navy); }
+    .gl-term__head { grid-column: 1; grid-row: 1; margin: 0; }
+    .gl-term__title { margin: 0; font-size: clamp(19px, 1.75vw, 22px); font-weight: 700; line-height: 1.25; color: var(--navy); }
     .gl-term__aka { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .gl-term__tag {
-      flex: none; padding: 4px 11px; border-radius: 999px;
-      background: var(--light); font-size: 11.5px; font-weight: 600; color: var(--navy);
-    }
 
-    .gl-term__content { display: grid; gap: 10px; font-size: 15px; line-height: 1.65; color: var(--ink); }
+    .gl-term__content { grid-column: 1; grid-row: 2; display: grid; gap: 10px; align-content: start; font-size: 15px; line-height: 1.66; color: var(--ink); }
     .gl-term__content p { margin: 0; }
     .gl-term__content a {
       color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
-      text-decoration-color: rgba(42, 37, 96, .35); transition: color .15s ease, text-decoration-color .15s ease;
+      text-decoration-color: rgba(42, 37, 96, .32); transition: color .15s ease, text-decoration-color .15s ease;
     }
     .gl-term__content a:hover { color: var(--red); text-decoration-color: var(--red); }
     .gl-term__sub { margin: 4px 0 0; font-weight: 600; color: var(--navy); }
-    .gl-term__list {
-      display: grid; gap: 6px; margin: 0; padding: 0; list-style: none;
-    }
-    .gl-term__list li { position: relative; padding-left: 18px; }
+    .gl-term__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .gl-term__list li { position: relative; padding-left: 16px; }
     .gl-term__list li::before {
       content: ""; position: absolute; left: 0; top: .68em;
-      width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+      width: 5px; height: 5px; border-radius: 50%; background: var(--red);
     }
 
-    /* Блок перелинковки на продукцию ФАВОР-ГАРАНТ */
+    /* Правая колонка перелинковки на продукцию ФАВОР-ГАРАНТ */
     .gl-term__links {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
-      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+      grid-column: 2; grid-row: 1 / span 2; align-self: start;
+      display: grid; gap: 6px;
+      padding: 2px 0 2px 20px; border-left: 1px solid var(--line);
     }
     .gl-term__links-label {
-      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
-      color: var(--muted); margin-right: 4px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); margin-bottom: 4px;
     }
     .gl-prod-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 13px; border: 1px solid rgba(42, 37, 96, .22); border-radius: 999px;
-      background: var(--field); font-size: 13px; font-weight: 600; color: var(--navy);
-      text-decoration: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+      display: inline-flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding: 4px 0; font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--navy);
+      text-decoration: none; transition: color .15s ease;
     }
-    .gl-prod-link:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .gl-prod-link:hover { color: var(--red); }
     .gl-prod-link::after {
       content: ""; width: 9px; height: 10px; flex: none;
       background: currentColor;
@@ -211,13 +212,23 @@
 
     @media (max-width: 1080px) {
       .gl-search { flex: 1 1 100%; width: 100%; }
+      .gl-term { grid-template-columns: minmax(0, 1fr) 220px; column-gap: 28px; }
     }
     @media (max-width: 960px) {
       .gl-hero__grid { grid-template-columns: 1fr; }
-      .gl-hero__lead { padding-top: 0; }
+      .gl-hero__lead { padding-bottom: 0; }
       .gl-group { grid-template-columns: 1fr; gap: 14px; }
       .gl-group__aside { position: static; display: flex; align-items: baseline; gap: 12px; }
+      .gl-group__letter { margin-top: 0; }
       .gl-group__count { margin-top: 0; }
+      .gl-term { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 10px; }
+      .gl-term__head, .gl-term__content, .gl-term__links { grid-column: 1; grid-row: auto; }
+      .gl-term__links {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+        margin-top: 6px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line);
+      }
+      .gl-term__links-label { width: 100%; margin-bottom: 0; }
+      .gl-prod-link { justify-content: flex-start; gap: 8px; padding: 2px 0; }
     }
     @media (max-width: 760px) {
       .gl-alpha { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -572,7 +583,6 @@
             <article class="gl-term" id="banner" data-gl-cat="banners">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Баннер <span class="gl-term__aka">(англ. banner — флаг, транспарант)</span></h3>
-                <span class="gl-term__tag">Баннеры и&nbsp;носители</span>
               </div>
               <div class="gl-term__content">
                 <p>Графическое изображение рекламного характера. Баннеры размещают для привлечения клиентов, для информирования или для создания позитивного имиджа.</p>
@@ -581,7 +591,7 @@
                 <p>Основным материалом для их производства служат литые толстые полихлорвиниловые плёнки, называемые часто по&nbsp;преимущественному использованию баннерной тканью. Для таких задач, как оформление зданий, трибун, массовых мероприятий, зачастую баннерную ткань заменяют баннерной сеткой, что облегчает общий вес конструкции и&nbsp;устраняет эффект парусности. См.&nbsp;также <a href="#banner-structures">баннерные конструкции</a> и&nbsp;<a href="#billboard">рекламный щит</a>.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты</a>
                 <a class="gl-prod-link" href="catalog.html#cat-custom">Нестандартные конструкции</a>
               </div>
@@ -590,7 +600,6 @@
             <article class="gl-term" id="banner-structures" data-gl-cat="banners">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Баннерные конструкции</h3>
-                <span class="gl-term__tag">Баннеры и&nbsp;носители</span>
               </div>
               <div class="gl-term__content">
                 <p>Несущие конструкции для крепления и&nbsp;экспонирования рекламных полотен. Существуют следующие виды баннерных конструкций:</p>
@@ -603,7 +612,7 @@
                 </ul>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты</a>
                 <a class="gl-prod-link" href="catalog.html#cat-lightposters">Лайтпостеры и&nbsp;световые короба</a>
                 <a class="gl-prod-link" href="catalog.html#cat-custom">Нестандартные металлоконструкции</a>
@@ -624,7 +633,6 @@
             <article class="gl-term" id="videopillar" data-gl-cat="city">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Видеопиллар</h3>
-                <span class="gl-term__tag">Сити-формат и&nbsp;навигация</span>
               </div>
               <div class="gl-term__content">
                 <p>Разновидность <a href="#pillar">пиллара</a>, представляющая собой уличную стойку с&nbsp;монитором. Является всепогодной, антивандальной outdoor-конструкцией, которую возможно использовать в&nbsp;самых требовательных средах, в&nbsp;любой температурный сезон: от&nbsp;холодной зимы до&nbsp;жаркого солнечного лета.</p>
@@ -632,7 +640,7 @@
                 <p>Мониторы могут быть оснащены дополнительными функциями (например, звук, сенсорное управление). Большинство производителей используют TFT-мониторы: за&nbsp;счёт транзисторной матрицы TFT обеспечивается резкий переход от&nbsp;одного цвета к&nbsp;другому и&nbsp;нет «затухания» сигнала, таким образом достигается ровный яркий свет при высокой скорости отображения. Пиллары также представлены с&nbsp;LCD-мониторами.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-tumby">Рекламные тумбы</a>
                 <a class="gl-prod-link" href="catalog.html#cat-navigation">Навигация и&nbsp;пилоны</a>
                 <a class="gl-prod-link" href="catalog.html#cat-custom">Нестандартные конструкции</a>
@@ -653,13 +661,12 @@
             <article class="gl-term" id="info-stand" data-gl-cat="city">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Информационный стенд</h3>
-                <span class="gl-term__tag">Сити-формат и&nbsp;навигация</span>
               </div>
               <div class="gl-term__content">
                 <p>Специально оборудованная поверхность (например, доска или панель), предназначенная для размещения различной информации: объявлений, инструкций, правил, расписаний и&nbsp;других материалов, которые должны быть доступны широкой аудитории. Используется для информирования людей о&nbsp;важных событиях, новостях, маршрутах транспорта или правилах поведения в&nbsp;определённом месте&nbsp;— в&nbsp;том числе в&nbsp;составе <a href="#bus-shelter">остановочных павильонов</a> (стенд ИС&nbsp;А0) и&nbsp;парковых зон.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="complex.html#road">Стенд ИС&nbsp;А0 на&nbsp;остановке</a>
                 <a class="gl-prod-link" href="complex.html#parks">Афишные и&nbsp;парковые стенды</a>
                 <a class="gl-prod-link" href="catalog.html#cat-navigation">Раздел «Навигация»</a>
@@ -680,14 +687,13 @@
             <article class="gl-term" id="round-tumba" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Круглая тумба <span class="gl-term__aka">(тумба Морриса)</span></h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Уличная высокая тумба цилиндрической формы для вывешивания рекламных афиш и&nbsp;городской информации.</p>
                 <p><strong>Тумба Морриса</strong>&nbsp;— историческое название высокой тумбы цилиндрической формы, на&nbsp;которой вывешивали рекламные афиши. Во&nbsp;Франции такие тумбы названы в&nbsp;честь парижского печатника Габриэля Морриса, который в&nbsp;1868&nbsp;году получил разрешение городских властей Парижа установить подобные конструкции и&nbsp;клеить на&nbsp;них концертные и&nbsp;театральные афиши. Современные рекламные тумбы оснащаются внутренней светодиодной подсветкой и&nbsp;антивандальным остеклением.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-tumby">Рекламные тумбы (круглая, плоская, вогнутая)</a>
                 <a class="gl-prod-link" href="complex.html#parks">Информационные тумбы для парков</a>
               </div>
@@ -707,7 +713,6 @@
             <article class="gl-term" id="maf" data-gl-cat="maf">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Малые архитектурные формы <span class="gl-term__aka">(МАФ)</span></h3>
-                <span class="gl-term__tag">Благоустройство и&nbsp;МАФ</span>
               </div>
               <div class="gl-term__content">
                 <p>Вспомогательные архитектурные сооружения, оборудование и&nbsp;художественно-декоративные элементы, которые дополняют общую композицию архитектурного ансамбля застройки.</p>
@@ -725,7 +730,7 @@
                 <p>МАФ применяются в&nbsp;оформлении и&nbsp;благоустройстве городского пространства, а&nbsp;также в&nbsp;парках, скверах, садах и&nbsp;частных усадьбах.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-maf">Малые архитектурные формы</a>
                 <a class="gl-prod-link" href="complex.html#parks">Комплексное благоустройство парков</a>
               </div>
@@ -745,13 +750,12 @@
             <article class="gl-term" id="bus-shelter" data-gl-cat="maf">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Остановочный павильон</h3>
-                <span class="gl-term__tag">Благоустройство и&nbsp;МАФ</span>
               </div>
               <div class="gl-term__content">
                 <p>Специально оборудованный пункт для ожидания, посадки и&nbsp;высадки пассажиров в&nbsp;местах остановок регулярных перевозок наземного маршрутного транспорта (автобуса, троллейбуса, трамвая). Современные остановочные павильоны могут комплектоваться встроенным <a href="#city-format">лайтпостером сити-формата</a>, <a href="#info-stand">информационным стендом</a> или отдельно стоящим <a href="#pylon">пилоном</a>, а&nbsp;также SMART-опциями (освещение, USB-зарядки, информационное табло).</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="bus-shelters.html">Остановочные павильоны (15&nbsp;моделей)</a>
                 <a class="gl-prod-link" href="bus-shelter-atlant.html">Павильон «Атлант»</a>
                 <a class="gl-prod-link" href="complex.html#road">Компоновка остановочных площадок</a>
@@ -773,14 +777,13 @@
             <article class="gl-term" id="pillar" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Пиллар</h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Вид рекламной конструкции, распространённый в&nbsp;наружной рекламе. Логичным продолжением темы видеорекламы и&nbsp;технологий Digital Signage является работа с&nbsp;нестандартными рекламными носителями и&nbsp;конструкциями для трансляции видеоинформации.</p>
                 <p>В&nbsp;настоящее время распространены два вида пиллара: <a href="#static-pillar">статичный пиллар</a> и&nbsp;<a href="#videopillar">видеопиллар</a>.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-tumby">Рекламные тумбы</a>
                 <a class="gl-prod-link" href="catalog.html#cat-navigation">Навигация и&nbsp;пилоны</a>
               </div>
@@ -789,13 +792,12 @@
             <article class="gl-term" id="pylon" data-gl-cat="city">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Пилон</h3>
-                <span class="gl-term__tag">Сити-формат и&nbsp;навигация</span>
               </div>
               <div class="gl-term__content">
                 <p>Отдельно стоящая вертикальная информационная или рекламная конструкция (обычно высотой до&nbsp;3&nbsp;метров) с&nbsp;одной или двумя рабочими поверхностями. Может иметь внутреннюю светодиодную подсветку и&nbsp;оборудоваться различными «смарт-компонентами» (сенсорный экран, табло прибытия транспорта, навигационные карты). Широко используется как самостоятельный носитель <a href="#city-format">сити-формата</a> и&nbsp;элемент благоустройства остановочных площадок.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-navigation">Навигация: пилоны и&nbsp;стелы</a>
                 <a class="gl-prod-link" href="complex.html#road">Информационный пилон на&nbsp;остановке</a>
               </div>
@@ -804,13 +806,12 @@
             <article class="gl-term" id="prismatron" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Призматрон</h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Динамическая рекламная конструкция с&nbsp;поворотными трёхгранными призмами&nbsp;— см.&nbsp;подробное определение в&nbsp;статье <a href="#trivision">«Тривижн»</a>.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты и&nbsp;Тривижн®</a>
                 <a class="gl-prod-link" href="parts.html">Комплектующие для тривижнов</a>
               </div>
@@ -830,7 +831,6 @@
             <article class="gl-term" id="billboard" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Рекламный щит <span class="gl-term__aka">(билборд)</span></h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Щит большого размера для размещения наружной рекламы, устанавливаемый вдоль трасс, улиц и&nbsp;в&nbsp;других многолюдных местах. Щит представляет собой раму, обитую листами оцинкованной стали или фанеры, покрытую атмосфероустойчивыми составами и&nbsp;закреплённую на&nbsp;опоре.</p>
@@ -844,7 +844,7 @@
                 <p>Некоторые рекламные щиты статичны, а&nbsp;другие меняют изображение&nbsp;— например, непрерывно или периодически чередуя набор рекламных объявлений (см.&nbsp;<a href="#trivision">Тривижн</a> и&nbsp;<a href="#cityboard">ситиборд / скроллер</a>).</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция и&nbsp;услуги:</span>
+                <span class="gl-term__links-label">В каталоге и&nbsp;услугах</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты</a>
                 <a class="gl-prod-link" href="services.html#montage">Монтаж конструкций</a>
                 <a class="gl-prod-link" href="expertise.html">Проектирование и&nbsp;экспертиза</a>
@@ -865,7 +865,6 @@
             <article class="gl-term" id="city-format" data-gl-cat="city">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Сити-формат <span class="gl-term__aka">(Лайтпостер / LightPoster, СитиЛайт / CityLight)</span></h3>
-                <span class="gl-term__tag">Сити-формат и&nbsp;навигация</span>
               </div>
               <div class="gl-term__content">
                 <p>Отдельно стоящие конструкции наружной рекламы и&nbsp;световые модули в&nbsp;павильонах ожидания транспорта. Стандартный размер рекламного поля&nbsp;— 120&nbsp;×&nbsp;180&nbsp;см (также встречаются 118,5&nbsp;×&nbsp;175&nbsp;см). Представляют собой световой короб с&nbsp;двумя рекламными поверхностями и&nbsp;внутренней подсветкой.</p>
@@ -878,7 +877,7 @@
                 </ul>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-lightposters">Лайтпостеры сити-формата</a>
                 <a class="gl-prod-link" href="complex.html#road">Лайтпостер в&nbsp;остановке</a>
                 <a class="gl-prod-link" href="bus-shelters.html">Остановочные павильоны</a>
@@ -888,14 +887,13 @@
             <article class="gl-term" id="cityboard" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Ситиборд <span class="gl-term__aka">(от англ. city — город, board — доска)</span></h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Конструкция наружной рекламы формата 3,7&nbsp;×&nbsp;2,7&nbsp;метра. Может быть как со&nbsp;статичным размещением информации, так и&nbsp;с&nbsp;динамически меняющейся экспозицией. В&nbsp;конструкции имеется внутренняя подсветка.</p>
                 <p>Как правило, за&nbsp;стеклом ситиборда размещается несколько (до&nbsp;5) рекламных постеров, которые динамически меняются с&nbsp;помощью специального роллерного механизма (отсюда второе название&nbsp;— <a href="#scroller">скроллер</a>). Однако термин используется и&nbsp;для статичных рекламных конструкций: операторы рекламы применяют его для обозначения застеклённых рекламных поверхностей с&nbsp;внутренней подсветкой размерами до&nbsp;4&nbsp;×&nbsp;3&nbsp;метра.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-lightposters">Лайтпостеры и&nbsp;скроллеры</a>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты</a>
               </div>
@@ -904,13 +902,12 @@
             <article class="gl-term" id="scroller" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Скроллер</h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Динамическая световая конструкция с&nbsp;автоматической прокруткой нескольких рекламных постеров&nbsp;— см.&nbsp;подробное определение в&nbsp;статье <a href="#cityboard">«Ситиборд»</a>.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-lightposters">Лайтпостеры и&nbsp;скроллеры</a>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные конструкции</a>
               </div>
@@ -919,14 +916,13 @@
             <article class="gl-term" id="static-pillar" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Статичный пиллар</h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Разновидность <a href="#pillar">пиллара</a>, представляющая собой рекламную тумбу с&nbsp;двумя либо тремя рекламными изображениями размером, как правило, 3&nbsp;м в&nbsp;высоту и&nbsp;1,4&nbsp;м в&nbsp;ширину. Имеет внутренний подсвет и&nbsp;входит в&nbsp;категорию уличной мебели.</p>
                 <p>Может быть повреждён вандалами, поэтому при производстве применяют усиленный профиль и&nbsp;ударопрочное остекление. За&nbsp;счёт объёмной конструкции пиллар предоставляет возможность для размещения не&nbsp;только рекламных постеров, но&nbsp;и&nbsp;различных инсталляций.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-tumby">Рекламные тумбы</a>
                 <a class="gl-prod-link" href="complex.html#parks">Тумбы в&nbsp;городских пространствах</a>
               </div>
@@ -935,14 +931,13 @@
             <article class="gl-term" id="supersite" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Суперсайт <span class="gl-term__aka">(суперборд)</span></h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Крупноформатная конструкция наружной рекламы с&nbsp;внешней подсветкой. Расположение на&nbsp;высокой опоре помогает выделять рекламируемый товар, а&nbsp;также позволяет видеть рекламное изображение с&nbsp;большого расстояния.</p>
                 <p>Наиболее распространённые размеры рекламной поверхности суперсайтов (Ш×В): 15×5&nbsp;м, 12×3&nbsp;м, 12×4&nbsp;м. По&nbsp;причине огромного размера суперсайты чаще всего располагаются вне исторических зон городов&nbsp;— на&nbsp;крупных автомагистралях и&nbsp;за&nbsp;пределами городской застройки.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция и&nbsp;услуги:</span>
+                <span class="gl-term__links-label">В каталоге и&nbsp;услугах</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты</a>
                 <a class="gl-prod-link" href="catalog.html#cat-custom">Крупноформатные металлоконструкции</a>
                 <a class="gl-prod-link" href="expertise.html">Расчёт нагрузок и&nbsp;проектирование</a>
@@ -963,13 +958,12 @@
             <article class="gl-term" id="tribord" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Триборд</h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Отдельно стоящая наружная рекламная конструкция с&nbsp;двумя или тремя рекламными поверхностями, обычно в&nbsp;популярных форматах вроде 3×6&nbsp;м или 5×15&nbsp;м. Обеспечивает широкий обзор рекламного сообщения с&nbsp;разных направлений транспортного и&nbsp;пешеходного потоков.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция и&nbsp;услуги:</span>
+                <span class="gl-term__links-label">В каталоге и&nbsp;услугах</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Рекламные щиты и&nbsp;триборды</a>
                 <a class="gl-prod-link" href="services.html#kb">Конструкторское бюро</a>
               </div>
@@ -978,7 +972,6 @@
             <article class="gl-term" id="trivision" data-gl-cat="outdoor">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">Тривижн <span class="gl-term__aka">(призматрон)</span></h3>
-                <span class="gl-term__tag">Рекламные конструкции</span>
               </div>
               <div class="gl-term__content">
                 <p>Рекламоноситель, визуальная поверхность которого состоит из&nbsp;трёхгранных поворачивающихся призм и&nbsp;может динамически изменяться. Через заданный промежуток времени призмы поворачиваются вокруг своей оси, демонстрируя по&nbsp;очереди каждую из&nbsp;трёх граней. Таким образом, одновременно на&nbsp;конструкции можно разместить три разных сюжета.</p>
@@ -990,7 +983,7 @@
                 </ul>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция и&nbsp;запчасти:</span>
+                <span class="gl-term__links-label">В каталоге и&nbsp;запчастях</span>
                 <a class="gl-prod-link" href="catalog.html#cat-billboards">Тривижн® в&nbsp;каталоге</a>
                 <a class="gl-prod-link" href="parts.html">Комплектующие для тривижнов</a>
               </div>
@@ -1010,13 +1003,12 @@
             <article class="gl-term" id="horeca" data-gl-cat="city">
               <div class="gl-term__head">
                 <h3 class="gl-term__title">HoReCa <span class="gl-term__aka">(от англ. Hotel, Restaurant, Café)</span></h3>
-                <span class="gl-term__tag">Сити-формат и&nbsp;навигация</span>
               </div>
               <div class="gl-term__content">
                 <p>Конструкция <a href="#city-format">сити-формата</a>, в&nbsp;которой световой короб крепится к&nbsp;столбу-опоре на&nbsp;высоте 2,5–3,5&nbsp;м. Устанавливается вблизи отелей, ресторанов и&nbsp;кафе для привлечения пешеходного и&nbsp;автомобильного трафика в&nbsp;деловых и&nbsp;туристических зонах.</p>
               </div>
               <div class="gl-term__links">
-                <span class="gl-term__links-label">Продукция:</span>
+                <span class="gl-term__links-label">В каталоге</span>
                 <a class="gl-prod-link" href="catalog.html#cat-lightposters">Лайтпостеры и&nbsp;световые короба</a>
                 <a class="gl-prod-link" href="catalog.html#cat-navigation">Уличная навигация</a>
               </div>
