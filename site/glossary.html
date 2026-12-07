@@ -215,13 +215,20 @@
       color: var(--muted); margin-right: 4px;
     }
     .gl-prod-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border: 1px solid rgba(42, 37, 96, .22); border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border: 1px solid rgba(42, 37, 96, .22); border-radius: 999px;
       background: var(--field); font-size: 13px; font-weight: 600; color: var(--navy);
       text-decoration: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease;
     }
     .gl-prod-link:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
-    .gl-prod-link::after { content: "→"; font-size: 12px; line-height: 1; }
+    .gl-prod-link::after {
+      content: ""; width: 9px; height: 10px; flex: none;
+      background: currentColor;
+      -webkit-mask: var(--arrow) center / contain no-repeat;
+              mask: var(--arrow) center / contain no-repeat;
+      transition: transform .2s ease;
+    }
+    .gl-prod-link:hover::after { transform: rotate(-45deg); }
 
     .gl-empty {
       padding: 36px 24px; text-align: center;
