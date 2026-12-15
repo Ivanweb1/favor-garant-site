@@ -3552,7 +3552,7 @@ a.socials__link:hover circle { fill: var(--white); }
 }
 
 /* П.4 (вариант 2 — карусель услуг с автопрокруткой на отдельном URL) */
-.services-carousel-top { padding-bottom: clamp(36px, 4vw, 56px); }
+.services-carousel-top { padding-bottom: clamp(36px, 4vw, 56px); overflow-x: clip; }
 .services-carousel-top .page-head { margin-bottom: 24px; }
 .services-carousel-top .section-head__side--slider {
   align-items: flex-end;
@@ -3569,14 +3569,16 @@ a.socials__link:hover circle { fill: var(--white); }
 @media (max-width: 1080px) {
   .services-carousel-top .section-head__side--slider {
     width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 16px;
   }
   .services-carousel-top .section-head__side--slider .section-head__text {
-    flex: 1 1 280px;
-    max-width: 520px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 480px;
+    font-size: 14px;
   }
 }
 .flow--services .flow__item { flex: 0 0 calc((100% - 40px) / 3); }
