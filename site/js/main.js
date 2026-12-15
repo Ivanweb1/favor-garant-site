@@ -413,27 +413,59 @@
     render();
   });
 
-  // Слайдер этапов производства: стрелки листают на одну карточку, на краях гаснут
+  // Слайдер этапов производства: стрелки листают на одну карточку, на краях гаснут; если задан data-autoplay — листается сам по кругу
   document.querySelectorAll('.slider-nav').forEach((nav) => {
     const track = document.getElementById(nav.dataset.slider);
+    if (!track || !track.firstElementChild) return;
     const [prev, next] = nav.querySelectorAll('.slider-nav__btn');
     const step = () => track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    const maxIndex = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / Math.max(1, step())));
     const update = () => {
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
     };
     // считаем от целевой карточки, а не от текущей позиции — быстрые клики не теряются посреди анимации
     let target = 0;
+    const goTo = (idx) => {
+      const max = maxIndex();
+      target = Math.min(max, Math.max(0, idx));
+      track.scrollTo({ left: target * step(), behavior: 'smooth' });
+    };
     nav.querySelectorAll('.slider-nav__btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const max = Math.round((track.scrollWidth - track.clientWidth) / step());
-        target = Math.min(max, Math.max(0, target + Number(btn.dataset.dir)));
-        track.scrollTo({ left: target * step() });
+        goTo(target + Number(btn.dataset.dir));
       });
     });
-    track.addEventListener('scrollend', () => { target = Math.round(track.scrollLeft / step()); });
+    track.addEventListener('scrollend', () => { target = Math.round(track.scrollLeft / Math.max(1, step())); });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+
+    const autoplayMs = Number(track.dataset.autoplay);
+    if (autoplayMs > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let autoTimer = null;
+      let paused = false;
+      const tick = () => {
+        if (paused) return;
+        const max = maxIndex();
+        if (max <= 0) return;
+        target = target >= max ? 0 : target + 1;
+        track.scrollTo({ left: target * step(), behavior: 'smooth' });
+      };
+      const startAuto = () => {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(tick, autoplayMs);
+      };
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      [track, nav].forEach((el) => {
+        el.addEventListener('mouseenter', pause);
+        el.addEventListener('mouseleave', resume);
+        el.addEventListener('focusin', pause);
+        el.addEventListener('focusout', resume);
+        el.addEventListener('pointerdown', pause, { passive: true });
+      });
+      startAuto();
+    }
     update();
   });
 
@@ -592,6 +624,9 @@
   document.querySelectorAll('.hotspots').forEach((box) => {
     const pins = [...box.querySelectorAll('.hotspot')];
     const details = [...box.querySelectorAll('.hotspots__detail')];
+    const prevBtn = box.querySelector('.hotspots__prev');
+    const nextBtn = box.querySelector('.hotspots__next');
+    if (!pins.length || !prevBtn || !nextBtn) return;
     let current = 0;
     function select(i) {
       current = (i + pins.length) % pins.length;
@@ -602,8 +637,8 @@
       pin.addEventListener('click', () => select(n));
       pin.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) select(n); });
     });
-    box.querySelector('.hotspots__prev').addEventListener('click', () => select(current - 1));
-    box.querySelector('.hotspots__next').addEventListener('click', () => select(current + 1));
+    prevBtn.addEventListener('click', () => select(current - 1));
+    nextBtn.addEventListener('click', () => select(current + 1));
     select(0);
   });
 
@@ -1222,6 +1257,7 @@
     // Каталог и комплекс
     { title: 'Весь каталог продукции', desc: 'Павильоны, рекламные тумбы, лайтпостеры, щиты, стрельбища, МАФ, навигация, комплектующие', cat: 'Продукция', url: 'catalog.html', keys: 'каталог тумбы лайтпостеры щиты тривижн скроллер стрельбища маф навигация стела пилон' },
     { title: 'Комплексное решение для благоустройства', desc: 'Единый архитектурный стиль квартала: павильоны, скамьи, урны, навигация, велопарковки', cat: 'Продукция', url: 'complex.html', keys: 'комплексное благоустройство маф сквер парк двор' },
+    { title: 'Соберите состав проекта — конструктор благоустройства', desc: 'Интерактивный подбор элементов остановки и парка с автоматической передачей в расчёт КП', cat: 'Конструктор', url: 'complex.html#builder', keys: 'конструктор соберите состав проекта расчет комплектация подбор' },
     // Комплектующие
     { title: 'Комплектующие для павильонов', desc: 'Запасные части: анкерные группы, брусья скамей, кронштейны, стёкла триплекс', cat: 'Комплектующие', url: 'parts.html', keys: 'запчасти комплектующие детали тривижны' },
     { title: 'Анкерная группа алюминиевая, тип 1', desc: 'Комплектующие · Анкеры · Акция', cat: 'Комплектующие', url: 'parts.html', keys: 'анкер крепление фундамент акция' },
@@ -1386,5 +1422,110 @@
       e.preventDefault();
       if (modal.hidden) openSearch(); else closeSearch();
     }
+  });
+})();
+
+// П.5 — сквозной виджет «Листайте вниз» на всех страницах сайта
+(() => {
+  if (document.querySelector('.scroll-hint')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'scroll-hint is-hidden';
+  btn.setAttribute('aria-label', 'Прокрутить страницу ниже');
+  btn.innerHTML = '<span class="scroll-hint__icon" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></span><span>Листайте вниз</span>';
+  document.body.appendChild(btn);
+
+  const hasOverlayOpen = () => Boolean(
+    document.querySelector('dialog[open]')
+    || document.querySelector('.site-search.is-open')
+    || document.querySelector('#mega:not([hidden])')
+    || document.querySelector('#mobile-menu:not([hidden])')
+  );
+
+  const updateVisibility = () => {
+    const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const remaining = docH - (window.scrollY + window.innerHeight);
+    const show = remaining > 220 && docH > window.innerHeight + 260 && !hasOverlayOpen();
+    btn.classList.toggle('is-hidden', !show);
+  };
+
+  btn.addEventListener('click', () => {
+    const header = document.querySelector('.header');
+    const offset = (header ? header.getBoundingClientRect().height : 72) + 8;
+    const sections = [...document.querySelectorAll('main > section, main > div.usp-band')];
+    const nextSection = sections.find((sec) => sec.getBoundingClientRect().top > offset + 24);
+    if (nextSection) {
+      const y = window.scrollY + nextSection.getBoundingClientRect().top - offset + 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: Math.round(window.innerHeight * 0.78), behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
+  document.addEventListener('click', () => setTimeout(updateVisibility, 60));
+  document.addEventListener('keydown', () => setTimeout(updateVisibility, 60));
+  if (document.readyState === 'complete') updateVisibility();
+  else window.addEventListener('load', updateVisibility);
+  setTimeout(updateVisibility, 120);
+})();
+
+// П.6 — модалка-подсказка при нажатии на кнопки расчёта: предлагает конструктор «Соберите состав проекта» или форму заявки
+(() => {
+  const triggers = [...document.querySelectorAll('[data-calc-choice]')];
+  if (!triggers.length) return;
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'builder-modal';
+  dlg.id = 'calc-choice-modal';
+  dlg.innerHTML = `
+    <div class="builder-modal__box">
+      <button class="modal__close" type="button" aria-label="Закрыть окно">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>
+      </button>
+      <p class="builder-modal__eyebrow">Расчёт проекта</p>
+      <h2 class="builder-modal__title">Как удобнее собрать заявку?</h2>
+      <p class="builder-modal__text">Если вам нужно оснастить остановку, сквер, парк или несколько позиций сразу — удобнее отметить всё в интерактивном конструкторе.</p>
+      <div class="builder-modal__choices">
+        <a class="builder-modal__choice builder-modal__choice--accent" href="complex.html#builder">
+          <span class="builder-modal__choice-title"><span>Собрать состав проекта в конструкторе</span><span aria-hidden="true">→</span></span>
+          <span class="builder-modal__choice-desc">Павильоны, урны, пилоны, скамьи, велопарковки и навигация — соберёте комплект за минуту.</span>
+        </a>
+        <button class="builder-modal__choice" type="button" data-go-form>
+          <span class="builder-modal__choice-title"><span>Перейти к форме быстрой заявки</span><span aria-hidden="true">↓</span></span>
+          <span class="builder-modal__choice-desc">Подойдёт, если нужно рассчитать одно изделие, услугу или приложить готовое ТЗ / чертёж.</span>
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+
+  let formTarget = '#request-form';
+  const closeDlg = () => {
+    dlg.close();
+    document.documentElement.classList.remove('has-modal');
+  };
+
+  dlg.querySelector('.modal__close').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('has-modal'));
+  dlg.querySelector('[data-go-form]').addEventListener('click', () => {
+    closeDlg();
+    const targetEl = document.querySelector(formTarget) || document.getElementById('request-form') || document.getElementById('request');
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const firstInput = targetEl.querySelector('input[name="name"]');
+      if (firstInput) setTimeout(() => firstInput.focus(), 420);
+    }
+  });
+
+  triggers.forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      formTarget = el.getAttribute('href') || '#request-form';
+      dlg.showModal();
+      document.documentElement.classList.add('has-modal');
+    });
   });
 })();

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="css/styles.css?v=20261215">
 </head>
 <body>
 
@@ -194,7 +194,15 @@
         <div class="mega__info">
           <p class="mega__title">Комплексное решение для&nbsp;благоустройства</p>
           <p class="mega__text">Благоустройство территории под ключ: проект, производство и&nbsp;монтаж остановок, навигации, МАФ и&nbsp;освещения в&nbsp;едином стиле.</p>
-          <a class="btn btn--outline" href="complex.html">Смотреть раздел</a>
+          <ul class="mega__subs" data-cols="1">
+            <li><a href="complex.html#road">Остановочная площадка</a></li>
+            <li><a href="complex.html#parks">Парки и&nbsp;городские пространства</a></li>
+            <li><a href="complex.html#builder">Соберите состав проекта (конструктор)</a></li>
+          </ul>
+          <div class="mega__actions">
+            <a class="btn btn--primary" href="complex.html#builder">Собрать состав проекта</a>
+            <a class="btn btn--outline" href="complex.html">Смотреть раздел</a>
+          </div>
         </div>
         <img class="mega__photo" style="--pos: 50% 50%" src="img/projects/skver-2.jpg" alt="" loading="lazy" width="1310" height="1015">
       </div>
@@ -265,8 +273,8 @@
 
 <main>
 
-  <!-- 1. Шапка и шесть услуг карточками; у трёх есть подробный блок ниже на странице -->
-  <section class="section section--light page-top">
+  <!-- 1. Шапка и шесть услуг карточками в рамках одного экрана на десктопе -->
+  <section class="section section--light page-top services-top">
     <div class="container">
       <ol class="crumbs" aria-label="Навигация по сайту"><li><a href="index.html">Главная</a></li><li><span aria-current="page">Услуги</span></li></ol>
       <div class="page-head">
@@ -278,7 +286,7 @@
         </div>
         <p class="page-head__text">Передовой парк оборудования позволяет браться за&nbsp;заказы любой сложности&nbsp;— серийное производство и&nbsp;индивидуальные проекты.</p>
       </div>
-      <div class="cards">
+      <div class="cards cards--services-fit">
         <article class="tile" id="design">
           <div class="tile__media tile__media--render"><img src="img/catalog/atlant-cfg-smart.jpg" alt="3D-визуализация остановочного павильона" loading="lazy" width="1120" height="840"></div>
           <div class="tile__body">
@@ -587,7 +595,8 @@
         </li>
       </ol>
       <div class="steps__cta">
-        <a class="btn btn--primary" href="#request-form">Рассчитать монтаж</a>
+        <a class="btn btn--primary" href="#request-form" data-calc-choice>Рассчитать монтаж</a>
+        <a class="btn btn--outline" href="complex.html#builder">Собрать состав проекта</a>
         <a class="link-arrow" href="bus-shelters.html">Каталог павильонов</a>
       </div>
     </div>
@@ -617,6 +626,14 @@
         <a class="expert__item" href="expertise-repair.html"><img class="expert__icon" src="img/icons/line-exp-repair.svg" alt="" width="64" height="64" loading="lazy"><h3 class="expert__title">Ремонт и&nbsp;модернизация</h3><p class="expert__text">Мероприятия по&nbsp;ремонту и&nbsp;модернизации рекламных конструкций для продления срока эксплуатации.</p></a>
         <a class="expert__item" href="expertise-corridor.html"><img class="expert__icon" src="img/icons/line-exp-corridor.svg" alt="" width="64" height="64" loading="lazy"><h3 class="expert__title">Расчёт коридора безопасности</h3><p class="expert__text">Для изменений в&nbsp;утверждённых схемах размещения рекламных конструкций и&nbsp;оформления новых мест.</p></a>
         <a class="expert__item" href="expertise-approval.html"><img class="expert__icon" src="img/icons/line-exp-approval.svg" alt="" width="64" height="64" loading="lazy"><h3 class="expert__title">Документация для согласования</h3><p class="expert__text">Пакет для получения разрешения на&nbsp;установку и&nbsp;эксплуатацию рекламной конструкции.</p></a>
+      </div>
+      <div class="builder-promo">
+        <div class="builder-promo__body">
+          <span class="builder-promo__eyebrow">Комплексное благоустройство</span>
+          <p class="builder-promo__title">Соберите состав проекта в&nbsp;конструкторе</p>
+          <p class="builder-promo__text">Остановки, урны, навигация, скамьи и&nbsp;МАФ в&nbsp;едином стиле&nbsp;— выберите нужные позиции и&nbsp;получите единый расчёт.</p>
+        </div>
+        <a class="btn btn--light" href="complex.html#builder">Перейти в&nbsp;конструктор</a>
       </div>
     </div>
   </section>
@@ -817,6 +834,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261202c"></script>
+<script src="js/main.js?v=20261215"></script>
 </body>
 </html>

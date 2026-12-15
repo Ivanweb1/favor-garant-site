@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="css/styles.css?v=20261215">
 
   <style>
     /* ===== Страница «Комплексное благоустройство» (локальные стили) ===== */
@@ -479,7 +479,15 @@
         <div class="mega__info">
           <p class="mega__title">Комплексное решение для&nbsp;благоустройства</p>
           <p class="mega__text">Благоустройство территории под ключ: проект, производство и&nbsp;монтаж остановок, навигации, МАФ и&nbsp;освещения в&nbsp;едином стиле.</p>
-          <a class="btn btn--outline" href="complex.html">Смотреть раздел</a>
+          <ul class="mega__subs" data-cols="1">
+            <li><a href="complex.html#road">Остановочная площадка</a></li>
+            <li><a href="complex.html#parks">Парки и&nbsp;городские пространства</a></li>
+            <li><a href="complex.html#builder">Соберите состав проекта (конструктор)</a></li>
+          </ul>
+          <div class="mega__actions">
+            <a class="btn btn--primary" href="complex.html#builder">Собрать состав проекта</a>
+            <a class="btn btn--outline" href="complex.html">Смотреть раздел</a>
+          </div>
         </div>
         <img class="mega__photo" style="--pos: 50% 50%" src="img/projects/skver-2.jpg" alt="" loading="lazy" width="1310" height="1015">
       </div>
@@ -1039,7 +1047,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261202c"></script>
+<script src="js/main.js?v=20261215"></script>
 <script>
 (() => {
   /* =========================================================
@@ -1424,7 +1432,11 @@
     const isAdded = picked.has(item.id);
     addBtn.classList.toggle('is-added', isAdded);
     addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
-    addBtn.onclick = () => togglePick(item.id);
+    addBtn.onclick = () => {
+      const wasAdded = picked.has(item.id);
+      togglePick(item.id);
+      if (!wasAdded) showBuilderAddedModal(item.title);
+    };
 
     const link = document.getElementById('stop-card-link');
     link.href = item.link;
@@ -1638,7 +1650,11 @@
     const isAdded = picked.has(item.id);
     addBtn.classList.toggle('is-added', isAdded);
     addBtn.textContent = isAdded ? '✓ В расчёте проекта' : '+ В расчёт проекта';
-    addBtn.onclick = () => togglePick(item.id);
+    addBtn.onclick = () => {
+      const wasAdded = picked.has(item.id);
+      togglePick(item.id);
+      if (!wasAdded) showBuilderAddedModal(item.title);
+    };
 
     const link = document.getElementById('park-card-link');
     link.href = item.link;
@@ -1782,6 +1798,49 @@
       }, 450);
     }
   });
+
+  function showBuilderAddedModal(itemTitle) {
+    let dlg = document.getElementById('cx-added-modal');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'builder-modal';
+      dlg.id = 'cx-added-modal';
+      dlg.innerHTML = `
+        <div class="builder-modal__box">
+          <button class="modal__close" type="button" aria-label="Закрыть окно">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>
+          </button>
+          <p class="builder-modal__eyebrow">Конструктор проекта</p>
+          <h2 class="builder-modal__title" id="cx-added-title">Позиция добавлена в расчёт</h2>
+          <p class="builder-modal__text" id="cx-added-text"></p>
+          <div class="builder-modal__actions">
+            <button class="btn btn--primary" type="button" id="cx-added-go">Перейти в конструктор</button>
+            <button class="btn btn--outline" type="button" id="cx-added-stay">Продолжить выбор</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(dlg);
+      const closeModal = () => {
+        dlg.close();
+        document.documentElement.classList.remove('has-modal');
+      };
+      dlg.querySelector('.modal__close').addEventListener('click', closeModal);
+      dlg.querySelector('#cx-added-stay').addEventListener('click', closeModal);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) closeModal(); });
+      dlg.addEventListener('close', () => document.documentElement.classList.remove('has-modal'));
+      dlg.querySelector('#cx-added-go').addEventListener('click', () => {
+        closeModal();
+        const builder = document.getElementById('builder');
+        if (builder) builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    const count = picked.size;
+    dlg.querySelector('#cx-added-title').textContent = `«${itemTitle}» — в расчёте проекта`;
+    dlg.querySelector('#cx-added-text').textContent = `Все выбранные элементы собираются в конструкторе «Соберите состав проекта» ниже (сейчас выбрано: ${count}). Там можно дополнить набор и отправить единый запрос на КП.`;
+    dlg.querySelector('#cx-added-go').textContent = `Перейти в конструктор (${count})`;
+    dlg.showModal();
+    document.documentElement.classList.add('has-modal');
+  }
 
   // Старт
   initStop();
