@@ -3407,14 +3407,12 @@ a.socials__link:hover circle { fill: var(--white); }
   }
 }
 
-/* П.4 — страница «Услуги»: горизонтальные карточки 2×3 с натуральными 4:3 фото — все 6 услуг в одном экране, без сплющивания */
+/* П.4 — страница «Услуги»: горизонтальные карточки 2×3 с натуральными 4:3 фото; верхние отступы — единые с .page-top всего сайта */
 .services-top {
-  padding-top: clamp(20px, 2.2vw, 32px);
-  padding-bottom: clamp(28px, 3vw, 44px);
+  padding-bottom: clamp(36px, 4vw, 56px);
 }
-.services-top .crumbs { margin-bottom: 10px; }
 .services-top .page-head {
-  margin-bottom: clamp(18px, 2vw, 26px);
+  margin-bottom: clamp(22px, 2.4vw, 32px);
   align-items: flex-end;
   gap: 16px 40px;
 }
@@ -3524,8 +3522,8 @@ a.socials__link:hover circle { fill: var(--white); }
 .svc-card:hover .link-arrow { color: var(--red); }
 
 @media (min-width: 1081px) and (max-height: 820px) {
-  .services-top { padding-top: 14px; padding-bottom: 20px; }
-  .services-top .page-head { margin-bottom: 14px; }
+  .services-top { padding-bottom: 24px; }
+  .services-top .page-head { margin-bottom: 18px; }
   .svc-grid { gap: 12px 16px; }
   .svc-card { grid-template-columns: 200px minmax(0, 1fr); min-height: 164px; }
   .svc-card__body { padding: 14px 18px; gap: 6px; }
@@ -3546,9 +3544,8 @@ a.socials__link:hover circle { fill: var(--white); }
 }
 
 /* П.4 (вариант 2 — карусель услуг с автопрокруткой на отдельном URL) */
-.services-carousel-top { padding-top: clamp(20px, 2.4vw, 32px); padding-bottom: clamp(32px, 3.6vw, 48px); }
-.services-carousel-top .crumbs { margin-bottom: 10px; }
-.services-carousel-top .page-head { align-items: flex-end; margin-bottom: 22px; }
+.services-carousel-top { padding-bottom: clamp(36px, 4vw, 56px); }
+.services-carousel-top .page-head { align-items: flex-end; margin-bottom: 24px; }
 .flow--services .flow__item { flex: 0 0 calc((100% - 40px) / 3); }
 .flow--services .tile__media img { aspect-ratio: 16 / 10; }
 .flow--services .tile__body { padding: 16px 18px 18px; }
