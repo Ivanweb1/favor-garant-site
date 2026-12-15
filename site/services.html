@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261215c">
+  <link rel="stylesheet" href="css/styles.css?v=20261215d">
 </head>
 <body>
 
@@ -273,7 +273,7 @@
 
 <main>
 
-  <!-- 1. Шапка и шесть услуг карточками в рамках одного экрана на десктопе -->
+  <!-- 1. Шапка и шесть услуг горизонтальными карточками 2×3: все 6 видны в одном экране с нормальными пропорциями фото -->
   <section class="section section--light page-top services-top">
     <div class="container">
       <ol class="crumbs" aria-label="Навигация по сайту"><li><a href="index.html">Главная</a></li><li><span aria-current="page">Услуги</span></li></ol>
@@ -286,61 +286,73 @@
         </div>
         <p class="page-head__text">Передовой парк оборудования позволяет браться за&nbsp;заказы любой сложности&nbsp;— серийное производство и&nbsp;индивидуальные проекты.</p>
       </div>
-      <div class="cards cards--services-fit">
-        <article class="tile" id="design">
-          <div class="tile__media tile__media--render"><img src="img/catalog/atlant-cfg-smart.jpg" alt="3D-визуализация остановочного павильона" loading="lazy" width="1120" height="840"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Дизайн-бюро</h2>
-            <p class="tile__text">Превращаем идею заказчика в&nbsp;3D-модель и&nbsp;презентацию с&nbsp;фотореалистичной визуализацией будущего объекта.</p>
-            <p class="tile__meta">Моделирование · Макеты · Визуализация · УФ-печать</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="#request-form">Подробнее</a></div>
+      <div class="svc-grid">
+        <a class="svc-card" id="design" href="#request-form">
+          <div class="svc-card__media svc-card__media--render"><img src="img/catalog/atlant-cfg-smart.jpg" alt="3D-визуализация остановочного павильона" width="1120" height="840"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Дизайн-бюро</h2><span class="svc-card__num">01</span></div>
+            <p class="svc-card__text">Превращаем идею заказчика в&nbsp;3D-модель и&nbsp;презентацию с&nbsp;фотореалистичной визуализацией будущего объекта.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Моделирование · Макеты · Визуализация · УФ-печать</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
-        <article class="tile" id="kb">
-          <div class="tile__media"><img src="img/photos/23-prod-kb.jpg" alt="Инженеры обсуждают чертёж конструкции" loading="lazy" width="1400" height="1050"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Конструкторское бюро</h2>
-            <p class="tile__text">Готовим конструкторскую документацию для изготовления металлоконструкций по&nbsp;эскизам и&nbsp;идеям заказчика.</p>
-            <p class="tile__meta">Проектирование · Прочностной расчёт · Авторский надзор</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="#request-form">Подробнее</a></div>
+        </a>
+        <a class="svc-card" id="kb" href="#request-form">
+          <div class="svc-card__media"><img src="img/photos/23-prod-kb.jpg" alt="Инженеры обсуждают чертёж конструкции" width="1400" height="1050"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Конструкторское бюро</h2><span class="svc-card__num">02</span></div>
+            <p class="svc-card__text">Готовим конструкторскую документацию для изготовления металлоконструкций по&nbsp;эскизам и&nbsp;идеям заказчика.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Проектирование · Прочностной расчёт · Авторский надзор</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
-        <article class="tile">
-          <div class="tile__media"><img src="img/photos/21-prod-metalworking.jpg" alt="Резка металла на станке с ЧПУ" loading="lazy" width="1400" height="1050"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Металлообработка</h2>
-            <p class="tile__text">Большой парк станков: детали любой сложности серийно и&nbsp;в&nbsp;единичном исполнении.</p>
-            <p class="tile__meta">Лазерная и&nbsp;плазменная резка · Гибка · Вальцовка · Покраска</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="#equipment">Подробнее</a></div>
+        </a>
+        <a class="svc-card" href="#equipment">
+          <div class="svc-card__media"><img src="img/photos/21-prod-metalworking.jpg" alt="Резка металла на станке с ЧПУ" width="1400" height="1050"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Металлообработка</h2><span class="svc-card__num">03</span></div>
+            <p class="svc-card__text">Большой парк станков: детали любой сложности серийно и&nbsp;в&nbsp;единичном исполнении.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Лазерная и&nbsp;плазменная резка · Гибка · Вальцовка · Покраска</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
-        <article class="tile" id="supervision">
-          <div class="tile__media"><img src="img/photos/24-prod-installation-close.jpg" alt="Монтажники собирают каркас павильона" loading="lazy" width="1400" height="1050"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Шеф-монтаж</h2>
-            <p class="tile__text">Специалист выезжает на&nbsp;объект, инструктирует персонал заказчика и&nbsp;контролирует монтаж конструкции.</p>
-            <p class="tile__meta">Обследование объекта · Контроль монтажа · Сдача объекта</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="#request-form">Подробнее</a></div>
+        </a>
+        <a class="svc-card" id="supervision" href="#request-form">
+          <div class="svc-card__media"><img src="img/photos/24-prod-installation-close.jpg" alt="Монтажники собирают каркас павильона" width="1400" height="1050"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Шеф-монтаж</h2><span class="svc-card__num">04</span></div>
+            <p class="svc-card__text">Специалист выезжает на&nbsp;объект, инструктирует персонал заказчика и&nbsp;контролирует монтаж конструкции.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Обследование объекта · Контроль монтажа · Сдача объекта</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
-        <article class="tile">
-          <div class="tile__media"><img src="img/photos/45-slide-installation.jpg" alt="Монтаж конструкций на городской улице" loading="lazy" width="1916" height="821"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Монтаж конструкций</h2>
-            <p class="tile__text">Монтаж остановочных комплексов и&nbsp;металлоконструкций «под ключ» в&nbsp;Санкт-Петербурге и&nbsp;по&nbsp;всей России.</p>
-            <p class="tile__meta">Замеры · Проект · Производство · Доставка и&nbsp;монтаж</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="#montage">Подробнее</a></div>
+        </a>
+        <a class="svc-card" href="#montage">
+          <div class="svc-card__media"><img src="img/photos/45-slide-installation.jpg" alt="Монтаж конструкций на городской улице" width="1916" height="821"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Монтаж конструкций</h2><span class="svc-card__num">05</span></div>
+            <p class="svc-card__text">Монтаж остановочных комплексов и&nbsp;металлоконструкций «под ключ» в&nbsp;Санкт-Петербурге и&nbsp;по&nbsp;всей России.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Замеры · Проект · Производство · Доставка и&nbsp;монтаж</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
-        <article class="tile">
-          <div class="tile__media"><img src="img/photos/13-cat-billboards.jpg" alt="Рекламный щит в городе" loading="lazy" width="1400" height="1050"></div>
-          <div class="tile__body">
-            <h2 class="tile__title">Экспертиза</h2>
-            <p class="tile__text">Проверяем проекты рекламных конструкций на&nbsp;соответствие нормативно-технической документации.</p>
-            <p class="tile__meta">Экспертиза проектов · Документация для торгов · Коридор безопасности</p>
-            <div class="tile__foot tile__foot--service"><a class="btn btn--outline tile__more" href="expertise.html">Подробнее</a></div>
+        </a>
+        <a class="svc-card" href="expertise.html">
+          <div class="svc-card__media"><img src="img/photos/13-cat-billboards.jpg" alt="Рекламный щит в городе" width="1400" height="1050"></div>
+          <div class="svc-card__body">
+            <div class="svc-card__top"><h2 class="svc-card__title">Экспертиза</h2><span class="svc-card__num">06</span></div>
+            <p class="svc-card__text">Проверяем проекты рекламных конструкций на&nbsp;соответствие нормативно-технической документации.</p>
+            <div class="svc-card__foot">
+              <span class="svc-card__meta">Экспертиза проектов · Документация для торгов · Коридор безопасности</span>
+              <span class="link-arrow">Подробнее</span>
+            </div>
           </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>

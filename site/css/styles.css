@@ -3407,52 +3407,142 @@ a.socials__link:hover circle { fill: var(--white); }
   }
 }
 
-/* П.4 — страница «Услуги»: 6 карточек в один экран на десктопе с аккуратными пропорциями */
-@media (min-width: 1081px) {
-  .services-top {
-    padding-top: 20px;
-    padding-bottom: 28px;
-  }
-  .services-top .crumbs { margin-bottom: 10px; }
-  .services-top .page-head {
-    margin-bottom: 18px;
-    align-items: center;
-    gap: 16px 36px;
-  }
-  .services-top .h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
-  .services-top .h2.duo > span { display: inline; }
-  .services-top .page-head__text { font-size: 14px; line-height: 1.45; max-width: 480px; }
-  .cards--services-fit { gap: 16px; }
-  .cards--services-fit .tile__media img {
-    aspect-ratio: 16 / 8;
-    max-height: 132px;
-  }
-  .cards--services-fit .tile__body {
-    padding: 14px 18px 16px;
-    gap: 6px;
-  }
-  .cards--services-fit .tile__title { font-size: 17px; line-height: 1.25; }
-  .cards--services-fit .tile__text { font-size: 13.5px; line-height: 1.42; }
-  .cards--services-fit .tile__meta {
-    padding-top: 8px;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-  .cards--services-fit .tile__foot--service { padding-top: 8px; }
-  .cards--services-fit .tile__more {
-    min-height: 38px;
-    padding: 0 18px;
-    font-size: 13.5px;
-  }
+/* П.4 — страница «Услуги»: горизонтальные карточки 2×3 с натуральными 4:3 фото — все 6 услуг в одном экране, без сплющивания */
+.services-top {
+  padding-top: clamp(20px, 2.2vw, 32px);
+  padding-bottom: clamp(28px, 3vw, 44px);
 }
+.services-top .crumbs { margin-bottom: 10px; }
+.services-top .page-head {
+  margin-bottom: clamp(18px, 2vw, 26px);
+  align-items: flex-end;
+  gap: 16px 40px;
+}
+.services-top .h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; }
+.services-top .h2.duo > span { display: inline; }
+.services-top .page-head__text { font-size: 14.5px; line-height: 1.48; max-width: 480px; }
+
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.svc-card {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 186px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.svc-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(42, 37, 96, .3);
+  box-shadow: 0 18px 38px -26px rgba(23, 22, 43, .42);
+}
+.svc-card__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--light);
+}
+.svc-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  transition: transform .55s ease;
+}
+.svc-card:hover .svc-card__media img { transform: scale(1.04); }
+.svc-card__media--render {
+  background: var(--white);
+  border-right: 1px solid var(--line);
+}
+.svc-card__media--render img {
+  object-fit: contain;
+  object-position: center;
+  padding: 12px;
+}
+.svc-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 22px;
+}
+.svc-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.svc-card__title {
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--navy);
+  transition: color .2s ease;
+}
+.svc-card:hover .svc-card__title { color: var(--red); }
+.svc-card__num {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--grey);
+}
+.svc-card__text {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.svc-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.svc-card__meta {
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--navy);
+}
+.svc-card__foot .link-arrow {
+  flex: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.svc-card:hover .link-arrow { color: var(--red); }
+
 @media (min-width: 1081px) and (max-height: 820px) {
   .services-top { padding-top: 14px; padding-bottom: 20px; }
   .services-top .page-head { margin-bottom: 14px; }
-  .cards--services-fit { gap: 12px 16px; }
-  .cards--services-fit .tile__media img { max-height: 104px; }
-  .cards--services-fit .tile__body { padding: 11px 16px 13px; gap: 4px; }
-  .cards--services-fit .tile__text { font-size: 13px; line-height: 1.36; }
-  .cards--services-fit .tile__more { min-height: 34px; }
+  .svc-grid { gap: 12px 16px; }
+  .svc-card { grid-template-columns: 200px minmax(0, 1fr); min-height: 164px; }
+  .svc-card__body { padding: 14px 18px; gap: 6px; }
+  .svc-card__title { font-size: 16.5px; }
+  .svc-card__text { font-size: 13px; line-height: 1.42; }
+  .svc-card__foot { padding-top: 8px; }
+}
+@media (max-width: 1080px) {
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-card { grid-template-columns: 240px minmax(0, 1fr); min-height: 170px; }
+}
+@media (max-width: 640px) {
+  .svc-card { grid-template-columns: 1fr; min-height: 0; }
+  .svc-card__media { aspect-ratio: 16 / 10; }
+  .svc-card__media--render { border-right: 0; border-bottom: 1px solid var(--line); }
+  .svc-card__body { padding: 16px 18px 18px; }
+  .svc-card__foot { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
 /* П.4 (вариант 2 — карусель услуг с автопрокруткой на отдельном URL) */
