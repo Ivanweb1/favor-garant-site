@@ -3356,34 +3356,23 @@ a.socials__link:hover circle { fill: var(--white); }
 }
 .mega__info .mega__actions .btn { margin-top: 0; }
 
-/* П.1 — видео в первом экране без обрезки по вертикали, с мягким размытым фоном по бокам на широких экранах */
+/* П.1 — видео в первом экране во всю ширину без боковых полос; за счёт сжатой шапки hero видео получает максимум высоты */
 @media (min-width: 721px) {
   .gallery__slide--video {
     overflow: hidden;
     background: var(--navy-deep);
   }
-  .gallery__slide--video::before {
-    content: "";
-    position: absolute;
-    inset: -28px;
-    background-image: url("../video/fg-altay-stele.jpg?v=20261202");
-    background-position: center;
-    background-size: cover;
-    filter: blur(28px) brightness(.45) saturate(1.1);
-    transform: scale(1.1);
-    pointer-events: none;
-  }
   .gallery__slide--video video {
-    position: relative;
-    z-index: 1;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    background: transparent;
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
+    background: var(--navy-deep);
   }
 }
 
-/* Скрин 2–3 — компактный блок «О компании» на главной, чтобы тексты и видео 16:9 помещались целиком */
+/* Скрин 2–3 — компактный блок «О компании» на главной, чтобы тексты и видео помещались целиком без боковых полос */
 #about.section {
   padding-top: clamp(28px, 3vw, 44px);
   padding-bottom: clamp(40px, 4.5vw, 60px);
@@ -3410,35 +3399,23 @@ a.socials__link:hover circle { fill: var(--white); }
 #about .vframe {
   position: relative;
   aspect-ratio: 16 / 9;
-  max-height: min(520px, calc(100vh - var(--header-h) - 185px));
-  max-height: min(520px, calc(100svh - var(--header-h) - 185px));
+  max-height: min(600px, calc(100vh - var(--header-h) - 180px));
+  max-height: min(600px, calc(100svh - var(--header-h) - 180px));
   width: 100%;
   margin: 0 auto 22px;
   background: var(--navy-deep);
 }
-#about .vframe::before {
-  content: "";
-  position: absolute;
-  inset: -24px;
-  background-image: url("../video/fg-altay-stele.jpg?v=20261202");
-  background-position: center;
-  background-size: cover;
-  filter: blur(26px) brightness(.45) saturate(1.1);
-  transform: scale(1.1);
-  pointer-events: none;
-}
 #about .vframe .vloop {
-  position: relative;
-  z-index: 1;
-  object-fit: contain;
-  background: transparent;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 @media (max-width: 720px) {
   #about .vframe {
     max-height: none;
     aspect-ratio: 16 / 9;
   }
-  #about .vframe .vloop { object-fit: cover; }
 }
 
 /* П.4 — страница «Услуги»: компактный первый экран (все 6 услуг целиком на одном экране 1366×768 и выше) */
