@@ -2589,10 +2589,14 @@ a.news__kind:hover { opacity: .8; }
 /* п. 1 — первый экран аккуратно компактнее за счёт снятия 3-й строки заголовка и чистого ритма, без сплющивания */
 .hero { padding-top: clamp(20px, 2.4vw, 34px); }
 .hero__top {
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
   padding-bottom: clamp(20px, 2.4vw, 32px);
   gap: 20px 48px;
-  align-items: end;
+}
+@media (min-width: 1081px) {
+  .hero__top {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    align-items: end;
+  }
 }
 .hero .eyebrow,
 .eyebrow--slogan {
@@ -3372,8 +3376,10 @@ a.socials__link:hover circle { fill: var(--white); }
 }
 #about .about {
   gap: 24px 64px;
-  align-items: end;
   margin-bottom: 26px;
+}
+@media (min-width: 1081px) {
+  #about .about { align-items: end; }
 }
 #about .about__text {
   padding-top: 0;
@@ -3413,12 +3419,14 @@ a.socials__link:hover circle { fill: var(--white); }
 }
 .services-top .page-head {
   margin-bottom: clamp(22px, 2.4vw, 32px);
-  align-items: flex-end;
   gap: 16px 40px;
 }
-.services-top .h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; }
-.services-top .h2.duo > span { display: inline; }
 .services-top .page-head__text { font-size: 14.5px; line-height: 1.48; max-width: 480px; }
+@media (min-width: 1081px) {
+  .services-top .page-head { align-items: flex-end; }
+  .services-top .h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; }
+  .services-top .h2.duo > span { display: inline; }
+}
 
 .svc-grid {
   display: grid;
@@ -3545,7 +3553,32 @@ a.socials__link:hover circle { fill: var(--white); }
 
 /* П.4 (вариант 2 — карусель услуг с автопрокруткой на отдельном URL) */
 .services-carousel-top { padding-bottom: clamp(36px, 4vw, 56px); }
-.services-carousel-top .page-head { align-items: flex-end; margin-bottom: 24px; }
+.services-carousel-top .page-head { margin-bottom: 24px; }
+.services-carousel-top .section-head__side--slider {
+  align-items: flex-end;
+  gap: 28px;
+}
+.services-carousel-top .section-head__side--slider .section-head__text {
+  max-width: 390px;
+  font-size: 15px;
+  line-height: 1.48;
+}
+@media (min-width: 1081px) {
+  .services-carousel-top .page-head { align-items: flex-end; }
+}
+@media (max-width: 1080px) {
+  .services-carousel-top .section-head__side--slider {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .services-carousel-top .section-head__side--slider .section-head__text {
+    flex: 1 1 280px;
+    max-width: 520px;
+  }
+}
 .flow--services .flow__item { flex: 0 0 calc((100% - 40px) / 3); }
 .flow--services .tile__media img { aspect-ratio: 16 / 10; }
 .flow--services .tile__body { padding: 16px 18px 18px; }
