@@ -7,24 +7,44 @@
   const megaToggle = document.querySelector('.nav__toggle');
   const mega = document.getElementById('mega');
   let closeTimer;
+  let openedByHoverAt = 0;
 
   function setMega(open) {
     megaToggle.setAttribute('aria-expanded', String(open));
     mega.hidden = !open;
   }
 
-  megaToggle.addEventListener('click', () => setMega(mega.hidden));
+  megaToggle.addEventListener('click', () => {
+    // если меню только что открылось по ховеру, первый клик не должен его захлопывать
+    if (!mega.hidden && Date.now() - openedByHoverAt < 450) return;
+    setMega(mega.hidden);
+  });
 
   const hoverZone = [megaToggle.closest('.nav__item'), mega];
   hoverZone.forEach((el) => {
     el.addEventListener('mouseenter', () => {
       if (!window.matchMedia('(hover: hover)').matches) return;
       clearTimeout(closeTimer);
-      setMega(true);
+      if (mega.hidden) {
+        openedByHoverAt = Date.now();
+        setMega(true);
+      }
     });
     el.addEventListener('mouseleave', () => {
       if (!window.matchMedia('(hover: hover)').matches) return;
-      closeTimer = setTimeout(() => setMega(false), 180);
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => setMega(false), 260);
+    });
+  });
+
+  // если перевели курсор на соседние пункты меню («Услуги», «О компании» и др.) — закрываем «Продукцию» сразу
+  document.querySelectorAll('.nav__item').forEach((item) => {
+    if (item.contains(megaToggle)) return;
+    item.addEventListener('mouseenter', () => {
+      if (!mega.hidden) {
+        clearTimeout(closeTimer);
+        setMega(false);
+      }
     });
   });
 
